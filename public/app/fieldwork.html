@@ -79,7 +79,7 @@
   </div>
 
   <script>
-    initSalamaShell({ activeId: 'fieldwork', breadcrumb: 'Fieldwork Dashboard', pageTitle: 'Fieldwork Dashboard' });
+    initSalamaShell({ activeId: 'fieldwork', breadcrumb: 'Fieldwork Dashboard', pageTitle: 'Fieldwork Dashboard' }).then(function () {
 
     const ASSIGNMENTS = [
       { name: 'Fatuma Omar', site: 'Likoni Urban/Informal (Mombasa)', completed: 142, flagged: 1, status: 'On Track' },
@@ -125,6 +125,7 @@
 
     document.getElementById('enum-search').addEventListener('input', renderEnums);
     renderEnums();
+    }); // end initSalamaShell.then
   </script>
 </body>
 </html>

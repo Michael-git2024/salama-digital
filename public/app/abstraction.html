@@ -143,7 +143,7 @@
   </div>
 
   <script>
-    initSalamaShell({ activeId: 'abstraction', breadcrumb: 'Admin Abstraction', pageTitle: 'Administrative Record Abstraction' });
+    initSalamaShell({ activeId: 'abstraction', breadcrumb: 'Admin Abstraction', pageTitle: 'Administrative Record Abstraction' }).then(function () {
 
     document.getElementById('abstraction-form').addEventListener('submit', function (e) {
       e.preventDefault();
@@ -173,6 +173,7 @@
       document.getElementById('abs-log').prepend(card);
       this.reset();
     });
+    }); // end initSalamaShell.then
   </script>
 </body>
 </html>

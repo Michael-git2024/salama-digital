@@ -67,7 +67,7 @@
   </div>
 
   <script>
-    initSalamaShell({ activeId: 'users', breadcrumb: 'User Management', pageTitle: 'User Management' });
+    initSalamaShell({ activeId: 'users', breadcrumb: 'User Management', pageTitle: 'User Management' }).then(function () {
 
     const USERS = [
       { name: 'Dr. Mercy Mwangi', email: 'm.mwangi@salamadigital.org', role: 'System Admin', status: 'Active' },
@@ -132,6 +132,7 @@
     });
 
     renderUsers();
+    }); // end initSalamaShell.then
   </script>
 </body>
 </html>

@@ -99,7 +99,7 @@
   </div>
 
   <script>
-    initSalamaShell({ activeId: 'records', breadcrumb: 'Research Records', pageTitle: 'Research Records' });
+    initSalamaShell({ activeId: 'records', breadcrumb: 'Research Records', pageTitle: 'Research Records' }).then(function () {
 
     const RECORDS = [
       { id: 'SD-MSA-001', county: 'Mombasa', site: 'Urban/Informal', age: '18–24', category: 'IPV', status: 'Completed' },
@@ -199,6 +199,7 @@
     });
 
     render();
+    }); // end initSalamaShell.then
   </script>
 </body>
 </html>

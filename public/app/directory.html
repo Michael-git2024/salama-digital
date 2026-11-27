@@ -100,7 +100,7 @@
   </div>
 
   <script>
-    initSalamaShell({ activeId: 'directory', breadcrumb: 'Service & Referral Map', pageTitle: 'Service & Referral Mapping' });
+    initSalamaShell({ activeId: 'directory', breadcrumb: 'Service & Referral Map', pageTitle: 'Service & Referral Mapping' }).then(function () {
 
     const FACILITIES = [
       { name: 'Coast General Teaching & Referral GBVRC', type: 'Health', county: 'Mombasa', loc: 'Mombasa • Mvita', verified: true, hours: '24/7 Emergency & Clinical', services: 'Clinical PEP, Forensic Exam, Psychosocial Care' },
@@ -178,6 +178,7 @@
       document.getElementById(id).addEventListener('input', renderDir);
     });
     renderDir();
+    }); // end initSalamaShell.then
   </script>
 </body>
 </html>

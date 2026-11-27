@@ -25,7 +25,7 @@
   </div>
 
   <script>
-    initSalamaShell({ activeId: 'readiness', breadcrumb: 'Institutional Readiness', pageTitle: 'Institutional Readiness' });
+    initSalamaShell({ activeId: 'readiness', breadcrumb: 'Institutional Readiness', pageTitle: 'Institutional Readiness' }).then(function () {
 
     const INSTITUTIONS = [
       {
@@ -116,6 +116,7 @@
     };
 
     renderReadiness();
+    }); // end initSalamaShell.then
   </script>
 </body>
 </html>

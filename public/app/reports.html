@@ -52,7 +52,7 @@
   </div>
 
   <script>
-    initSalamaShell({ activeId: 'reports', breadcrumb: 'Evidence & Reports', pageTitle: 'Evidence & Reports' });
+    initSalamaShell({ activeId: 'reports', breadcrumb: 'Evidence & Reports', pageTitle: 'Evidence & Reports' }).then(function () {
 
     const REPORTS = [
       { name: 'Two-County Research Report', scope: 'Mombasa & Kilifi', date: '2025-02-14', type: 'PDF • 4.2 MB' },
@@ -108,6 +108,7 @@
 
     document.getElementById('rep-search').addEventListener('input', renderReports);
     renderReports();
+    }); // end initSalamaShell.then
   </script>
 </body>
 </html>
