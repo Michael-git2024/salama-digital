@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Salama Digital – Beyond Reporting</title>
   <link rel="stylesheet" href="/css/theme.css" />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/vendor/tailwind.js"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -20,7 +20,7 @@
       }
     }
   </script>
-  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="/vendor/lucide.js"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-[#F8FAFC]">
   <header class="bg-[#0D2757] text-white border-b border-[#0a1e45]">
@@ -104,6 +104,49 @@
           <div class="text-2xl font-extrabold text-[#146C2E] tracking-tight">✓</div>
           <div class="text-xs text-slate-500 mt-0.5">Data protection</div>
         </div>
+      </div>
+    </div>
+
+    <!-- Institutional Partner Portals -->
+    <div class="mt-10">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h2 class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Institutional Partner Portals</h2>
+          <p class="text-lg font-bold text-[#0D2757] -mt-0.5">Dedicated agency dashboards</p>
+        </div>
+        <span class="text-xs text-slate-400 font-medium">Aggregate operational metrics only</span>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <a href="/dashboard/police.html" class="bg-white border border-slate-200/80 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-[#0D2757]/30 transition-all group flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#0D2757] text-[#56B847] flex items-center justify-center shrink-0">
+            <i data-lucide="shield" class="w-6 h-6"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#0D2757] group-hover:text-[#F27C22] transition-colors">Police / DCI Portal</h3>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-[#F27C22] transition-colors"></i>
+            </div>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+              National Police Service &amp; DCI Gender Desks — P3 issuance, offence categories, and GBVRC referral pathway completion across Mombasa &amp; Kilifi.
+            </p>
+          </div>
+        </a>
+
+        <a href="/dashboard/court.html" class="bg-white border border-slate-200/80 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-[#0D2757]/30 transition-all group flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#0D2757] text-[#F27C22] flex items-center justify-center shrink-0">
+            <i data-lucide="scale" class="w-6 h-6"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#0D2757] group-hover:text-[#F27C22] transition-colors">Court / ODPP Portal</h3>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-[#F27C22] transition-colors"></i>
+            </div>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+              ODPP &amp; Judiciary — aggregate prosecution intake, court filings, case progression funnel, outcomes, and county backlog metrics.
+            </p>
+          </div>
+        </a>
       </div>
     </div>
   </main>

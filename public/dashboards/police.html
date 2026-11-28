@@ -144,7 +144,7 @@
   <script src="/app/js/shell.js"></script>
   <script>
     (async function () {
-      window.initSalamaShell({ activeId: 'dashboard-police', breadcrumb: 'Police/DCI Dashboard' });
+      await window.initSalamaShell({ activeId: 'dashboard-police', breadcrumb: 'Police/DCI Dashboard' });
       document.querySelector('main').innerHTML = document.getElementById('page-content').innerHTML;
       lucide.createIcons();
 

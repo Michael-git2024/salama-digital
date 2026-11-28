@@ -20,7 +20,7 @@ export function createAuthService({ config, users, sessions, audit }) {
 
   async function createUser({ username, displayName, password, role, actorId, mustChangePassword = true }) {
     if (!ACCOUNT_ROLES.includes(role)) throw new HttpError(400, 'invalid_role', 'Role cannot hold an account.');
-    if (!/^[a-z0-9._-]{3,40}$/.test(username || '')) throw new HttpError(400, 'invalid_username', 'Username: 3-40 chars a-z 0-9 . _ -');
+    if (!/^[a-z0-9._@-]{3,80}$/.test(username || '')) throw new HttpError(400, 'invalid_username', 'Username/Email: 3-80 chars a-z 0-9 . _ @ -');
     if (!displayName || displayName.length > 100) throw new HttpError(400, 'invalid_name', 'Display name required.');
     validatePassword(password);
     if (users.findByUsername(username)) throw new HttpError(409, 'username_taken', 'Username already exists.');

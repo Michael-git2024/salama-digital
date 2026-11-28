@@ -34,7 +34,13 @@
     { id: 'about', label: 'About Beyond Reporting', href: '/app/about.html', icon: 'info' },
   ];
 
-  function buildNavLinks(activeId, items) {
+  const PORTAL_ITEMS = [
+    { id: 'dashboard-police', label: 'Police/DCI Portal', href: '/dashboard/police.html', icon: 'shield' },
+    { id: 'dashboard-court', label: 'Court/ODPP Portal', href: '/dashboard/court.html', icon: 'scale' },
+  ];
+
+  function buildNavLinks(activeId, items, role) {
+    const isPartner = role === 'police_dci_focal_person' || role === 'court_odpp_focal_person';
     const linkHtml = (item) => {
       const isActive = item.id === activeId;
       const cls = isActive
@@ -46,11 +52,19 @@
       </a>`;
     };
 
+    const portalsSection = isPartner ? '' : `
+      <div class="mt-6 pt-4 border-t border-white/10 space-y-0.5">
+        <p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Institutional Portals</p>
+        ${PORTAL_ITEMS.map(linkHtml).join('')}
+      </div>
+    `;
+
     return `
       <div class="space-y-0.5">
         <p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Workspace Modules</p>
         ${items.map(linkHtml).join('')}
       </div>
+      ${portalsSection}
       <div class="mt-6 pt-4 border-t border-white/10 space-y-0.5">
         <p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Study &amp; Governance</p>
         ${SECONDARY_ITEMS.map(linkHtml).join('')}
@@ -82,7 +96,7 @@
         </div>
 
         <nav class="flex-1 px-2 py-5 overflow-y-auto" aria-label="Workspace navigation">
-          ${buildNavLinks(activeId, items)}
+          ${buildNavLinks(activeId, items, role)}
         </nav>
 
         <div class="p-4 space-y-3.5 border-t border-white/10">
@@ -127,7 +141,7 @@
           </button>
         </div>
         <nav class="flex-1 px-2 py-4 overflow-y-auto">
-          ${buildNavLinks(activeId, items)}
+          ${buildNavLinks(activeId, items, role)}
         </nav>
       </aside>
 
