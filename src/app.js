@@ -66,7 +66,7 @@ export function createApp({ config, db }) {
   app.use('/api', (_req, _res, next) => next(new HttpError(404, 'not_found', 'Not found.')));
 
   app.use(express.static(pub)); // public site at /, secure workspace shell at /app/ (data only via the API)
-  app.use(express.static(join(pub, 'dashboards'), { index: false })); // /dashboard/* static pages
+  app.use('/dashboard', express.static(join(pub, 'dashboards'), { index: false })); // /dashboard/* static pages
 
   app.use((err, _req, res, _next) => {
     if (err instanceof HttpError) return res.status(err.status).json({ error: err.code, message: err.message });
