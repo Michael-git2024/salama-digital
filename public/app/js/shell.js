@@ -35,8 +35,18 @@
   ];
 
   const PORTAL_ITEMS = [
-    { id: 'dashboard-police', label: 'Police/DCI Portal', href: '/dashboard/police.html', icon: 'shield' },
-    { id: 'dashboard-court', label: 'Court/ODPP Portal', href: '/dashboard/court.html', icon: 'scale' },
+    { id: 'overview', label: 'Overview Portal', href: '/portals/overview.html', icon: 'layout-dashboard' },
+    { id: 'records', label: 'Research Records Portal', href: '/portals/records.html', icon: 'database' },
+    { id: 'fieldwork', label: 'Fieldwork Portal', href: '/portals/fieldwork.html', icon: 'clipboard-check' },
+    { id: 'abstraction', label: 'Abstraction Portal', href: '/portals/abstraction.html', icon: 'file-plus-2' },
+    { id: 'directory', label: 'Service Map Portal', href: '/portals/directory.html', icon: 'map-pin' },
+    { id: 'readiness', label: 'Readiness Portal', href: '/portals/readiness.html', icon: 'shield-check' },
+    { id: 'reports', label: 'Reports Portal', href: '/portals/reports.html', icon: 'file-bar-chart' },
+    { id: 'users', label: 'User Management Portal', href: '/portals/users.html', icon: 'users' },
+    { id: 'police', label: 'Police/DCI Portal', href: '/portals/police.html', icon: 'shield' },
+    { id: 'court', label: 'Court/ODPP Portal', href: '/portals/court.html', icon: 'scale' },
+    { id: 'about', label: 'About Portal', href: '/portals/about.html', icon: 'info' },
+    { id: 'request-access', label: 'Request Access Portal', href: '/portals/request-access.html', icon: 'user-plus' },
   ];
 
   function buildNavLinks(activeId, items, role) {

@@ -1,0 +1,23 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Portal – Salama Digital</title>
+  <script src="/vendor/tailwind.js"></script>
+  <script src="/vendor/lucide.js"></script>
+  <script src="/app/js/shell.js"></script>
+  <script src="/portals/portal.js"></script>
+</head>
+<body>
+  <div id="salama-shell">
+    <div id="portal-root"></div>
+  </div>
+  <script>
+    initSalamaShell({ activeId: 'court', breadcrumb: 'Portal', pageTitle: 'Portal' }).then(function () {
+      window.renderPortal('court');
+    });
+  </script>
+</body>
+</html>
