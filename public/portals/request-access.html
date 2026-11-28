@@ -11,13 +11,9 @@
   <script src="/portals/portal.js"></script>
 </head>
 <body>
-  <div id="salama-shell">
-    <div id="portal-root"></div>
-  </div>
+  <div id="portal-root"></div>
   <script>
-    initSalamaShell({ activeId: 'request-access', breadcrumb: 'Portal', pageTitle: 'Portal' }).then(function () {
-      window.renderPortal('request-access');
-    });
+    window.renderPortal('request-access');
   </script>
 </body>
 </html>
