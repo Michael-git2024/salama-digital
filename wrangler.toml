@@ -1,5 +1,6 @@
 name = "salama-digital"
 compatibility_date = "2024-05-01"
+main = "path/to/your/worker/entry.js"  # Make sure this points to your actual Worker script
 
 [assets]
 directory = "./"
