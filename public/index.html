@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Salama Digital – Beyond Reporting</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/css/theme.css" />
   <script src="/vendor/tailwind.js"></script>
   <script>
@@ -46,13 +47,13 @@
     <div class="rounded-2xl bg-gradient-to-br from-[#0D2757] via-[#133673] to-[#0a1d42] text-white p-8 sm:p-12 shadow-lg">
       <span class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#56B847] mb-3">
         <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-        Mombasa &amp; Kilifi SGBV Research Platform
+        Kilifi SGBV Research Platform
       </span>
       <h1 class="text-3xl sm:text-5xl font-bold tracking-tight max-w-2xl leading-tight">
         Beyond Reporting.<br /><span class="text-[#56B847]">Into Understanding.</span>
       </h1>
       <p class="mt-4 text-sm sm:text-base text-slate-300 max-w-2xl leading-relaxed">
-        A privacy-first digital research workspace supporting empirical analysis of Sexual and Gender-Based Violence (SGBV) service pathways, institutional readiness, and referral completion across Mombasa and Kilifi counties.
+        A privacy-first digital research workspace supporting empirical analysis of Sexual and Gender-Based Violence (SGBV) service pathways, institutional readiness, and referral completion across Kilifi counties.
       </p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="/app/index.html" class="px-5 py-3 rounded-lg bg-[#F27C22] hover:bg-[#d96a16] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors shadow-sm">
@@ -72,30 +73,30 @@
           <h2 class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Platform Snapshot</h2>
           <p class="text-lg font-bold text-[#0D2757] -mt-0.5">Research at a glance</p>
         </div>
-        <span class="text-xs text-slate-400 font-medium">Secure workspace · Preview mode</span>
+        <span class="text-xs text-slate-400 font-medium">Secure workspace · Live database</span>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="public-metrics">
         <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-sm hover:shadow-md transition-all group">
           <div class="w-10 h-10 rounded-xl bg-[#F27C22]/10 text-[#F27C22] flex items-center justify-center mb-3 group-hover:bg-[#F27C22]/15 transition-colors">
             <i data-lucide="hash" class="w-5 h-5"></i>
           </div>
-          <div class="text-2xl font-extrabold text-[#0D2757] tracking-tight">1,284</div>
+          <div class="text-2xl font-extrabold text-[#0D2757] tracking-tight" data-metric="records">—</div>
           <div class="text-xs text-slate-500 mt-0.5">Research records</div>
         </div>
         <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-sm hover:shadow-md transition-all group">
           <div class="w-10 h-10 rounded-xl bg-[#56B847]/10 text-[#56B847] flex items-center justify-center mb-3 group-hover:bg-[#56B847]/15 transition-colors">
             <i data-lucide="map-pin" class="w-5 h-5"></i>
           </div>
-          <div class="text-2xl font-extrabold text-[#0D2757] tracking-tight">42</div>
-          <div class="text-xs text-slate-500 mt-0.5">Counties covered</div>
+          <div class="text-2xl font-extrabold text-[#0D2757] tracking-tight" data-metric="sites">—</div>
+          <div class="text-xs text-slate-500 mt-0.5">Active study sites</div>
         </div>
         <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-sm hover:shadow-md transition-all group">
           <div class="w-10 h-10 rounded-xl bg-[#0D2757]/10 text-[#0D2757] flex items-center justify-center mb-3 group-hover:bg-[#0D2757]/15 transition-colors">
             <i data-lucide="layers" class="w-5 h-5"></i>
           </div>
-          <div class="text-2xl font-extrabold text-[#0D2757] tracking-tight">4</div>
-          <div class="text-xs text-slate-500 mt-0.5">Research domains</div>
+          <div class="text-2xl font-extrabold text-[#0D2757] tracking-tight" data-metric="domains">—</div>
+          <div class="text-xs text-slate-500 mt-0.5">SGBV domains recorded</div>
         </div>
         <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-sm hover:shadow-md transition-all group">
           <div class="w-10 h-10 rounded-xl bg-[#56B847]/10 text-[#56B847] flex items-center justify-center mb-3 group-hover:bg-[#56B847]/15 transition-colors">
@@ -117,7 +118,7 @@
         <span class="text-xs text-slate-400 font-medium">Aggregate operational metrics only</span>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-5">
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
         <a href="/dashboard/police.html" class="bg-white border border-slate-200/80 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-[#0D2757]/30 transition-all group flex items-start gap-4">
           <div class="w-12 h-12 rounded-xl bg-[#0D2757] text-[#56B847] flex items-center justify-center shrink-0">
             <i data-lucide="shield" class="w-6 h-6"></i>
@@ -128,7 +129,7 @@
               <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-[#F27C22] transition-colors"></i>
             </div>
             <p class="mt-1 text-xs text-slate-500 leading-relaxed">
-              National Police Service &amp; DCI Gender Desks — P3 issuance, offence categories, and GBVRC referral pathway completion across Mombasa &amp; Kilifi.
+              National Police Service &amp; DCI Gender Desks — P3 issuance, offence categories, and GBVRC referral pathway completion.
             </p>
           </div>
         </a>
@@ -143,7 +144,67 @@
               <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-[#F27C22] transition-colors"></i>
             </div>
             <p class="mt-1 text-xs text-slate-500 leading-relaxed">
-              ODPP &amp; Judiciary — aggregate prosecution intake, court filings, case progression funnel, outcomes, and county backlog metrics.
+              ODPP &amp; Judiciary — aggregate prosecution intake, court filings, case progression funnel, outcomes, and backlog metrics.
+            </p>
+          </div>
+        </a>
+
+        <a href="/dashboard/health.html" class="bg-white border border-slate-200/80 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-[#0D2757]/30 transition-all group flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#56B847] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#0D2757] group-hover:text-[#F27C22] transition-colors">Health / GBVRC Portal</h3>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-[#F27C22] transition-colors"></i>
+            </div>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+              Ministry of Health &amp; GBV Recovery Centres — clinical referrals, counselling sessions, and service utilisation metrics.
+            </p>
+          </div>
+        </a>
+
+        <a href="/dashboard/county.html" class="bg-white border border-slate-200/80 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-[#0D2757]/30 transition-all group flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#F27C22] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="landmark" class="w-6 h-6"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#0D2757] group-hover:text-[#F27C22] transition-colors">County Government Portal</h3>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-[#F27C22] transition-colors"></i>
+            </div>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+              Mombasa &amp; Kilifi counties — multi-agency coordination tracking, facility readiness, and referral status breakdowns.
+            </p>
+          </div>
+        </a>
+
+        <a href="/dashboard/ngo.html" class="bg-white border border-slate-200/80 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-[#0D2757]/30 transition-all group flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-[#146C2E] text-white flex items-center justify-center shrink-0">
+            <i data-lucide="home" class="w-6 h-6"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#0D2757] group-hover:text-[#F27C22] transition-colors">NGO / Shelter Portal</h3>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-[#F27C22] transition-colors"></i>
+            </div>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+              Partner safe-house services — shelter intakes, referral completion tracking, and county service distribution.
+            </p>
+          </div>
+        </a>
+
+        <a href="/dashboard/academic.html" class="bg-white border border-slate-200/80 rounded-xl p-6 shadow-sm hover:shadow-md hover:border-[#0D2757]/30 transition-all group flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-slate-700 text-white flex items-center justify-center shrink-0">
+            <i data-lucide="graduation-cap" class="w-6 h-6"></i>
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-[#0D2757] group-hover:text-[#F27C22] transition-colors">Academic / Research Portal</h3>
+              <i data-lucide="arrow-right" class="w-4 h-4 text-slate-400 group-hover:text-[#F27C22] transition-colors"></i>
+            </div>
+            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
+              Research governance — small-cell suppressed aggregate summaries, PI-authorised linkages, and study strata.
             </p>
           </div>
         </a>
@@ -161,6 +222,16 @@
     </div>
   </footer>
 
-  <script>lucide.createIcons();</script>
+  <script>
+    lucide.createIcons();
+    // Public snapshot counters come from the database (aggregate counts only, no record-level data).
+    fetch('/api/public/stats', { credentials: 'same-origin' })
+      .then((r) => r.ok ? r.json() : Promise.reject(new Error('stats')))
+      .then((s) => {
+        const set = (key, value) => { const el = document.querySelector(`[data-metric="${key}"]`); if (el) el.textContent = Number(value || 0).toLocaleString(); };
+        set('records', s.total_records); set('sites', s.active_sites); set('domains', s.domains);
+      })
+      .catch(() => { document.querySelectorAll('[data-metric]').forEach((el) => { el.textContent = 'N/A'; }); });
+  </script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+﻿import { describe, it, expect } from 'vitest';
 import request from 'supertest';
 import { readFileSync } from 'node:fs';
 import { makeApp, loggedIn, PW } from './helpers.js';
@@ -97,7 +97,7 @@ describe('police dashboard payload (aggregate only)', () => {
     const seedUser = await ctx.authService.createUser({ username: 'seeduser', displayName: 'Seed', password: PW, role: ROLES.PI, mustChangePassword: false });
     for (let i = 0; i < 6; i++)
       ctx.repos.beyond.insertPoliceAbstraction({
-        codedRef: `PGD-00${i}`, county: 'Mombasa',
+        codedRef: `PGD-00${i}`, county: 'Kilifi',
         offenceCategory: i % 2 ? 'Rape' : 'Defilement', p3Issued: i % 2 ? 'Yes' : 'No',
         referralInitiated: 'Yes', recordPeriod: '2026-Q4', createdBy: seedUser.id
       });
@@ -127,7 +127,7 @@ describe('court dashboard payload (aggregate only)', () => {
     const seedUser = await ctx.authService.createUser({ username: 'seeduser2', displayName: 'Seed', password: PW, role: ROLES.PI, mustChangePassword: false });
     for (let i = 0; i < 5; i++)
       ctx.repos.beyond.insertOdppAbstraction({
-        codedRef: `OD-00${i}`, county: 'Mombasa',
+        codedRef: `OD-00${i}`, county: 'Kilifi',
         offenceCategory: 'Defilement', caseProgression: i < 3 ? 'Concluded' : 'Pending',
         trialOutcome: i < 2 ? 'Convicted' : '—', recordPeriod: '2026-Q4', createdBy: seedUser.id
       });

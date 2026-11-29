@@ -1,10 +1,11 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow,noarchive" />
   <title>Evidence &amp; Reports – Salama Digital</title>
+  <script src="/app/js/api.js"></script>
   <script src="/vendor/tailwind.js"></script>
   <script src="/vendor/lucide.js"></script>
   <script src="/app/js/shell.js"></script>
@@ -54,13 +55,13 @@
   <script>
     initSalamaShell({ activeId: 'reports', breadcrumb: 'Evidence & Reports', pageTitle: 'Evidence & Reports' }).then(function () {
 
+    // Only deliverables that can be produced from live database data are listed. Generated on demand.
     const REPORTS = [
-      { name: 'Two-County Research Report', scope: 'Mombasa & Kilifi', date: '2025-02-14', type: 'PDF • 4.2 MB' },
-      { name: 'Mombasa County Brief', scope: 'Mombasa County', date: '2025-01-28', type: 'PDF • 1.8 MB' },
-      { name: 'Kilifi County Brief', scope: 'Kilifi County', date: '2025-01-28', type: 'PDF • 1.7 MB' },
-      { name: 'Verified Service and Referral-Pathway Map', scope: '42 Facilities', date: '2025-02-05', type: 'PDF • 3.1 MB' },
-      { name: 'Salama Digital Evaluation Report', scope: 'Platform & Governance', date: '2025-02-20', type: 'PDF • 2.4 MB' },
+      { name: 'Research Records Register', scope: 'Research records', type: 'CSV • live export', mode: 'csv-records' },
+      { name: 'Service Directory Register', scope: 'Service directory', type: 'CSV • live export', mode: 'csv-services' },
+      { name: 'Aggregate Counts (county × category)', scope: 'Aggregate analytics', type: 'CSV • live export', mode: 'csv-aggregate' },
     ];
+    const fmtDate = () => new Date().toISOString().slice(0, 10);
 
     function renderReports() {
       const q = document.getElementById('rep-search').value.trim().toLowerCase();
@@ -80,12 +81,12 @@
               <span>${r.name}</span>
             </td>
             <td class="px-5 py-4 text-slate-600">${r.scope}</td>
-            <td class="px-5 py-4 text-slate-600">${r.date}</td>
+            <td class="px-5 py-4 text-slate-600">Generated on demand</td>
             <td class="px-5 py-4">
               <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-[#0D2757] text-xs font-semibold">${r.type}</span>
             </td>
             <td class="px-5 py-4 text-right">
-              <button onclick="downloadReport('${r.name}')"
+              <button type="button" data-report="${REPORTS.indexOf(r)}"
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#56B847] hover:bg-[#146C2E] text-[#0D2757] hover:text-white text-xs font-semibold transition-all duration-200">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>
                 <span>Download</span>
@@ -98,14 +99,59 @@
       lucide.createIcons();
     }
 
-    window.downloadReport = function (name) {
-      const blob = new Blob([`Salama Digital – ${name}\nBeyond Reporting Research Output (Preview)`], { type: 'application/pdf' });
+    const toast = (msg, type) => (window.SalamaAPI ? window.SalamaAPI.toast(msg, type) : console.log(msg));
+    const toCsv = (headers, rows) => [headers.join(','), ...rows.map((row) => row.map((v) => `"${String(v ?? '').replace(/"/g, '""')}"`).join(','))].join('\n');
+    const saveCsv = (filename, text) => {
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.pdf';
+      a.href = URL.createObjectURL(new Blob([text], { type: 'text/csv' }));
+      a.download = filename;
       a.click();
+      URL.revokeObjectURL(a.href);
     };
 
+    window.downloadReport = async function (idx) {
+      const report = REPORTS[idx];
+      if (!report) return;
+      try {
+        if (report.mode === 'csv-records') {
+          const page = await fetch('/api/records?page=1&limit=100', { credentials: 'same-origin' });
+          if (!page.ok) throw new Error('records');
+          const body = await page.json();
+          if (!body.data.length) return toast('No records available to export yet.', 'warning');
+          saveCsv(`salama-records-${fmtDate()}.csv`, toCsv(['study_id', 'county', 'site_type', 'age_band', 'category', 'referral_status', 'created_at'], body.data.map((r) => [r.study_id, r.county, r.site_type, r.age_band, r.category, r.referral_status, r.created_at])));
+          toast(`Exported ${body.data.length} record(s).`, 'success');
+        } else if (report.mode === 'csv-services') {
+          const res = await fetch('/api/services', { credentials: 'same-origin' });
+          if (!res.ok) throw new Error('services');
+          const items = await res.json();
+          if (!items.length) return toast('The service directory is empty.', 'warning');
+          saveCsv(`salama-services-${fmtDate()}.csv`, toCsv(['name', 'type', 'county', 'sub_county', 'verified', 'open_24_7', 'last_audited_at'], items.map((s) => [s.name, s.type, s.county, s.sub_county, s.verified ? 'Yes' : 'No', s.open_24_7 ? 'Yes' : 'No', s.last_audited_at])));
+          toast(`Exported ${items.length} service(s).`, 'success');
+        } else {
+          const [counties, categories] = await Promise.all([
+            fetch('/api/analytics/aggregate?group_by=county', { credentials: 'same-origin' }),
+            fetch('/api/analytics/aggregate?group_by=site_type', { credentials: 'same-origin' }),
+          ]);
+          if (!counties.ok || !categories.ok) throw new Error('aggregate');
+          const a = await counties.json(); const b = await categories.json();
+          if (!a.length && !b.length) return toast('No aggregate data available yet.', 'warning');
+          saveCsv(`salama-aggregates-${fmtDate()}.csv`, toCsv(['dimension', 'bucket', 'count', 'suppressed'], [
+            ...a.map((r) => ['county', r.bucket, r.count ?? '', r.suppressed ? 'Yes' : 'No']),
+            ...b.map((r) => ['site_type', r.bucket, r.count ?? '', r.suppressed ? 'Yes' : 'No']),
+          ]));
+          toast('Aggregate export generated.', 'success');
+        }
+      } catch {
+        toast('Error: The export could not be generated. The database may be unavailable.', 'error');
+      }
+    };
+
+    const empty = document.getElementById('reports-empty');
+    if (empty) empty.innerHTML = '<div class="py-12 px-6 text-center"><i data-lucide="file-x" class="w-8 h-8 text-slate-300 mx-auto mb-2"></i><h3 class="text-sm font-bold text-[#0D2757]">No deliverables match your search</h3><p class="mt-1 text-xs text-slate-500">Clear the search to see available live exports.</p></div>';
+    document.getElementById('reports-tbody').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-report]');
+      if (btn) window.downloadReport(Number(btn.dataset.report));
+    });
     document.getElementById('rep-search').addEventListener('input', renderReports);
     renderReports();
     }); // end initSalamaShell.then

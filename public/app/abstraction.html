@@ -1,19 +1,23 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow,noarchive" />
-  <title>Administrative Record Abstraction – Salama Digital</title>
+  <title>Research Record Abstraction – Salama Digital</title>
   <script src="/vendor/tailwind.js"></script>
   <script src="/vendor/lucide.js"></script>
+  <script src="/app/js/api.js"></script>
   <script src="/app/js/shell.js"></script>
 </head>
+
 <body>
   <div id="salama-shell">
     <div class="mb-6">
-      <h1 class="text-2xl font-bold text-[#0D2757]">Administrative Record Abstraction</h1>
-      <p class="text-sm text-slate-500 mt-1">Structured extraction of de-identified institutional register entries into the Beyond Reporting data dictionary.</p>
+      <h1 class="text-2xl font-bold text-[#0D2757]">Research Record Abstraction</h1>
+      <p class="text-sm text-slate-500 mt-1">Structured entry of de-identified institutional register abstractions into
+        the Beyond Reporting database.</p>
     </div>
 
     <!-- Methodological Warning Banner -->
@@ -24,7 +28,9 @@
       <div>
         <h2 class="text-sm font-bold text-[#0D2757]">Methodological Notice</h2>
         <p class="text-xs sm:text-sm text-[#0D2757]/90 mt-0.5 font-medium">
-          Do not infer population prevalence from administrative records. Institutional registers reflect service-seeking events only.
+          Do not infer population prevalence from administrative records. Institutional registers reflect
+          service-seeking events only.
+          Never enter names, phone numbers, emails or exact coordinates — the server rejects direct identifiers.
         </p>
       </div>
     </div>
@@ -32,148 +38,195 @@
     <div class="grid lg:grid-cols-5 gap-6">
       <!-- Form -->
       <div class="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
-        <h2 class="text-base font-bold text-[#0D2757] mb-4">New Institutional Abstraction</h2>
-        <form id="abstraction-form" class="space-y-4">
+        <h2 class="text-base font-bold text-[#0D2757] mb-4">New Abstraction</h2>
+        <form id="abstraction-form" class="space-y-4" novalidate>
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label for="source-inst" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Source Institution</label>
-              <select id="source-inst" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22]">
-                <option value="Police Gender Desk">Police Gender Desk</option>
-                <option value="Coast General GBVRC">Coast General GBVRC</option>
-                <option value="Kilifi County Referral GBVRC">Kilifi County Referral GBVRC</option>
-                <option value="NGO Safe Shelter">NGO Safe Shelter</option>
-                <option value="Sub-County Children's Office">Sub-County Children's Office</option>
-              </select>
+              <label for="abs-study-id"
+                class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Study ID</label>
+              <input id="abs-study-id" required placeholder="SD-KLF-001"
+                class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#F27C22]" />
             </div>
             <div>
-              <label for="record-period" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Record Period</label>
-              <select id="record-period" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22]">
-                <option value="Q1 2024">Q1 2024</option>
-                <option value="Q2 2024">Q2 2024</option>
-                <option value="Q3 2024">Q3 2024</option>
-                <option value="Q4 2024">Q4 2024</option>
-                <option value="Q1 2025">Q1 2025</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid sm:grid-cols-2 gap-4">
-            <div>
-              <label for="abs-county" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">County</label>
-              <select id="abs-county" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22]">
-                <option value="Mombasa">Mombasa</option>
+              <label for="abs-county"
+                class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">County</label>
+              <select id="abs-county" required
+                class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22]">
                 <option value="Kilifi">Kilifi</option>
-              </select>
-            </div>
-            <div>
-              <label for="abs-domain" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">SGBV Domain</label>
-              <select id="abs-domain" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22]">
-                <option value="IPV">Intimate Partner Violence (IPV)</option>
-                <option value="Sexual Violence">Sexual Violence</option>
-                <option value="Child/Forced Marriage">Child / Forced Marriage</option>
-                <option value="TFGBV">Technology-Facilitated GBV (TFGBV)</option>
+                <option value="Mombasa">Mombasa</option>
+                <option value="Kwale">Kwale</option>
+                <option value="Tana River">Tana River</option>
+                <option value="Lamu">Lamu</option>
               </select>
             </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4">
             <div>
-              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Referral Initiated</label>
-              <div class="flex gap-3">
-                <label class="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-300 text-sm cursor-pointer hover:bg-slate-50">
-                  <input type="radio" name="referral-init" value="Yes" checked class="text-[#F27C22] focus:ring-[#F27C22]" />
-                  <span>Yes</span>
-                </label>
-                <label class="flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg border border-slate-300 text-sm cursor-pointer hover:bg-slate-50">
-                  <input type="radio" name="referral-init" value="No" class="text-[#F27C22] focus:ring-[#F27C22]" />
-                  <span>No</span>
-                </label>
-              </div>
+              <label for="abs-site"
+                class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Site Type</label>
+              <select id="abs-site" required
+                class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22]">
+                <option value="Urban">Urban</option>
+                <option value="Urban/Informal">Urban / Informal</option>
+                <option value="Rural">Rural</option>
+              </select>
             </div>
             <div>
-              <label for="completion-status" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Completion Status</label>
-              <select id="completion-status" required class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22]">
-                <option value="Completed">Completed</option>
-                <option value="Not Documented">Not Documented</option>
-                <option value="Not Completed">Not Completed</option>
+              <label for="abs-age"
+                class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Age Band</label>
+              <select id="abs-age" required
+                class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22]">
+                <option value="15-17">15–17</option>
+                <option value="18-24">18–24</option>
+                <option value="25-34">25–34</option>
+                <option value="35-44">35–44</option>
+                <option value="45+">45+</option>
               </select>
             </div>
           </div>
 
           <div>
-            <label for="abs-notes" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Register Completeness Notes (Non-PII)</label>
-            <textarea id="abs-notes" rows="2" placeholder="Record any missing register fields or referral linkage gaps (never enter names or phone numbers)..."
-              class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F27C22]"></textarea>
+            <label for="abs-domain"
+              class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">SGBV Domain</label>
+            <select id="abs-domain" required
+              class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22]">
+              <option value="IPV">Intimate Partner Violence (IPV)</option>
+              <option value="Sexual Violence">Sexual Violence</option>
+              <option value="Child/Forced Marriage">Child / Forced Marriage</option>
+              <option value="TFGBV">Technology-Facilitated GBV (TFGBV)</option>
+            </select>
           </div>
 
-          <button type="submit"
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Referral
+                Status</label>
+              <select id="abs-status" required
+                class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22]">
+                <option value="Initiated">Initiated</option>
+                <option value="Completed">Completed</option>
+                <option value="Not Completed">Not Completed</option>
+                <option value="Not Documented">Not Documented</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Recorded Sex
+                Category</label>
+              <select id="abs-sex"
+                class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22]">
+                <option value="Female">Female</option>
+                <option value="Male">Male</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="abs-error"
+            class="hidden rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
+            role="alert"></div>
+
+          <button type="submit" id="abs-submit"
             class="w-full sm:w-auto px-6 py-2.5 rounded-lg bg-[#F27C22] hover:bg-[#d96a16] text-white font-semibold text-sm shadow-sm inline-flex items-center justify-center gap-2 transition-all duration-200">
             <i data-lucide="save" class="w-4 h-4"></i>
-            <span>Save Abstracted Record</span>
+            <span>Save Record to Database</span>
           </button>
         </form>
       </div>
 
-      <!-- Recent Abstracted Entries -->
+      <!-- Recent Abstracted Entries (live) -->
       <div class="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-base font-bold text-[#0D2757]">Recent Abstractions</h2>
-          <span class="px-2 py-0.5 rounded-full bg-slate-100 text-xs font-semibold text-slate-600">Preview Log</span>
+          <a href="/app/records.html" class="text-[11px] font-semibold text-[#0D2757] hover:text-[#F27C22]">View all
+            &rarr;</a>
         </div>
         <div id="abs-log" class="space-y-3 flex-1">
-          <div class="p-3.5 rounded-lg bg-[#F8FAFC] border border-slate-200">
-            <div class="flex items-center justify-between text-xs font-bold text-[#0D2757]">
-              <span>Police Gender Desk</span>
-              <span class="text-slate-500">Q1 2024</span>
-            </div>
-            <div class="mt-1 text-xs text-slate-600">Mombasa • IPV • Referral: Yes</div>
-            <span class="mt-2 inline-block px-2 py-0.5 rounded-full bg-[#56B847]/15 text-[#146C2E] text-[11px] font-semibold">Completed</span>
-          </div>
-          <div class="p-3.5 rounded-lg bg-[#F8FAFC] border border-slate-200">
-            <div class="flex items-center justify-between text-xs font-bold text-[#0D2757]">
-              <span>Kilifi County Referral GBVRC</span>
-              <span class="text-slate-500">Q1 2024</span>
-            </div>
-            <div class="mt-1 text-xs text-slate-600">Kilifi • Sexual Violence • Referral: Yes</div>
-            <span class="mt-2 inline-block px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-semibold">Not Documented</span>
-          </div>
+          <div class="p-3.5 rounded-lg bg-[#F8FAFC] border border-slate-200 animate-pulse h-20"></div>
+          <div class="p-3.5 rounded-lg bg-[#F8FAFC] border border-slate-200 animate-pulse h-20"></div>
         </div>
       </div>
     </div>
   </div>
 
   <script>
-    initSalamaShell({ activeId: 'abstraction', breadcrumb: 'Admin Abstraction', pageTitle: 'Administrative Record Abstraction' }).then(function () {
+    initSalamaShell({ activeId: 'abstraction', breadcrumb: 'Research Abstraction', pageTitle: 'Research Record Abstraction' }).then(window.salamaReady).then(function () {
+      const { apiFetch, toast, setBusy, relativeTime } = window.SalamaAPI;
+      const esc = (v) => String(v ?? '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+      // Creating single records requires records:manage; focal persons get a pointer to the CSV import instead.
+      const canCreate = window.SALAMA_USER?.role === 'system_administrator' || (window.SALAMA_USER?.permissions || []).includes('records:manage');
+      if (!canCreate) {
+        const form = document.getElementById('abstraction-form');
+        form.querySelectorAll('input, select, textarea, button').forEach((el) => { el.disabled = true; });
+        const notice = document.createElement('p');
+        notice.className = 'rounded-lg border border-[#F27C22]/40 bg-[#F27C22]/10 px-3.5 py-2.5 text-xs font-medium text-[#0D2757]';
+        notice.innerHTML = 'Your role cannot hand-enter records. Use <a href="/app/records.html" class="underline font-semibold">Import CSV</a> on the Research Records page instead.';
+        form.prepend(notice);
+      }
 
-    document.getElementById('abstraction-form').addEventListener('submit', function (e) {
-      e.preventDefault();
-      const inst = document.getElementById('source-inst').value;
-      const period = document.getElementById('record-period').value;
-      const county = document.getElementById('abs-county').value;
-      const domain = document.getElementById('abs-domain').value;
-      const refInit = document.querySelector('input[name="referral-init"]:checked').value;
-      const status = document.getElementById('completion-status').value;
+      async function loadRecent() {
+        const log = document.getElementById('abs-log');
+        try {
+          const page = await apiFetch('/api/records?page=1&limit=6', { fallback: 'Failed to load recent abstractions.' });
+          if (!page.data.length) {
+            window.SalamaAPI.emptyState(log, {
+              icon: 'inbox',
+              title: 'No abstractions yet',
+              message: 'Saved records will appear here immediately after you submit the form.',
+            });
+            return;
+          }
+          log.innerHTML = page.data.map((r) => `
+            <a href="/app/records.html" class="block p-3.5 rounded-lg bg-[#F8FAFC] border border-slate-200 hover:border-slate-300 transition-colors">
+              <div class="flex items-center justify-between text-xs font-bold text-[#0D2757]">
+                <span class="font-mono">${esc(r.study_id)}</span>
+                <span class="text-slate-500 font-medium">${relativeTime(r.created_at)}</span>
+              </div>
+              <div class="mt-1 text-xs text-slate-600">${esc(r.county)} • ${esc(r.site_type)} • ${esc(r.age_band)} • ${esc(r.category)}</div>
+              <span class="mt-2 inline-block px-2 py-0.5 rounded-full ${r.referral_status === 'Completed' ? 'bg-[#56B847]/15 text-[#146C2E]' : 'bg-slate-200 text-slate-700'} text-[11px] font-semibold">${esc(r.referral_status)}</span>
+            </a>`).join('');
+        } catch {
+          log.innerHTML = '<p class="text-xs text-slate-400 py-6 text-center">Recent abstractions could not be loaded.</p>';
+        }
+      }
 
-      const badge = status === 'Completed'
-        ? 'bg-[#56B847]/15 text-[#146C2E]'
-        : status === 'Not Completed'
-          ? 'bg-[#F27C22]/15 text-[#F27C22]'
-          : 'bg-slate-200 text-slate-700';
+      document.getElementById('abstraction-form').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const error = document.getElementById('abs-error');
+        error.classList.add('hidden');
+        const btn = document.getElementById('abs-submit');
+        const payload = {
+          study_id: document.getElementById('abs-study-id').value.trim(),
+          county: document.getElementById('abs-county').value,
+          site_type: document.getElementById('abs-site').value,
+          age_band: document.getElementById('abs-age').value,
+          category: document.getElementById('abs-domain').value,
+          referral_status: document.getElementById('abs-status').value,
+          sex: document.getElementById('abs-sex').value,
+        };
+        if (!payload.study_id) {
+          error.textContent = 'Study ID is required.';
+          error.classList.remove('hidden');
+          return;
+        }
+        setBusy(btn, true, 'Saving…');
+        try {
+          await apiFetch('/api/records', { method: 'POST', body: payload, silent: true, fallback: 'Failed to save the record.' });
+          toast(`Record ${payload.study_id} saved to the database.`, 'success');
+          this.reset();
+          document.getElementById('abs-study-id').focus();
+          loadRecent();
+        } catch (err) {
+          if (err.status === 401) toast('Your session has expired. Please sign in again.', 'warning');
+          else if (err.code === 'forbidden') toast('You do not have permission to create records.', 'error');
+          else { error.textContent = err.message || 'Failed to save the record. Please try again.'; error.classList.remove('hidden'); }
+        } finally {
+          setBusy(btn, false);
+        }
+      });
 
-      const card = document.createElement('div');
-      card.className = 'p-3.5 rounded-lg bg-[#F8FAFC] border border-[#56B847] transition-all';
-      card.innerHTML = `
-        <div class="flex items-center justify-between text-xs font-bold text-[#0D2757]">
-          <span>${inst}</span>
-          <span class="text-slate-500">${period}</span>
-        </div>
-        <div class="mt-1 text-xs text-slate-600">${county} • ${domain} • Referral: ${refInit}</div>
-        <span class="mt-2 inline-block px-2 py-0.5 rounded-full ${badge} text-[11px] font-semibold">${status}</span>
-      `;
-      document.getElementById('abs-log').prepend(card);
-      this.reset();
+      loadRecent();
     });
-    }); // end initSalamaShell.then
   </script>
 </body>
+
 </html>

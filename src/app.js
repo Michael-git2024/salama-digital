@@ -11,8 +11,9 @@ import { createBeyondReportingRepository } from './repositories/beyondReportingR
 import { createAuthService } from './services/authService.js';
 import { attachUser, blockInstitutionalPartners } from './middleware/auth.js';
 import { authRoutes } from './routes/auth.js';
-import { userRoutes } from './routes/users.js';
+import { accessRequestRoutes, userRoutes } from './routes/users.js';
 import { researchRoutes } from './routes/research.js';
+import { liveDataRoutes } from './routes/liveData.js';
 import { beyondReportingRoutes } from './routes/beyondReporting.js';
 import { institutionalMetricsRoutes } from './routes/institutionalMetrics.js';
 import { HttpError } from './lib/errors.js';
@@ -59,7 +60,9 @@ export function createApp({ config, db }) {
   app.use('/api', attachUser(authService));
   app.use('/api', blockInstitutionalPartners(audit));
   app.use('/api/auth', authRoutes({ config, authService }));
+  app.use('/api', accessRequestRoutes({ authService }));
   app.use('/api/users', userRoutes({ authService, users, audit }));
+  app.use('/api', liveDataRoutes({ beyond, users, audit, db }));
   app.use('/api', researchRoutes({ datasets, audit }));
   app.use('/api', beyondReportingRoutes({ beyond, audit }));
   app.use('/api', institutionalMetricsRoutes({ beyond, audit }));

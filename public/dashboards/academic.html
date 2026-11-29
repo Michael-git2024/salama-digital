@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Academic / Research Portal – Salama Digital</title>
+  <script src="/vendor/tailwind.js"></script>
+  <script src="/vendor/lucide.min.js"></script>
+  <script src="/app/js/api.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0D2757', orange: '#F27C22', leaf: '#56B847', deepGreen: '#146C2E', surface: '#F8FAFC',
+          }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="font-sans bg-[#F8FAFC] text-[#0D2757] min-h-screen flex">
+  <div id="salama-shell" class="min-h-screen w-full flex"></div>
+
+  <template id="page-content">
+    <div class="space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">Beyond Reporting · Institutional Partner</p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0D2757] tracking-tight flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-[#0D2757] flex items-center justify-center shrink-0">
+              <i data-lucide="graduation-cap" class="w-5 h-5 text-[#56B847]"></i>
+            </span>
+            Institutional Workspace: Academic / Research Partners
+          </h1>
+          <p class="mt-1.5 text-sm text-slate-500">Live study outputs and small-cell suppressed aggregate summaries.</p>
+        </div>
+        <span class="inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-full bg-[#0D2757]/5 border border-[#0D2757]/10 text-xs font-semibold text-[#0D2757]">
+          <span class="w-2 h-2 rounded-full bg-[#56B847] animate-pulse"></span>
+          <span>Live database feed</span>
+        </span>
+      </div>
+
+      <div class="rounded-xl border border-[#F27C22]/40 bg-[#F27C22]/10 px-5 py-4 flex items-start gap-3" role="alert">
+        <i data-lucide="shield-alert" class="w-5 h-5 text-[#F27C22] shrink-0 mt-0.5"></i>
+        <div>
+          <p class="text-sm font-bold text-[#0D2757]">Restricted View: Research governance and suppressed aggregate metrics only.</p>
+          <p class="text-xs text-slate-600 mt-0.5">Cells with fewer than 5 records are automatically suppressed (&lt; 5) to protect survivor confidentiality. Cross-institution linkage requires PI-authorised ethical clearance.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Study Records</span>
+            <i data-lucide="database" class="w-4 h-4 text-[#0D2757]/40"></i>
+          </div>
+          <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="totalRecords">—</p>
+          <p class="mt-1 text-[11px] text-slate-400">De-identified research records</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Active Study Sites</span>
+            <i data-lucide="map-pin" class="w-4 h-4 text-[#0D2757]/40"></i>
+          </div>
+          <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="activeSites">—</p>
+          <p class="mt-1 text-[11px] text-slate-400">Distinct county &amp; site strata</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">PI-Authorised Linkages</span>
+            <i data-lucide="link-2" class="w-4 h-4 text-[#0D2757]/40"></i>
+          </div>
+          <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="linkedRecords">—</p>
+          <p class="mt-1 text-[11px] text-slate-400">Ethically cleared cross-links</p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Mapped Facilities</span>
+            <i data-lucide="building-2" class="w-4 h-4 text-[#0D2757]/40"></i>
+          </div>
+          <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="totalFacilities">—</p>
+          <p class="mt-1 text-[11px] text-slate-400">Institutions in service map</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+          <h2 class="text-sm font-bold text-[#0D2757] mb-1">Records by SGBV Domain</h2>
+          <p class="text-xs text-slate-400 mb-5">Small-cell suppression applied (&lt; 5 hidden)</p>
+          <div id="chart-category" class="space-y-3">
+            <div class="h-4 rounded bg-slate-100 animate-pulse"></div>
+            <div class="h-4 rounded bg-slate-100 animate-pulse"></div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+          <h2 class="text-sm font-bold text-[#0D2757] mb-1">Records by County</h2>
+          <p class="text-xs text-slate-400 mb-5">Small-cell suppression applied (&lt; 5 hidden)</p>
+          <div id="chart-county" class="space-y-3">
+            <div class="h-4 rounded bg-slate-100 animate-pulse"></div>
+            <div class="h-4 rounded bg-slate-100 animate-pulse"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-[#0D2757]">Stratified Aggregate Summary</h2>
+            <p class="text-xs text-slate-400 mt-0.5">Live database groupings with automatic small-cell suppression</p>
+          </div>
+          <span id="output-count" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">0 strata</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 bg-[#F8FAFC] border-b border-slate-100">
+                <th class="px-5 py-3 font-bold">County</th>
+                <th class="px-5 py-3 font-bold">Site Type</th>
+                <th class="px-5 py-3 font-bold">SGBV Category</th>
+                <th class="px-5 py-3 font-bold">Aggregate Count</th>
+              </tr>
+            </thead>
+            <tbody id="output-rows" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rounded-xl border border-slate-200 bg-white px-6 py-5 shadow-sm">
+        <div class="flex items-start gap-3">
+          <i data-lucide="lock" class="w-5 h-5 text-[#0D2757] shrink-0 mt-0.5"></i>
+          <div>
+            <p class="text-sm font-bold text-[#0D2757]">Data Access Governance</p>
+            <p class="text-xs text-slate-600 mt-1">All dataset access requests must be approved by the Principal Investigator. Cross-institution data linkage requires a PI-authorised clearance token under Kenya Data Protection Act 2019.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </template>
+
+  <script src="/app/js/shell.js"></script>
+  <script>
+    (async function () {
+      await window.initSalamaShell({ activeId: 'dashboard-academic', breadcrumb: 'Academic / Research Portal' });
+      document.querySelector('main').innerHTML = document.getElementById('page-content').innerHTML;
+      lucide.createIcons();
+
+      const { apiFetch, skeletonRows, emptyState } = window.SalamaAPI;
+      const esc = (v) => String(v ?? '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+      const tbody = document.getElementById('output-rows');
+      tbody.innerHTML = skeletonRows(4, 4);
+
+      const COLORS = ['#0D2757', '#F27C22', '#56B847', '#64748b'];
+      function renderSuppressedBars(el, rows, title, msg) {
+        if (!rows.length) {
+          emptyState(el, { icon: 'bar-chart-2', title, message: msg });
+          return;
+        }
+        const max = Math.max(5, ...rows.map((r) => r.count || 0));
+        el.innerHTML = rows.map((r, i) => `
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="font-semibold text-[#0D2757]">${esc(r.label)}</span>
+              <span class="text-slate-500">${r.suppressed ? '&lt; 5 (Suppressed)' : Number(r.count).toLocaleString()}</span>
+            </div>
+            <div class="h-2.5 rounded-full bg-slate-100 overflow-hidden">
+              <div class="h-full rounded-full" style="width:${r.suppressed ? 8 : Math.round((r.count / max) * 100)}%;background:${COLORS[i % COLORS.length]}"></div>
+            </div>
+          </div>`).join('');
+      }
+
+      try {
+        const data = await apiFetch('/api/portal-metrics/academic', { fallback: 'Failed to load Academic / Research metrics.' });
+        for (const [k, v] of Object.entries(data.metrics)) {
+          const el = document.querySelector(`[data-metric="${k}"]`);
+          if (el) el.textContent = Number(v || 0).toLocaleString();
+        }
+        renderSuppressedBars(document.getElementById('chart-category'), data.byCategory || [], 'No research records yet', 'Create or import research records to generate aggregate summaries.');
+        renderSuppressedBars(document.getElementById('chart-county'), data.byCounty || [], 'No county records yet', 'Create or import research records to view county totals.');
+
+        const rows = data.outputs || [];
+        document.getElementById('output-count').textContent = `${rows.length} strat${rows.length === 1 ? 'um' : 'a'}`;
+        tbody.innerHTML = rows.length ? rows.map((r) => `
+          <tr class="hover:bg-[#F8FAFC]">
+            <td class="px-5 py-3 text-[#0D2757] font-medium">${esc(r.county)}</td>
+            <td class="px-5 py-3 text-slate-600">${esc(r.site_type)}</td>
+            <td class="px-5 py-3 text-[#0D2757]">${esc(r.category)}</td>
+            <td class="px-5 py-3 font-semibold ${r.suppressed ? 'text-[#F27C22]' : 'text-[#146C2E]'}">${r.suppressed ? '&lt; 5 (Suppressed)' : Number(r.count).toLocaleString()}</td>
+          </tr>`).join('') : '<tr><td colspan="4" class="px-5 py-8 text-center text-sm text-slate-400">No research records found. Please ingest or create a new record.</td></tr>';
+      } catch {
+        document.querySelectorAll('[data-metric]').forEach((el) => { el.textContent = '0'; });
+        renderSuppressedBars(document.getElementById('chart-category'), [], 'No research records yet', 'Sign in to load live aggregate summaries.');
+        renderSuppressedBars(document.getElementById('chart-county'), [], 'No county records yet', 'Sign in to load live aggregate summaries.');
+        tbody.innerHTML = '<tr><td colspan="4" class="px-5 py-8 text-center text-sm text-slate-400">Sign in with an authorized account to view live aggregate summaries.</td></tr>';
+      }
+    })();
+  </script>
+</body>
+
+</html>

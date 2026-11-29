@@ -5,6 +5,17 @@ import { HttpError } from '../lib/errors.js';
 
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
 const toBool = (v) => v === true || v === 'true' || v === 1 || v === '1';
+const COUNTY = 'Kilifi';
+const isKilifiCounty = (value) => str(value).toLowerCase() === COUNTY.toLowerCase();
+const KILIFI_SUB_COUNTIES = new Map([
+  'Chonyi', 'Ganze', 'Kaloleni', 'Kauma', 'Kilifi North',
+  'Kilifi South', 'Magarini', 'Malindi', 'Rabai',
+].map((name) => [name.toLowerCase(), name]));
+const requireKilifiRecords = (records) => {
+  if (!records.length || records.some((record) => !isKilifiCounty(record.county))) {
+    throw new HttpError(400, 'invalid_county', 'Only records from Kilifi County are accepted.');
+  }
+};
 
 // "Beyond Reporting" layer: institutional ingestion, linkage, referrals, readiness, retention.
 // All bodies pass through the de-identification validator: direct identifiers => 422, never stored.
@@ -21,8 +32,9 @@ export function beyondReportingRoutes({ beyond, audit }) {
   r.post('/ingest/police', requirePermission('ingest:police', audit), (req, res, next) => {
     try {
       const records = extractAndValidateDeidentified(req.body);
+      requireKilifiRecords(records);
       const saved = records.map((rec) => beyond.insertPoliceAbstraction({
-        codedRef: str(rec.coded_ref), county: str(rec.county), offenceCategory: str(rec.offence_category),
+        codedRef: str(rec.coded_ref), county: COUNTY, offenceCategory: str(rec.offence_category),
         p3Issued: str(rec.p3_issued) || 'No', referralInitiated: str(rec.referral_initiated) || 'No',
         recordPeriod: str(rec.record_period), createdBy: req.user.id,
       }));
@@ -34,8 +46,9 @@ export function beyondReportingRoutes({ beyond, audit }) {
   r.post('/ingest/odpp', requirePermission('ingest:odpp', audit), (req, res, next) => {
     try {
       const records = extractAndValidateDeidentified(req.body);
+      requireKilifiRecords(records);
       const saved = records.map((rec) => beyond.insertOdppAbstraction({
-        codedRef: str(rec.coded_ref), county: str(rec.county), offenceCategory: str(rec.offence_category),
+        codedRef: str(rec.coded_ref), county: COUNTY, offenceCategory: str(rec.offence_category),
         caseProgression: str(rec.case_progression) || 'Pending', trialOutcome: str(rec.trial_outcome),
         recordPeriod: str(rec.record_period), createdBy: req.user.id,
       }));
@@ -47,6 +60,7 @@ export function beyondReportingRoutes({ beyond, audit }) {
   r.post('/ingest/health', requirePermission('ingest:health', audit), (req, res, next) => {
     try {
       const records = extractAndValidateDeidentified(req.body);
+      requireKilifiRecords(records);
       const saved = records.map((rec) => beyond.insertHealthAbstraction({
         county: str(rec.county), siteType: str(rec.site_type) || 'Urban', ageBand: str(rec.age_band) || '18-24',
         sex: str(rec.sex) || 'Female', category: str(rec.category), attendanceCount: Number(rec.attendance_count) || 1,
@@ -102,13 +116,17 @@ export function beyondReportingRoutes({ beyond, audit }) {
   r.post('/services', requirePermission('referrals:update', audit), (req, res, next) => {
     try {
       const b = req.body || {};
-      const name = str(b.name), county = str(b.county), subCounty = str(b.sub_county ?? b.subCounty);
+      const name = str(b.name), county = str(b.county), requestedSubCounty = str(b.sub_county ?? b.subCounty);
+      const subCounty = KILIFI_SUB_COUNTIES.get(requestedSubCounty.toLowerCase());
       const type = str(b.type);
-      if (!name || !county || !subCounty || !['Health', 'Police', 'NGO', 'Shelter'].includes(type)) {
+      if (!isKilifiCounty(county) || !subCounty) {
+        throw new HttpError(400, 'invalid_location', 'Services must be located in Kilifi County and a valid Kilifi sub-county.');
+      }
+      if (!name || !['Health', 'Police', 'NGO', 'Shelter'].includes(type)) {
         throw new HttpError(400, 'invalid_payload', 'name, county, sub_county, type (Health|Police|NGO|Shelter) required.');
       }
       const s = beyond.insertService({
-        name, type, county, subCounty, verified: toBool(b.verified) || b.verified === undefined,
+        name, type, county: COUNTY, subCounty, verified: toBool(b.verified) || b.verified === undefined,
         open247: toBool(b.open_24_7), privateRoom: toBool(b.private_room),
         operatingHoursVerified: toBool(b.operating_hours_verified) || b.operating_hours_verified === undefined,
         staffingAdequate: ['Yes', 'Partial', 'No'].includes(str(b.staffing_adequate)) ? str(b.staffing_adequate) : 'Yes',
@@ -140,13 +158,16 @@ export function beyondReportingRoutes({ beyond, audit }) {
       if (!coded || !to || !county || !category) {
         throw new HttpError(400, 'invalid_payload', 'coded_record_id, to_service_id, county, category required.');
       }
+      if (!isKilifiCounty(county)) {
+        throw new HttpError(400, 'invalid_county', 'Referrals must be within Kilifi County.');
+      }
       const status = str(b.status) || 'Initiated';
       if (!['Initiated', 'Completed', 'Not Completed', 'Not Documented'].includes(status)) {
         throw new HttpError(400, 'invalid_payload', 'Invalid referral status.');
       }
       const ref = beyond.insertReferral({
         codedRecordId: coded, fromServiceId: str(b.from_service_id) || null, toServiceId: to,
-        county, category, status, statusNotes: str(b.status_notes) || null, createdBy: req.user.id,
+        county: COUNTY, category, status, statusNotes: str(b.status_notes) || null, createdBy: req.user.id,
       });
       auditLog(req, 'referral.create', ref.id);
       res.status(201).json(ref);

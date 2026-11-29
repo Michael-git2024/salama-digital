@@ -7,19 +7,32 @@ const now = () => new Date().toISOString();
 export function createUserRepository(db) {
   const q = (sql) => db.prepare(sql);
   return {
-    create({ username, displayName, passwordHash, role, mustChangePassword = false }) {
+    create({ username, displayName, passwordHash, role, mustChangePassword = false, accountStatus = 'approved' }) {
       const id = randomUUID(); const t = now();
-      q(`INSERT INTO users (id, username, display_name, password_hash, role, must_change_password, created_at, updated_at)
-         VALUES (?,?,?,?,?,?,?,?)`).run(id, username, displayName, passwordHash, role, mustChangePassword ? 1 : 0, t, t);
+      q(`INSERT INTO users (id, username, display_name, password_hash, role, must_change_password, account_status, is_active, created_at, updated_at)
+         VALUES (?,?,?,?,?,?,?,?,?,?)`).run(id, username, displayName, passwordHash, role, mustChangePassword ? 1 : 0,
+        accountStatus, accountStatus === 'approved' ? 1 : 0, t, t);
       return this.findById(id);
     },
     findById: (id) => q('SELECT * FROM users WHERE id = ?').get(id),
     findByUsername: (u) => q('SELECT * FROM users WHERE username = ?').get(u),
-    list: () => q(`SELECT id, username, display_name, role, is_active, mfa_enabled, created_at, deactivated_at
+    list: () => q(`SELECT id, username, display_name, role, is_active, account_status, mfa_enabled, created_at, deactivated_at
                    FROM users ORDER BY created_at`).all(),
     setActive(id, active) {
-      q('UPDATE users SET is_active = ?, deactivated_at = ?, updated_at = ? WHERE id = ?')
-        .run(active ? 1 : 0, active ? null : now(), now(), id);
+      q('UPDATE users SET is_active = ?, account_status = ?, deactivated_at = ?, updated_at = ? WHERE id = ?')
+        .run(active ? 1 : 0, active ? 'approved' : 'deactivated', active ? null : now(), now(), id);
+    },
+    setRole(id, role) {
+      return q('UPDATE users SET role = ?, updated_at = ? WHERE id = ?').run(role, now(), id);
+    },
+    setStatus(id, status) {
+      return q('UPDATE users SET account_status = ?, is_active = ?, deactivated_at = ?, updated_at = ? WHERE id = ?')
+        .run(status, status === 'approved' ? 1 : 0, status === 'deactivated' ? now() : null, now(), id);
+    },
+    summary() {
+      return q(`SELECT COUNT(*) AS total_users,
+        SUM(CASE WHEN is_active = 1 AND account_status = 'approved' THEN 1 ELSE 0 END) AS active_users,
+        SUM(CASE WHEN account_status = 'pending' THEN 1 ELSE 0 END) AS pending_users FROM users`).get();
     },
     recordFailedLogin(id, maxFailed, lockoutMinutes) {
       const u = this.findById(id);

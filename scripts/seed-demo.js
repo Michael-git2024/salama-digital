@@ -1,4 +1,4 @@
-// Seeds local workspace and institutional partner accounts + sample aggregate metrics for development.
+﻿// Seeds local workspace and institutional partner accounts + sample aggregate metrics for development.
 import { loadConfig } from '../src/config.js';
 import { openDb } from '../src/db/index.js';
 import { createApp } from '../src/app.js';
@@ -47,8 +47,8 @@ const policeCount = db.prepare('SELECT COUNT(*) AS c FROM police_abstractions').
 if (policeCount === 0) {
   const actor = repos.users.findByUsername('digitalsalama9@gmail.com');
   const samples = [
-    { codedRef: 'PGD-MSA-001', county: 'Mombasa', offenceCategory: 'IPV', p3Issued: 'Yes', referralInitiated: 'Yes', recordPeriod: '2025-Q1', createdBy: actor.id },
-    { codedRef: 'PGD-MSA-002', county: 'Mombasa', offenceCategory: 'Sexual Violence', p3Issued: 'Yes', referralInitiated: 'Yes', recordPeriod: '2025-Q1', createdBy: actor.id },
+    { codedRef: 'PGD-KLF-001', county: 'Kilifi', offenceCategory: 'IPV', p3Issued: 'Yes', referralInitiated: 'Yes', recordPeriod: '2025-Q1', createdBy: actor.id },
+    { codedRef: 'PGD-KLF-002', county: 'Kilifi', offenceCategory: 'Sexual Violence', p3Issued: 'Yes', referralInitiated: 'Yes', recordPeriod: '2025-Q1', createdBy: actor.id },
     { codedRef: 'PGD-KLF-003', county: 'Kilifi', offenceCategory: 'TFGBV', p3Issued: 'No', referralInitiated: 'Yes', recordPeriod: '2025-Q1', createdBy: actor.id },
     { codedRef: 'PGD-KLF-004', county: 'Kilifi', offenceCategory: 'Child/Forced Marriage', p3Issued: 'No', referralInitiated: 'No', recordPeriod: '2025-Q1', createdBy: actor.id },
   ];
@@ -60,8 +60,8 @@ const odppCount = db.prepare('SELECT COUNT(*) AS c FROM odpp_court_abstractions'
 if (odppCount === 0) {
   const actor = repos.users.findByUsername('digitalsalama9@gmail.com');
   const samples = [
-    { codedRef: 'ODPP-MSA-001', county: 'Mombasa', offenceCategory: 'Sexual Violence', caseProgression: 'Concluded', trialOutcome: 'Convicted', recordPeriod: '2025-Q1', createdBy: actor.id },
-    { codedRef: 'ODPP-MSA-002', county: 'Mombasa', offenceCategory: 'IPV', caseProgression: 'Filed', trialOutcome: 'Pending', recordPeriod: '2025-Q1', createdBy: actor.id },
+    { codedRef: 'ODPP-KLF-001', county: 'Kilifi', offenceCategory: 'Sexual Violence', caseProgression: 'Concluded', trialOutcome: 'Convicted', recordPeriod: '2025-Q1', createdBy: actor.id },
+    { codedRef: 'ODPP-KLF-002', county: 'Kilifi', offenceCategory: 'IPV', caseProgression: 'Filed', trialOutcome: 'Pending', recordPeriod: '2025-Q1', createdBy: actor.id },
     { codedRef: 'ODPP-KLF-003', county: 'Kilifi', offenceCategory: 'Sexual Violence', caseProgression: 'Pending', trialOutcome: 'Adjourned', recordPeriod: '2025-Q1', createdBy: actor.id },
     { codedRef: 'ODPP-KLF-004', county: 'Kilifi', offenceCategory: 'Child/Forced Marriage', caseProgression: 'Filed', trialOutcome: 'Pending', recordPeriod: '2025-Q1', createdBy: actor.id },
   ];

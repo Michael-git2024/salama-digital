@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Complete Account Setup – Salama Digital</title>
+  <script src="/vendor/tailwind.js"></script>
+  <script src="/vendor/lucide.js"></script>
+</head>
+
+<body class="font-sans bg-[#F8FAFC] text-[#0D2757] min-h-screen flex items-center justify-center p-6">
+  <div class="w-full max-w-lg bg-white border border-slate-200 rounded-2xl shadow-sm p-6 sm:p-8">
+    <div class="flex items-center gap-3 mb-6">
+      <div class="w-10 h-10 rounded-xl bg-[#0D2757] text-white flex items-center justify-center"><i
+          data-lucide="shield-check" class="w-5 h-5"></i></div>
+      <div>
+        <h1 class="text-lg font-bold text-[#0D2757]">Complete your account setup</h1>
+        <p class="text-xs text-slate-500">Required before the workspace unlocks.</p>
+      </div>
+    </div>
+
+    <div id="setup-alert"
+      class="hidden mb-5 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700"
+      role="alert"></div>
+
+    <!-- Step 1: password -->
+    <section id="password-step" class="hidden space-y-3">
+      <h2 class="text-sm font-bold text-[#0D2757]">1. Choose a new password</h2>
+      <div class="grid gap-3">
+        <input id="current-password" type="password" placeholder="Current / temporary password"
+          class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm" />
+        <input id="new-password" type="password" placeholder="New password (min. 12 chars, letters + numbers)"
+          class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm" />
+        <button id="save-password"
+          class="w-full py-2.5 rounded-lg bg-[#F27C22] hover:bg-[#d96a16] text-white font-semibold text-sm">Update
+          password</button>
+      </div>
+      <p class="text-[11px] text-slate-500">You will be signed out to sign back in with the new password.</p>
+    </section>
+
+    <!-- Step 2: MFA -->
+    <section id="mfa-step" class="hidden space-y-3">
+      <h2 class="text-sm font-bold text-[#0D2757]">2. Enrol multi-factor authentication</h2>
+      <p class="text-xs text-slate-500">Add this secret to your authenticator app, then enter the 6-digit code it shows.
+      </p>
+      <code id="mfa-secret" class="block font-mono text-sm bg-slate-100 rounded-lg px-3 py-2 break-all"></code>
+      <input id="mfa-code" inputmode="numeric" placeholder="123456"
+        class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm" />
+      <button id="confirm-mfa" class="w-full py-2.5 rounded-lg bg-[#0D2757] text-white font-semibold text-sm">Confirm
+        and continue</button>
+    </section>
+
+    <div id="done-step" class="hidden">
+      <p class="text-sm text-[#0D2757]">Your account is ready.</p>
+      <a href="/app/index.html"
+        class="mt-4 inline-flex px-4 py-2 rounded-lg bg-[#56B847] text-[#0D2757] font-semibold text-sm">Enter workspace
+        &rarr;</a>
+    </div>
+
+    <a href="/app/login.html" class="mt-6 inline-block text-xs font-semibold text-slate-500 hover:text-[#0D2757]">&larr;
+      Back to sign in</a>
+  </div>
+
+  <script>
+    lucide.createIcons();
+    const alertBox = document.getElementById('setup-alert');
+    const show = (el, on) => el.classList.toggle('hidden', !on);
+    const fail = (msg) => { alertBox.textContent = msg; alertBox.classList.remove('hidden'); };
+    const post = (path, body) => fetch(path, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body ?? {}) });
+
+    (async function init() {
+      try {
+        const res = await fetch('/api/auth/me', { credentials: 'same-origin' });
+        if (!res.ok && res.status === 401) { window.location.replace('/app/login.html'); return; }
+        if (!res.ok) { fail('Could not load your account. Reload the page or sign in again.'); return; }
+        const me = await res.json();
+        show(document.getElementById('password-step'), !!me.mustChangePassword);
+        show(document.getElementById('mfa-step'), !!me.mfaEnrollmentRequired && !me.mustChangePassword);
+        show(document.getElementById('done-step'), !me.mustChangePassword && !me.mfaEnrollmentRequired);
+        if (me.mfaEnrollmentRequired && !me.mustChangePassword) await beginMfa();
+      } catch { fail('Cannot reach the server. Please try again.'); }
+    })();
+
+    async function beginMfa() {
+      try {
+        const res = await post('/api/auth/mfa/enroll');
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) return fail(body.message || 'Could not start MFA enrolment.');
+        document.getElementById('mfa-secret').textContent = body.secret;
+      } catch { fail('Cannot reach the server. Please try again.'); }
+    }
+
+    document.getElementById('save-password').addEventListener('click', async (e) => {
+      e.currentTarget.disabled = true;
+      try {
+        const res = await post('/api/auth/change-password', {
+          currentPassword: document.getElementById('current-password').value,
+          newPassword: document.getElementById('new-password').value,
+        });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) { fail(body.message || 'Password could not be changed.'); e.currentTarget.disabled = false; return; }
+        window.location.replace('/app/login.html?passwordUpdated=1');
+      } catch { fail('Cannot reach the server. Please try again.'); e.currentTarget.disabled = false; }
+    });
+
+    document.getElementById('confirm-mfa').addEventListener('click', async (e) => {
+      e.currentTarget.disabled = true;
+      try {
+        const res = await post('/api/auth/mfa/confirm', { code: document.getElementById('mfa-code').value.trim() });
+        const body = await res.json().catch(() => ({}));
+        if (!res.ok) { fail(body.message || 'Invalid authentication code.'); e.currentTarget.disabled = false; return; }
+        show(document.getElementById('mfa-step'), false); show(document.getElementById('done-step'), true);
+      } catch { fail('Cannot reach the server. Please try again.'); e.currentTarget.disabled = false; }
+    });
+  </script>
+</body>
+
+</html>

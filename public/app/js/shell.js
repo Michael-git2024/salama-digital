@@ -1,52 +1,64 @@
-// Shared workspace shell: renders sidebar, mobile drawer, top navbar, and footer disclaimer.
+﻿// Shared workspace shell: renders sidebar, mobile drawer, top navbar, and footer disclaimer.
 (function () {
   const NAV_ITEMS = [
     { id: 'overview', label: 'Overview Dashboard', href: '/app/index.html', icon: 'layout-dashboard', roles: 'internal' },
+    { id: 'admin', label: 'System Administration', href: '/app/admin.html', icon: 'shield-check', roles: ['system_administrator'] },
     { id: 'dashboard-police', label: 'Police/DCI Dashboard', href: '/dashboard/police.html', icon: 'shield', roles: ['police_dci_focal_person'] },
     { id: 'dashboard-court', label: 'Court/ODPP Dashboard', href: '/dashboard/court.html', icon: 'scale', roles: ['court_odpp_focal_person'] },
     { id: 'records', label: 'Research Records', href: '/app/records.html', icon: 'database', roles: 'internal' },
-    { id: 'fieldwork', label: 'Fieldwork Dashboard', href: '/app/fieldwork.html', icon: 'clipboard-check', roles: 'internal' },
+    { id: 'fieldwork', label: 'Fieldwork Dashboard', href: '/app/fieldwork.html', icon: 'clipboard-check', roles: ['system_administrator', 'principal_investigator', 'field_supervisor', 'research_enumerator', 'data_manager_analyst'] },
     { id: 'abstraction', label: 'Admin Abstraction', href: '/app/abstraction.html', icon: 'file-plus-2', roles: 'internal' },
     { id: 'directory', label: 'Service & Referral Map', href: '/app/directory.html', icon: 'map-pin', roles: 'internal' },
     { id: 'readiness', label: 'Institutional Readiness', href: '/app/readiness.html', icon: 'shield-check', roles: 'internal' },
     { id: 'reports', label: 'Evidence & Reports', href: '/app/reports.html', icon: 'file-bar-chart', roles: 'all' },
-    { id: 'users', label: 'User Management', href: '/app/users.html', icon: 'users', roles: 'internal' },
+    { id: 'users', label: 'User Management', href: '/app/users.html', icon: 'users', roles: ['system_administrator'] },
   ];
 
   // Institutional partners (Police/DCI, Court/ODPP) see only their dashboard + Evidence/Reports.
   function visibleNavItems(role) {
     const isPartner = role === 'police_dci_focal_person' || role === 'court_odpp_focal_person';
+    if (isPartner) return NAV_ITEMS.filter((item) => item.roles === 'all' || (Array.isArray(item.roles) && item.roles.includes(role)));
     return NAV_ITEMS.filter((item) =>
       item.roles === 'all' ? true :
-      isPartner ? Array.isArray(item.roles) && item.roles.includes(role) :
+      Array.isArray(item.roles) ? item.roles.includes(role) :
       item.roles === 'internal');
   }
 
-  async function currentUserRole() {
-    try {
-      const me = await fetch('/api/auth/me', { credentials: 'same-origin' });
-      if (!me.ok) return null;
-      return (await me.json()).role || null;
-    } catch { return null; }
+  // The session cookie is httpOnly (invisible to document.cookie) and right after login.html sets it a
+  // /me call can still 401, so retry briefly before concluding the visitor is public.
+  async function resolveSession(timeoutMs) {
+    const start = Date.now();
+    for (;;) {
+      try {
+        const me = await fetch('/api/auth/me', { credentials: 'same-origin' });
+        if (me.ok) return await me.json();
+        if (me.status !== 401) return null;
+      } catch { return null; }
+      if (Date.now() - start >= timeoutMs) return null;
+      await new Promise((r) => setTimeout(r, 250));
+    }
   }
+
+  const ROLE_LABELS = {
+    system_administrator: 'System Administrator', principal_investigator: 'Principal Investigator',
+    field_supervisor: 'Field Supervisor', research_enumerator: 'Research Enumerator',
+    data_manager_analyst: 'Data Manager / Analyst', institutional_focal_person: 'Institutional Focal Person',
+    police_dci_focal_person: 'Police / DCI Focal Person', court_odpp_focal_person: 'Court / ODPP Focal Person',
+    public_visitor: 'Public Visitor',
+  };
+  window.SALAMA_ROLE_LABELS = ROLE_LABELS;
 
   const SECONDARY_ITEMS = [
     { id: 'about', label: 'About Beyond Reporting', href: '/app/about.html', icon: 'info' },
   ];
 
   const PORTAL_ITEMS = [
-    { id: 'overview', label: 'Overview Portal', href: '/portals/overview.html', icon: 'layout-dashboard' },
-    { id: 'records', label: 'Research Records Portal', href: '/portals/records.html', icon: 'database' },
-    { id: 'fieldwork', label: 'Fieldwork Portal', href: '/portals/fieldwork.html', icon: 'clipboard-check' },
-    { id: 'abstraction', label: 'Abstraction Portal', href: '/portals/abstraction.html', icon: 'file-plus-2' },
-    { id: 'directory', label: 'Service Map Portal', href: '/portals/directory.html', icon: 'map-pin' },
-    { id: 'readiness', label: 'Readiness Portal', href: '/portals/readiness.html', icon: 'shield-check' },
-    { id: 'reports', label: 'Reports Portal', href: '/portals/reports.html', icon: 'file-bar-chart' },
-    { id: 'users', label: 'User Management Portal', href: '/portals/users.html', icon: 'users' },
-    { id: 'police', label: 'Police/DCI Portal', href: '/portals/police.html', icon: 'shield' },
-    { id: 'court', label: 'Court/ODPP Portal', href: '/portals/court.html', icon: 'scale' },
-    { id: 'about', label: 'About Portal', href: '/portals/about.html', icon: 'info' },
-    { id: 'request-access', label: 'Request Access Portal', href: '/portals/request-access.html', icon: 'user-plus' },
+    { id: 'dashboard-police', label: 'Police / DCI Portal', href: '/dashboard/police.html', icon: 'shield' },
+    { id: 'dashboard-court', label: 'Court / ODPP Portal', href: '/dashboard/court.html', icon: 'scale' },
+    { id: 'dashboard-health', label: 'Health / GBVRC Portal', href: '/dashboard/health.html', icon: 'heart-pulse' },
+    { id: 'dashboard-county', label: 'County Government Portal', href: '/dashboard/county.html', icon: 'landmark' },
+    { id: 'dashboard-ngo', label: 'NGO / Shelter Portal', href: '/dashboard/ngo.html', icon: 'home' },
+    { id: 'dashboard-academic', label: 'Academic / Research Portal', href: '/dashboard/academic.html', icon: 'graduation-cap' },
   ];
 
   function buildNavLinks(activeId, items, role) {
@@ -82,12 +94,76 @@
     `;
   }
 
-  window.initSalamaShell = async function ({ activeId, breadcrumb, pageTitle }) {
+  // Resolved once per page and shared by the shell and every page script, so role-gated UI
+  // does not depend on which finishes first.
+  let userPromise = null;
+  window.salamaReady = function () {
+    userPromise ??= resolveSession(2000).catch(() => null);
+    return userPromise.then((me) => { window.SALAMA_USER = me; return me; });
+  };
+
+  // Pages that require a signed-in session (everything under /app except sign-in/first-run) must not
+  // render an anonymous shell full of failing requests.
+  const PUBLIC_PAGES = ['/app/login.html', '/app/first-run.html', '/app/request-access.html', '/app/about.html'];
+  function isProtectedPage() {
+    return location.pathname.startsWith('/app/') && !PUBLIC_PAGES.includes(location.pathname);
+  }
+  const LOGIN_REDIRECT_KEY = 'salama.loginRedirect';
+  window.salamaRequireAuth = function () {
+    if (!isProtectedPage()) return Promise.resolve(null);
+    // A guard-driven redirect must not loop: only bounce once per session.
+    const alreadyRedirected = sessionStorage.getItem(LOGIN_REDIRECT_KEY) === '1';
+    return window.salamaReady().then((me) => {
+      if (!me && !alreadyRedirected) {
+        sessionStorage.setItem(LOGIN_REDIRECT_KEY, '1');
+        document.documentElement.style.visibility = 'hidden';
+        location.replace('/app/login.html?next=' + encodeURIComponent(location.pathname));
+        return null;
+      }
+      if (me) sessionStorage.removeItem(LOGIN_REDIRECT_KEY);
+      return me;
+    });
+  };
+
+  window.initSalamaShell = function ({ activeId, breadcrumb, pageTitle }) {
     const appShell = document.getElementById('salama-shell');
-    if (!appShell) return;
-    const role = await currentUserRole();
+    if (!appShell) return window.salamaRequireAuth();
+    // Never leave an empty shell: if auth cannot be resolved, render the recovery view instead.
+    return window.salamaRequireAuth().then((me) => renderShell({ appShell, activeId, breadcrumb, pageTitle, me }))
+      .catch((err) => {
+        console.error('shell render failed:', err);
+        appShell.innerHTML = '<div class="max-w-xl mx-auto mt-10 bg-white border border-slate-200 rounded-xl p-6 text-center"><h1 class="text-base font-bold text-[#0D2757]">Something went wrong loading this page</h1><p class="mt-1 text-sm text-slate-500">Reload the page. If it persists, sign in again.</p><a class="mt-4 inline-flex px-4 py-2 rounded-lg bg-[#F27C22] text-white text-sm font-semibold" href="/app/login.html">Go to sign in</a></div>';
+      });
+  };
+
+  async function renderShell({ appShell, activeId, breadcrumb, pageTitle, me }) {
+    const role = me?.role || null;
+    if (!me && isProtectedPage()) {
+      // Either the guard is mid-redirect (page is hidden) or auth genuinely failed: never leave an empty shell.
+      document.documentElement.style.visibility = '';
+      appShell.innerHTML = `<main class="flex-1 p-4 sm:p-8 max-w-3xl w-full mx-auto">
+        <div class="bg-white border border-[#F27C22]/40 rounded-xl p-6 text-center">
+          <i data-lucide="lock" class="w-6 h-6 text-[#F27C22] mx-auto mb-2"></i>
+          <h1 class="text-base font-bold text-[#0D2757]">Sign in to continue</h1>
+          <p class="mt-1 text-sm text-slate-500">Your workspace session is not active. Sign in to view live data.</p>
+          <a href="/app/login.html" class="mt-4 inline-flex px-4 py-2 rounded-lg bg-[#F27C22] text-white text-sm font-semibold">Go to sign in</a>
+        </div>
+      </main>`;
+      if (window.lucide) window.lucide.createIcons();
+      return;
+    }
+    // Accounts awaiting MFA enrolment / a password change get an inline banner (they can still read, but no API write is allowed).
+    const setupBanner = me && (me.mfaEnrollmentRequired || me.mustChangePassword)
+      ? `<div class="mb-5 rounded-xl border border-[#F27C22]/50 bg-[#F27C22]/10 px-4 py-3 text-sm text-[#0D2757] flex items-start gap-2.5">
+           <i data-lucide="shield-alert" class="w-4 h-4 mt-0.5 text-[#F27C22] shrink-0"></i>
+           <span class="flex-1">Your account setup is incomplete (${me.mustChangePassword ? 'password change' : 'MFA enrolment'} required). Read-only until you finish it.</span>
+           <a href="/app/first-run.html" class="font-semibold underline shrink-0">Complete setup</a>
+         </div>`
+      : '';
     const items = visibleNavItems(role);
-    const linkFor = (id) => NAV_ITEMS.find((n) => n.id === id);
+    const initials = me?.displayName
+      ? me.displayName.replace(/[^\p{L}\s]/gu, ' ').split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0].toUpperCase()).join('')
+      : '?';
 
     const mainContent = appShell.innerHTML;
 
@@ -121,11 +197,11 @@
           </div>
           <div class="flex items-center gap-3 px-1">
             <div class="w-9 h-9 rounded-full bg-[#F27C22] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
-              AD
+              ${initials}
             </div>
             <div class="min-w-0">
-              <div class="text-sm font-semibold text-white truncate">digitalsalama9@gmail.com</div>
-              <div class="text-[11px] text-slate-400 truncate">administrator</div>
+              <div class="text-sm font-semibold text-white truncate">${me?.displayName || me?.username || 'Not signed in'}</div>
+              <div class="text-[11px] text-slate-400 truncate">${me ? (ROLE_LABELS[me.role] || me.role) : 'Public visitor'}</div>
             </div>
           </div>
         </div>
@@ -175,17 +251,14 @@
               <span class="w-2 h-2 rounded-full bg-[#56B847] animate-pulse"></span>
               <span>Research workspace</span>
             </div>
-            <a href="/app/login.html" class="px-3 py-1.5 rounded-lg border border-slate-300 text-[#0D2757] text-xs font-semibold hover:bg-slate-50 transition-colors">
-              Sign in
-            </a>
-            <a href="/app/login.html" class="px-3 py-1.5 rounded-lg bg-[#0D2757] text-white text-xs font-semibold hover:bg-[#163a7a] transition-colors shadow-sm">
-              Sign out
-            </a>
+            ${me ? `<button id="sign-out-btn" class="px-3 py-1.5 rounded-lg bg-[#0D2757] text-white text-xs font-semibold hover:bg-[#163a7a] transition-colors shadow-sm">Sign out</button>`
+              : `<a href="/app/login.html" class="px-3 py-1.5 rounded-lg bg-[#0D2757] text-white text-xs font-semibold hover:bg-[#163a7a] transition-colors shadow-sm">Sign in</a>`}
           </div>
         </header>
 
         <!-- Page Content -->
         <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+          ${setupBanner}
           ${mainContent}
         </main>
 
@@ -196,7 +269,7 @@
               <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
               <span>Salama Digital is a secure research workspace. It is not a public case-reporting portal or clinical record system.</span>
             </p>
-            <span class="text-slate-400 shrink-0">&copy; 2025 Beyond Reporting &bull; Mombasa &amp; Kilifi</span>
+            <span class="text-slate-400 shrink-0">&copy; 2025 Beyond Reporting &bull; Kilifi</span>
           </div>
         </footer>
       </div>
@@ -218,8 +291,13 @@
     closeBtn?.addEventListener('click', () => toggleDrawer(false));
     backdrop?.addEventListener('click', () => toggleDrawer(false));
 
+    document.getElementById('sign-out-btn')?.addEventListener('click', async () => {
+      try { await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' }); } catch { /* ignore */ }
+      window.location.href = '/app/login.html';
+    });
+
     if (window.lucide) {
       window.lucide.createIcons();
     }
-  };
+  }
 })();

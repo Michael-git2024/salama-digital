@@ -17,9 +17,19 @@ export const ACCOUNT_ROLES = ALL_ROLES.filter((r) => r !== ROLES.PUBLIC);
 export const INSTITUTIONAL_PARTNER_ROLES = Object.freeze([ROLES.POLICE_FOCAL, ROLES.COURT_FOCAL]);
 
 const R = ROLES;
-// Least privilege. System Administrator manages accounts/audit but has NO research-data access (separation of duties).
+// System administrators have full platform CRUD access, while protected partner scopes remain separate.
 export const PERMISSIONS = Object.freeze({
   'users:manage': [R.SYSTEM_ADMIN],
+  // Research records: read / create+update / bulk CSV import / hard delete are separate grants.
+  // Institutional focal persons may read and bulk-import their register extracts, but cannot hand-edit rows.
+  'records:read': [R.SYSTEM_ADMIN, R.PI, R.FIELD_SUPERVISOR, R.DATA_MANAGER, R.FOCAL_PERSON],
+  'records:manage': [R.SYSTEM_ADMIN, R.PI, R.FIELD_SUPERVISOR, R.DATA_MANAGER],
+  'records:import': [R.SYSTEM_ADMIN, R.PI, R.DATA_MANAGER, R.FOCAL_PERSON],
+  'analytics:summary:read': [R.SYSTEM_ADMIN, R.PI, R.FIELD_SUPERVISOR, R.DATA_MANAGER, R.FOCAL_PERSON],
+  'services:manage': [R.SYSTEM_ADMIN, R.FOCAL_PERSON, R.PI],
+  'system:overview': [R.SYSTEM_ADMIN],
+  'users:approve': [R.SYSTEM_ADMIN],
+  'records:delete': [R.SYSTEM_ADMIN],
   'audit:read': [R.SYSTEM_ADMIN, R.PI],
   'datasets:pi:read': [R.PI, R.DATA_MANAGER],
   'instruments:read': [R.PI, R.FIELD_SUPERVISOR, R.ENUMERATOR, R.DATA_MANAGER],
@@ -55,5 +65,8 @@ export const HOME_FOR_ROLE = Object.freeze({
   [ROLES.COURT_FOCAL]: '/dashboard/court',
 });
 
-export const can = (role, perm) => (PERMISSIONS[perm] || []).includes(role);
+export const can = (role, perm) =>
+  role === ROLES.SYSTEM_ADMIN && ['records:read', 'records:manage', 'records:import', 'records:delete', 'analytics:summary:read', 'analytics:aggregate:read', 'services:manage', 'services:read', 'system:overview', 'users:approve', 'users:manage', 'audit:read', 'retention:manage'].includes(perm)
+    ? true
+    : (PERMISSIONS[perm] || []).includes(role);
 export const permissionsFor = (role) => Object.keys(PERMISSIONS).filter((p) => can(role, p));

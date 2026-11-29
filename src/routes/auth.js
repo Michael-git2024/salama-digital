@@ -20,7 +20,7 @@ export function authRoutes({ config, authService }) {
   r.get('/me', requireAuth, (req, res) => {
     const u = req.user;
     res.json({ username: u.username, displayName: u.displayName, role: u.role, mfaEnabled: u.mfaEnabled,
-      mfaEnrollmentRequired: u.mfaEnrollmentRequired, mustChangePassword: u.mustChangePassword,
+      accountStatus: u.accountStatus, mfaEnrollmentRequired: u.mfaEnrollmentRequired, mustChangePassword: u.mustChangePassword,
       permissions: (u.mfaEnrollmentRequired || u.mustChangePassword) ? [] : permissionsFor(u.role) });
   });
   r.post('/mfa/enroll', requireAuth, (req, res) => res.json(authService.beginMfaEnrollment(req.user)));

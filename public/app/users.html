@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -7,39 +8,105 @@
   <title>User Management – Salama Digital</title>
   <script src="/vendor/tailwind.js"></script>
   <script src="/vendor/lucide.js"></script>
+  <script src="/app/js/api.js"></script>
   <script src="/app/js/shell.js"></script>
 </head>
+
 <body>
   <div id="salama-shell">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
       <div>
         <h1 class="text-2xl font-bold text-[#0D2757]">User Management</h1>
-        <p class="text-sm text-slate-500 mt-1">Role-based access control across the seven governance roles defined for Beyond Reporting.</p>
+        <p class="text-sm text-slate-500 mt-1">System Administrator only — approve pending accounts, reassign roles and
+          deactivate access.</p>
       </div>
-      <a href="/app/request-access.html" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F27C22] hover:bg-[#d96a16] text-white text-sm font-semibold shadow-sm transition-all duration-200">
+      <button id="provision-btn"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#F27C22] hover:bg-[#d96a16] text-white text-sm font-semibold shadow-sm transition-all duration-200">
         <i data-lucide="user-plus" class="w-4 h-4"></i>
-        <span>Provision / Request User</span>
-      </a>
+        <span>Provision User</span>
+      </button>
+    </div>
+
+    <!-- Summary cards (live from database) -->
+    <section id="user-summary" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
+    </section>
+
+    <!-- Provision user panel -->
+    <div id="provision-panel" class="hidden bg-white border border-slate-200 rounded-xl p-5 shadow-sm mb-6">
+      <div class="flex items-center justify-between mb-3">
+        <h2 class="text-sm font-bold text-[#0D2757]">Provision a new account</h2>
+        <button id="close-provision" class="p-1 rounded-lg text-slate-400 hover:text-[#0D2757] hover:bg-slate-100"
+          aria-label="Close"><i data-lucide="x" class="w-4 h-4"></i></button>
+      </div>
+      <form id="provision-form" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+        <div>
+          <label for="p-name" class="block text-[11px] font-semibold text-slate-600 mb-1">Full name</label>
+          <input id="p-name" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            placeholder="Jane Wanjiku" />
+        </div>
+        <div>
+          <label for="p-username" class="block text-[11px] font-semibold text-slate-600 mb-1">Email / username</label>
+          <input id="p-username" required class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+            placeholder="j.wanjiku@institution.org" />
+        </div>
+        <div>
+          <label for="p-role" class="block text-[11px] font-semibold text-slate-600 mb-1">Role</label>
+          <select id="p-role" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white"></select>
+        </div>
+        <div>
+          <label for="p-password" class="block text-[11px] font-semibold text-slate-600 mb-1">Temporary password</label>
+          <input id="p-password" type="password" required minlength="12"
+            class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" placeholder="min. 12 characters" />
+        </div>
+        <button type="submit"
+          class="px-4 py-2 rounded-lg bg-[#0D2757] text-white text-xs font-semibold hover:bg-[#163a7a]">Create
+          (pending)</button>
+      </form>
+      <p class="mt-2 text-[11px] text-slate-500">New accounts start as <strong>Pending</strong> and cannot sign in until
+        you approve them.</p>
     </div>
 
     <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+      <div
+        class="px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <h2 class="text-sm font-bold text-[#0D2757]">Accounts</h2>
+        <div class="flex items-center gap-2">
+          <select id="user-filter" aria-label="Filter users by status"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white">
+            <option value="">All statuses</option>
+            <option value="pending">Pending approval</option>
+            <option value="approved">Active</option>
+            <option value="deactivated">Deactivated</option>
+          </select>
+          <button id="refresh-users"
+            class="px-3 py-1.5 rounded-lg border border-slate-300 text-xs font-semibold text-[#0D2757] hover:bg-slate-50 inline-flex items-center gap-1.5">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Refresh
+          </button>
+        </div>
+      </div>
       <div class="overflow-x-auto">
         <table class="min-w-full text-sm text-left">
           <thead class="bg-slate-50 border-b border-slate-200 text-[#0D2757] text-[11px] uppercase tracking-wider">
             <tr>
               <th class="px-5 py-3.5 font-semibold">User</th>
-              <th class="px-5 py-3.5 font-semibold">Institutional Email</th>
+              <th class="px-5 py-3.5 font-semibold">Email / Username</th>
               <th class="px-5 py-3.5 font-semibold">Assigned Role</th>
               <th class="px-5 py-3.5 font-semibold">Status</th>
-              <th class="px-5 py-3.5 font-semibold text-right">Action</th>
+              <th class="px-5 py-3.5 font-semibold text-right">Actions</th>
             </tr>
           </thead>
           <tbody id="users-tbody" class="divide-y divide-slate-100"></tbody>
         </table>
       </div>
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-        <span>7 governance roles configured • MFA enforced for privileged roles</span>
-        <span>Admin View</span>
+      <div id="users-empty" class="hidden"></div>
+      <div
+        class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+        <span id="users-count">Loading accounts…</span>
+        <span>System Administrator view</span>
       </div>
     </div>
   </div>
@@ -49,90 +116,186 @@
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
       <h3 class="text-lg font-bold text-[#0D2757] mb-1">Edit User Role</h3>
       <p id="role-modal-user" class="text-xs text-slate-500 mb-4"></p>
-      <label for="role-select" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Role</label>
-      <select id="role-select" class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22] mb-5">
-        <option>System Admin</option>
-        <option>Principal Investigator</option>
-        <option>Field Supervisor</option>
-        <option>Enumerator</option>
-        <option>Data Manager</option>
-        <option>Institutional Focal Person</option>
-        <option>Public Visitor</option>
-      </select>
+      <label for="role-select"
+        class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Role</label>
+      <select id="role-select"
+        class="w-full px-3 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#F27C22] mb-5"></select>
       <div class="flex justify-end gap-2">
-        <button id="cancel-role" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
-        <button id="save-role" class="px-4 py-2 rounded-lg bg-[#F27C22] text-white text-xs font-semibold hover:bg-[#d96a16]">Save Role</button>
+        <button id="cancel-role"
+          class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">Cancel</button>
+        <button id="save-role"
+          class="px-4 py-2 rounded-lg bg-[#F27C22] text-white text-xs font-semibold hover:bg-[#d96a16]">Save
+          Role</button>
       </div>
     </div>
   </div>
 
   <script>
     initSalamaShell({ activeId: 'users', breadcrumb: 'User Management', pageTitle: 'User Management' }).then(function () {
+      const { apiFetch, toast, skeletonRows, emptyState, setBusy, relativeTime } = window.SalamaAPI;
+      const LABELS = window.SALAMA_ROLE_LABELS;
+      const esc = (v) => String(v ?? '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+      let users = [];
+      let roles = [];
+      let editingId = null;
+      const selfId = null;
 
-    const USERS = [
-      { name: 'Dr. Mercy Mwangi', email: 'm.mwangi@salamadigital.org', role: 'System Admin', status: 'Active' },
-      { name: 'Prof. Rashid Bakari', email: 'r.bakari@pwani.ac.ke', role: 'Principal Investigator', status: 'Active' },
-      { name: 'Josephine Kadzo', email: 'j.kadzo@salamadigital.org', role: 'Field Supervisor', status: 'Active' },
-      { name: 'Fatuma Omar', email: 'f.omar@salamadigital.org', role: 'Enumerator', status: 'Active' },
-      { name: 'Kevin Ochieng', email: 'k.ochieng@salamadigital.org', role: 'Data Manager', status: 'Active' },
-      { name: 'Insp. Miriam Nduku', email: 'm.nduku@police.go.ke', role: 'Institutional Focal Person', status: 'Pending Approval' },
-      { name: 'County Observer', email: 'observer@mombasa.go.ke', role: 'Public Visitor', status: 'Active' },
-    ];
+      const statusBadge = (u) => {
+        if (u.account_status === 'pending') return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Pending approval</span>';
+        if (u.account_status === 'deactivated' || !u.is_active) return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-200 text-slate-600">Deactivated</span>';
+        return '<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#56B847]/15 text-[#146C2E]">Active</span>';
+      };
 
-    let editingIdx = null;
-
-    function renderUsers() {
-      const tbody = document.getElementById('users-tbody');
-      tbody.innerHTML = USERS.map((u, idx) => `
-        <tr class="hover:bg-slate-50 transition-colors">
-          <td class="px-5 py-3.5 font-semibold text-[#0D2757]">${u.name}</td>
-          <td class="px-5 py-3.5 text-slate-600">${u.email}</td>
-          <td class="px-5 py-3.5">
-            <span class="px-2.5 py-1 rounded-md bg-slate-100 text-[#0D2757] text-xs font-semibold">${u.role}</span>
-          </td>
-          <td class="px-5 py-3.5">
-            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold ${u.status === 'Active' ? 'bg-[#56B847]/15 text-[#146C2E]' : 'bg-amber-100 text-amber-800'}">
-              ${u.status}
-            </span>
-          </td>
-          <td class="px-5 py-3.5 text-right">
-            <button onclick="openRoleModal(${idx})"
-              class="px-3 py-1.5 rounded-lg border border-[#0D2757] text-[#0D2757] hover:bg-[#0D2757] hover:text-white text-xs font-semibold transition-all duration-200">
-              Edit Role
-            </button>
-          </td>
-        </tr>
-      `).join('');
-      lucide.createIcons();
-    }
-
-    window.openRoleModal = function (idx) {
-      editingIdx = idx;
-      document.getElementById('role-modal-user').textContent = `${USERS[idx].name} (${USERS[idx].email})`;
-      document.getElementById('role-select').value = USERS[idx].role;
-      const modal = document.getElementById('role-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    };
-
-    const closeRoleModal = () => {
-      const modal = document.getElementById('role-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    };
-
-    document.getElementById('cancel-role').addEventListener('click', closeRoleModal);
-    document.getElementById('save-role').addEventListener('click', () => {
-      if (editingIdx !== null) {
-        USERS[editingIdx].role = document.getElementById('role-select').value;
-        USERS[editingIdx].status = 'Active';
-        renderUsers();
+      async function loadRoles() {
+        roles = await apiFetch('/api/users/roles', { fallback: 'Failed to load roles.' });
+        const options = roles.map((r) => `<option value="${r.role}">${LABELS[r.role] || r.role}</option>`).join('');
+        document.getElementById('p-role').innerHTML = options;
+        document.getElementById('role-select').innerHTML = options;
       }
-      closeRoleModal();
-    });
 
-    renderUsers();
-    }); // end initSalamaShell.then
+      async function loadSummary() {
+        try {
+          const s = await apiFetch('/api/system/overview', { fallback: 'Failed to load the system overview.' });
+          const cards = [
+            ['Total users', s.total_users, 'users', 'bg-[#0D2757]/10 text-[#0D2757]'],
+            ['Active users', s.active_users, 'user-check', 'bg-[#56B847]/10 text-[#146C2E]'],
+            ['Pending approvals', s.pending_users, 'clock', 'bg-[#F27C22]/10 text-[#F27C22]'],
+            ['Database health', s.health?.status === 'ok' ? 'Operational' : 'Degraded', 'database', s.health?.status === 'ok' ? 'bg-[#56B847]/10 text-[#146C2E]' : 'bg-red-50 text-red-600'],
+          ];
+          const grid = document.getElementById('user-summary');
+          grid.innerHTML = cards.map(([label, value, icon, cls]) => `
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center gap-3">
+              <div class="w-9 h-9 rounded-lg ${cls} flex items-center justify-center shrink-0"><i data-lucide="${icon}" class="w-4 h-4"></i></div>
+              <div class="min-w-0">
+                <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">${label}</div>
+                <div class="text-xl font-extrabold text-[#0D2757]">${typeof value === 'number' ? value.toLocaleString() : value}</div>
+              </div>
+            </div>`).join('');
+          lucide.createIcons({ nodes: [grid] });
+        } catch { /* toast already shown */ }
+      }
+
+      async function loadUsers() {
+        const tbody = document.getElementById('users-tbody');
+        const empty = document.getElementById('users-empty');
+        empty.classList.add('hidden');
+        tbody.innerHTML = skeletonRows(5, 5);
+        try {
+          const data = await apiFetch('/api/users', { fallback: 'Failed to load users. Please try again.' });
+          const filter = document.getElementById('user-filter').value;
+          users = filter ? data.filter((u) => (filter === 'approved' ? u.is_active && u.account_status === 'approved' : u.account_status === filter)) : data;
+          if (!users.length) {
+            tbody.innerHTML = '';
+            emptyState(empty, {
+              icon: 'users',
+              title: 'No user accounts found',
+              message: filter ? 'No accounts match this status filter.' : 'No accounts exist yet. Provision a user to get started.',
+            });
+            empty.classList.remove('hidden');
+          } else {
+            tbody.innerHTML = users.map((u) => `
+              <tr class="hover:bg-slate-50 transition-colors">
+                <td class="px-5 py-3.5 font-semibold text-[#0D2757]">${esc(u.display_name)}</td>
+                <td class="px-5 py-3.5 text-slate-600">${esc(u.username)}</td>
+                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-md bg-slate-100 text-[#0D2757] text-xs font-semibold">${LABELS[u.role] || esc(u.role)}</span></td>
+                <td class="px-5 py-3.5">${statusBadge(u)}</td>
+                <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                  ${u.account_status === 'pending' ? `<button data-approve="${u.id}" class="px-2.5 py-1 rounded-lg bg-[#56B847] text-white text-[11px] font-semibold hover:bg-[#146C2E]">Approve</button>` : ''}
+                  <button data-role="${u.id}" class="ml-1 px-2.5 py-1 rounded-lg border border-[#0D2757] text-[#0D2757] text-[11px] font-semibold hover:bg-[#0D2757] hover:text-white">Edit role</button>
+                  ${u.account_status === 'pending' ? '' : u.is_active
+                ? `<button data-deactivate="${u.id}" class="ml-1 px-2.5 py-1 rounded-lg border border-red-200 text-red-600 text-[11px] font-semibold hover:bg-red-50">Deactivate</button>`
+                : `<button data-reactivate="${u.id}" class="ml-1 px-2.5 py-1 rounded-lg border border-[#56B847] text-[#146C2E] text-[11px] font-semibold hover:bg-[#56B847]/10">Reactivate</button>`}
+                </td>
+              </tr>`).join('');
+          }
+          document.getElementById('users-count').textContent = `${users.length} of ${data.length} account(s)`;
+        } catch {
+          tbody.innerHTML = '';
+          document.getElementById('users-count').textContent = 'Unable to load accounts';
+          emptyState(empty, { icon: 'alert-triangle', title: 'Accounts unavailable', message: 'The user directory could not be loaded from the database.' });
+          empty.classList.remove('hidden');
+        }
+      }
+
+      async function patchUser(id, body, successMessage) {
+        try {
+          await apiFetch(`/api/users/${id}`, { method: 'PATCH', body, fallback: 'Failed to update the account.' });
+          toast(successMessage, 'success');
+          loadUsers(); loadSummary();
+        } catch { /* toast already shown */ }
+      }
+
+      document.getElementById('users-tbody').addEventListener('click', async (e) => {
+        const t = e.target;
+        const approve = t.closest('[data-approve]')?.dataset.approve;
+        const role = t.closest('[data-role]')?.dataset.role;
+        const deactivate = t.closest('[data-deactivate]')?.dataset.deactivate;
+        const reactivate = t.closest('[data-reactivate]')?.dataset.reactivate;
+        if (approve) {
+          try {
+            await apiFetch(`/api/users/${approve}/approve`, { method: 'POST', body: {}, fallback: 'Failed to approve the account.' });
+            toast('Account approved — the user can now sign in.', 'success');
+            loadUsers(); loadSummary();
+          } catch { /* toast already shown */ }
+        }
+        if (role) {
+          const u = users.find((x) => x.id === role);
+          editingId = role;
+          document.getElementById('role-modal-user').textContent = `${u.display_name} (${u.username})`;
+          document.getElementById('role-select').value = u.role;
+          document.getElementById('role-modal').classList.remove('hidden');
+          document.getElementById('role-modal').classList.add('flex');
+        }
+        if (deactivate) patchUser(deactivate, { status: 'deactivated' }, 'Account deactivated.');
+        if (reactivate) patchUser(reactivate, { status: 'approved', isActive: true }, 'Account reactivated.');
+      });
+
+      const closeRoleModal = () => { const m = document.getElementById('role-modal'); m.classList.add('hidden'); m.classList.remove('flex'); };
+      document.getElementById('cancel-role').addEventListener('click', closeRoleModal);
+      document.getElementById('save-role').addEventListener('click', async (e) => {
+        const btn = e.currentTarget;
+        setBusy(btn, true, 'Saving…');
+        try {
+          await apiFetch(`/api/users/${editingId}`, { method: 'PATCH', body: { role: document.getElementById('role-select').value }, fallback: 'Failed to change the role.' });
+          toast('Role updated.', 'success');
+          closeRoleModal(); loadUsers(); loadSummary();
+        } catch { /* toast already shown */ } finally { setBusy(btn, false); }
+      });
+
+      // provision
+      const panel = document.getElementById('provision-panel');
+      document.getElementById('provision-btn').addEventListener('click', () => panel.classList.toggle('hidden'));
+      document.getElementById('close-provision').addEventListener('click', () => panel.classList.add('hidden'));
+      document.getElementById('provision-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = e.currentTarget.querySelector('button[type="submit"]');
+        setBusy(btn, true, 'Creating…');
+        try {
+          await apiFetch('/api/users', {
+            method: 'POST', fallback: 'Failed to provision the account.',
+            body: {
+              displayName: document.getElementById('p-name').value.trim(),
+              username: document.getElementById('p-username').value.trim().toLowerCase(),
+              role: document.getElementById('p-role').value,
+              temporaryPassword: document.getElementById('p-password').value,
+              pending: true,
+            },
+          });
+          toast('Account provisioned as pending. Approve it to grant access.', 'success');
+          e.target.reset();
+          panel.classList.add('hidden');
+          loadUsers(); loadSummary();
+        } catch { /* toast already shown */ } finally { setBusy(btn, false); }
+      });
+
+      document.getElementById('user-filter').addEventListener('change', loadUsers);
+      document.getElementById('refresh-users').addEventListener('click', () => { loadUsers(); loadSummary(); });
+
+      loadRoles().catch(() => { });
+      loadUsers();
+      loadSummary();
+    });
   </script>
 </body>
+
 </html>

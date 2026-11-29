@@ -5,7 +5,7 @@ import { ROLES } from '../src/auth/roles.js';
 
 const ingestBody = {
   records: [{
-    coded_ref: 'PGD-001', county: 'Nairobi', offence_category: 'Physical assault',
+    coded_ref: 'PGD-001', county: 'Kilifi', offence_category: 'Physical assault',
     p3_issued: 'Yes', referral_initiated: 'Yes', record_period: '2026-01'
   }],
 };
@@ -38,7 +38,7 @@ describe('ingestion (de-identified abstractions)', () => {
     const { agent: agent } = await login(ctx, ROLES.PI);
     const bad = {
       records: [{
-        coded_ref: 'X', county: 'Nairobi', offence_category: 'assault',
+        coded_ref: 'X', county: 'Kilifi', offence_category: 'assault',
         p3_issued: 'No', referral_initiated: 'No', record_period: '2026-01',
         victim_name: 'Jane Wanjiku'
       }]
@@ -55,7 +55,7 @@ describe('ingestion (de-identified abstractions)', () => {
     for (const val of ['call +254712345678 now', 'reply to a@b.co.ke', 'found at -1.2864,36.8172']) {
       const res = await agent.post('/api/ingest/health').send({
         records: [{
-          county: 'Nairobi', category: 'GBV', clinical_referral: 'No',
+          county: 'Kilifi', category: 'GBV', clinical_referral: 'No',
           service_utilization: val, record_period: '2026-01'
         }]
       });
@@ -64,10 +64,19 @@ describe('ingestion (de-identified abstractions)', () => {
     expect(ctx.repos.beyond.listHealthAbstractions()).toHaveLength(0);
   });
 
-  it('accepts CSV payloads and ingests them as records', async () => {
+  it('rejects records outside Kilifi County', async () => {
+    const ctx = makeApp();
+    const { agent } = await login(ctx, ROLES.DATA_MANAGER);
+    const res = await agent.post('/api/ingest/odpp').send({ records: [{ coded_ref: 'OD-1', county: 'Mombasa', offence_category: 'Defilement', record_period: '2026-02' }] });
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('invalid_county');
+    expect(ctx.repos.beyond.listOdppAbstractions()).toHaveLength(0);
+  });
+
+  it('accepts CSV payloads and ingests them as Kilifi records', async () => {
     const ctx = makeApp();
     const { agent: agent } = await login(ctx, ROLES.DATA_MANAGER);
-    const csv = 'coded_ref,county,offence_category,p3_issued,referral_initiated,record_period\nOD-1,Kisumu,Defilement,Yes,Yes,2026-02';
+    const csv = 'coded_ref,county,offence_category,p3_issued,referral_initiated,record_period\nOD-1,Kilifi,Defilement,Yes,Yes,2026-02';
     const res = await agent.post('/api/ingest/odpp').send({ csv });
     expect(res.status).toBe(201);
     expect(ctx.repos.beyond.listOdppAbstractions()[0].offence_category).toBe('Defilement');
@@ -107,7 +116,7 @@ describe('service directory, readiness and referrals', () => {
   it('enumerator can read services but cannot create them', async () => {
     const ctx = makeApp();
     const { agent: admin } = await login(ctx, ROLES.FOCAL_PERSON);
-    await admin.post('/api/services').send({ name: 'Nairobi RH', type: 'Health', county: 'Nairobi', sub_county: 'Westlands' });
+    await admin.post('/api/services').send({ name: 'Kilifi North RH', type: 'Health', county: 'Kilifi', sub_county: 'Kilifi North' });
     const { agent: enumAgent } = await login(ctx, ROLES.ENUMERATOR);
     expect((await enumAgent.get('/api/services')).status).toBe(200);
     expect((await enumAgent.post('/api/services').send({ name: 'X', type: 'NGO', county: 'c', sub_county: 's' })).status).toBe(403);
@@ -117,9 +126,9 @@ describe('service directory, readiness and referrals', () => {
     const ctx = makeApp();
     const { agent: focal } = await login(ctx, ROLES.FOCAL_PERSON);
     const { agent: svc } = await login(ctx, ROLES.FOCAL_PERSON, {}, 'a');
-    await svc.post('/api/services').send({ name: 'Shelter A', type: 'Shelter', county: 'Nairobi', sub_county: 'Langata' });
+    expect((await svc.post('/api/services').send({ name: 'Shelter A', type: 'Shelter', county: 'Kilifi', sub_county: 'Ganze' })).status).toBe(201);
     const serviceId = (await focal.get('/api/services')).body[0].id;
-    const mk = await focal.post('/api/referrals').send({ coded_record_id: 'R-1', to_service_id: serviceId, county: 'Nairobi', category: 'GBV' });
+    const mk = await focal.post('/api/referrals').send({ coded_record_id: 'R-1', to_service_id: serviceId, county: 'Kilifi', category: 'GBV' });
     expect(mk.status).toBe(201);
     const upd = await focal.post(`/api/referrals/${mk.body.id}/status`).send({ status: 'Not Completed' });
     expect(upd.body.status).toBe('Not Completed');
@@ -138,11 +147,11 @@ describe('service directory, readiness and referrals', () => {
   it('readiness aggregates per county with no individual rows', async () => {
     const ctx = makeApp();
     const { agent: admin } = await login(ctx, ROLES.FOCAL_PERSON, {}, 'a');
-    await admin.post('/api/services').send({ name: 'A', type: 'Police', county: 'Nairobi', sub_county: 'W', open_24_7: true });
-    await admin.post('/api/services').send({ name: 'B', type: 'Shelter', county: 'Nairobi', sub_county: 'E', private_room: true });
+    await admin.post('/api/services').send({ name: 'A', type: 'Police', county: 'Kilifi', sub_county: 'Chonyi', open_24_7: true });
+    await admin.post('/api/services').send({ name: 'B', type: 'Shelter', county: 'Kilifi', sub_county: 'Rabai', private_room: true });
     const { agent: focal } = await login(ctx, ROLES.FOCAL_PERSON, {}, 'b');
     const rows = (await focal.get('/api/readiness')).body;
-    expect(rows).toEqual([{ county: 'Nairobi', services: 2, open_24_7: 1, private_room: 1, verified: 2 }]);
+    expect(rows).toEqual([{ county: 'Kilifi', services: 2, open_24_7: 1, private_room: 1, verified: 2 }]);
   });
 });
 
@@ -152,7 +161,7 @@ describe('aggregate analytics with small-cell suppression', () => {
     const { agent: pi } = await login(ctx, ROLES.PI);
     for (let i = 0; i < 4; i++)
       ctx.repos.beyond.insertResearchRecord({
-        studyId: `S${i}`, county: 'Kisumu', siteType: 'Urban',
+        studyId: `S${i}`, county: 'Kilifi', siteType: 'Urban',
         ageBand: '18-24', category: 'GBV', referralStatus: 'Completed'
       });
     const rows = (await pi.get('/api/analytics/aggregate?group_by=county')).body;
@@ -160,7 +169,7 @@ describe('aggregate analytics with small-cell suppression', () => {
 
     for (let i = 4; i < 6; i++)
       ctx.repos.beyond.insertResearchRecord({
-        studyId: `S${i}`, county: 'Kisumu', siteType: 'Urban',
+        studyId: `S${i}`, county: 'Kilifi', siteType: 'Urban',
         ageBand: '18-24', category: 'GBV', referralStatus: 'Completed'
       });
     const after = (await pi.get('/api/analytics/aggregate?group_by=county')).body;
@@ -177,7 +186,7 @@ describe('retention lifecycle', () => {
     const ctx = makeApp();
     const { agent: pi, user: piUser } = await login(ctx, ROLES.PI);
     const rec = ctx.repos.beyond.insertPoliceAbstraction({
-      codedRef: 'R1', county: 'Nairobi',
+      codedRef: 'R1', county: 'Kilifi',
       offenceCategory: 'Assault', p3Issued: 'No', referralInitiated: 'No', recordPeriod: '2026-01', createdBy: piUser.id
     });
     for (const status of ['flagged_for_deletion', 'anonymized'])

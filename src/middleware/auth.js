@@ -38,6 +38,7 @@ export function blockInstitutionalPartners(audit) {
 export function requirePermission(perm, audit) {
   return (req, _res, next) => {
     if (!req.user) return next(new HttpError(401, 'unauthenticated', 'Authentication required.'));
+    if (req.user.accountStatus === 'pending') return next(new HttpError(403, 'account_pending', 'Your account is awaiting System Administrator approval.'));
     if (req.user.mustChangePassword) return next(new HttpError(403, 'password_change_required', 'Change your password first.'));
     if (req.user.mfaEnrollmentRequired) return next(new HttpError(403, 'mfa_enrollment_required', 'Enrol in MFA first.'));
     if (!can(req.user.role ?? ROLES.PUBLIC, perm)) {

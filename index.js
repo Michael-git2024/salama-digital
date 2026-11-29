@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const path = require('path');
 const fs = require('fs');
 const Database = require('better-sqlite3');
@@ -81,7 +81,7 @@ app.post('/api/users', auth, role('administrator'), (req, res) => {
 app.get('/api/records', auth, (req, res) => res.json(db.prepare('SELECT id,county,site_type,category,period,source,referral_status,created_at FROM research_records ORDER BY id DESC').all()));
 
 app.post('/api/records', auth, role('administrator', 'principal_investigator', 'data_manager'), (req, res) => {
-  const county = ['Mombasa', 'Kilifi'].includes(b.county) ? b.county : null;
+  const county = ['Kilifi', 'Kilifi'].includes(b.county) ? b.county : null;
   const allowedCategory = ['Domestic/IPV', 'Sexual violence', 'Child/forced marriage', 'Technology-facilitated GBV', 'Other approved category'];
   const stmt = db.prepare('INSERT INTO research_records(county,site_type,category,period,source,referral_status) VALUES(?,?,?,?,?,?)');
   audit(req.user.email, 'create_research_record', `Record ${result.lastInsertRowid}`); 

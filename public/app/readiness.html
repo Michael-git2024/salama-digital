@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -7,116 +8,140 @@
   <title>Institutional Readiness – Salama Digital</title>
   <script src="/vendor/tailwind.js"></script>
   <script src="/vendor/lucide.js"></script>
+  <script src="/app/js/api.js"></script>
   <script src="/app/js/shell.js"></script>
 </head>
+
 <body>
   <div id="salama-shell">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
       <div>
         <h1 class="text-2xl font-bold text-[#0D2757]">Institutional Readiness</h1>
-        <p class="text-sm text-slate-500 mt-1">Structured readiness checklist across partner Police Gender Desks, GBVRCs, and Shelters.</p>
+        <p class="text-sm text-slate-500 mt-1">Structured readiness checklist across partner Police Gender Desks,
+          GBVRCs, NGOs and Shelters.</p>
       </div>
-      <div class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[#0D2757] shadow-sm">
-        4 Institutions Audited
+      <div id="audited-count"
+        class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white border border-slate-200 text-[#0D2757] shadow-sm">
+        Loading from database…
       </div>
     </div>
 
-    <div id="readiness-list" class="space-y-6"></div>
+    <div id="readiness-summary" class="grid sm:grid-cols-3 gap-4 mb-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
+      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
+    </div>
+
+    <div id="readiness-list" class="space-y-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm animate-pulse h-40"></div>
+      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm animate-pulse h-40"></div>
+    </div>
   </div>
 
   <script>
-    initSalamaShell({ activeId: 'readiness', breadcrumb: 'Institutional Readiness', pageTitle: 'Institutional Readiness' }).then(function () {
+    initSalamaShell({ activeId: 'readiness', breadcrumb: 'Institutional Readiness', pageTitle: 'Institutional Readiness' }).then(window.salamaReady).then(function () {
+      const { apiFetch, toast, emptyState } = window.SalamaAPI;
+      const esc = (v) => String(v ?? '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+      const canEdit = ['system_administrator', 'principal_investigator', 'institutional_focal_person'].includes(window.SALAMA_USER?.role);
+      let services = [];
 
-    const INSTITUTIONS = [
-      {
-        name: 'Mombasa Central Police Gender Desk',
-        county: 'Mombasa • Police',
-        checks: [
-          { label: 'Operating Hours Verified', value: 'Yes' },
-          { label: 'Privacy Space Available', value: 'Partial' },
-          { label: 'Staffing Adequate', value: 'Yes' },
-        ],
-      },
-      {
-        name: 'Coast General Teaching & Referral GBVRC',
-        county: 'Mombasa • Health',
-        checks: [
-          { label: 'Operating Hours Verified', value: 'Yes' },
-          { label: 'Privacy Space Available', value: 'Yes' },
-          { label: 'Staffing Adequate', value: 'Yes' },
-        ],
-      },
-      {
-        name: 'Malindi Sub-County Police Gender Desk',
-        county: 'Kilifi • Police',
-        checks: [
-          { label: 'Operating Hours Verified', value: 'Yes' },
-          { label: 'Privacy Space Available', value: 'No' },
-          { label: 'Staffing Adequate', value: 'Partial' },
-        ],
-      },
-      {
-        name: 'Kilifi County Referral Hospital GBVRC',
-        county: 'Kilifi • Health',
-        checks: [
-          { label: 'Operating Hours Verified', value: 'Yes' },
-          { label: 'Privacy Space Available', value: 'Yes' },
-          { label: 'Staffing Adequate', value: 'Partial' },
-        ],
-      },
-    ];
+      function btnStyle(option, current) {
+        if (option !== current) return 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50';
+        if (option === 'Yes') return 'bg-[#56B847] text-[#0D2757] border-[#56B847] font-bold';
+        if (option === 'Partial') return 'bg-[#F27C22] text-white border-[#F27C22] font-bold';
+        return 'bg-[#0D2757] text-white border-[#0D2757] font-bold';
+      }
 
-    const OPTIONS = ['Yes', 'Partial', 'No'];
+      function checksFor(s) {
+        return [
+          { key: 'operating_hours', label: 'Operating Hours Verified', value: s.operating_hours_verified ? 'Yes' : 'No', bind: 'operating_hours_verified' },
+          { key: 'private_room', label: 'Privacy Space Available', value: s.private_room ? 'Yes' : 'No', bind: 'private_room' },
+          { key: 'staffing', label: 'Staffing Adequate', value: s.staffing_adequate, bind: 'staffing_adequate' },
+        ];
+      }
 
-    function btnStyle(option, current) {
-      if (option !== current) return 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50';
-      if (option === 'Yes') return 'bg-[#56B847] text-[#0D2757] border-[#56B847] font-bold';
-      if (option === 'Partial') return 'bg-[#F27C22] text-white border-[#F27C22] font-bold';
-      return 'bg-[#0D2757] text-white border-[#0D2757] font-bold';
-    }
-
-    function renderReadiness() {
-      const container = document.getElementById('readiness-list');
-      container.innerHTML = INSTITUTIONS.map((inst, iIdx) => `
-        <section class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-          <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <div>
-              <h2 class="text-base font-bold text-[#0D2757]">${inst.name}</h2>
-              <p class="text-xs text-slate-500">${inst.county}</p>
-            </div>
-            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-[#146C2E]">
-              <i data-lucide="shield-check" class="w-4 h-4"></i>
-              Q1 2025 Audit
-            </span>
-          </div>
-          <div class="divide-y divide-slate-100">
-            ${inst.checks.map((chk, cIdx) => `
-              <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors">
-                <span class="text-sm font-medium text-[#0D2757]">${chk.label}</span>
-                <div class="inline-flex rounded-lg shadow-sm" role="group">
-                  ${OPTIONS.map((opt, oIdx) => {
-                    const round = oIdx === 0 ? 'rounded-l-lg' : oIdx === 2 ? 'rounded-r-lg -ml-px' : '-ml-px';
-                    return `<button type="button" onclick="setCheck(${iIdx}, ${cIdx}, '${opt}')"
-                      class="px-3.5 py-1.5 text-xs border ${round} transition-all duration-150 ${btnStyle(opt, chk.value)}">
-                      ${opt}
-                    </button>`;
-                  }).join('')}
-                </div>
+      function render() {
+        const list = document.getElementById('readiness-list');
+        if (!services.length) {
+          emptyState(list, {
+            icon: 'shield-off',
+            title: 'No institutions to assess yet',
+            message: 'Add facilities to the service directory to run institutional readiness checks.',
+            action: { href: '/app/directory.html', label: 'Open service directory' },
+          });
+          return;
+        }
+        list.innerHTML = services.map((s) => `
+          <section class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+            <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h2 class="text-base font-bold text-[#0D2757]">${esc(s.name)}</h2>
+                <p class="text-xs text-slate-500">${esc(s.county)} • ${esc(s.sub_county)} • ${esc(s.type)}</p>
               </div>
-            `).join('')}
-          </div>
-        </section>
-      `).join('');
-      lucide.createIcons();
-    }
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold ${s.verified ? 'text-[#146C2E]' : 'text-amber-700'}">
+                <i data-lucide="${s.verified ? 'shield-check' : 'shield-alert'}" class="w-4 h-4"></i>
+                ${s.verified ? 'Verified' : 'Pending verification'} · ${s.last_audited_at ? new Date(s.last_audited_at).toLocaleDateString() : 'not audited'}
+              </span>
+            </div>
+            <div class="divide-y divide-slate-100">
+              ${checksFor(s).map((chk) => `
+                <div class="px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors">
+                  <span class="text-sm font-medium text-[#0D2757]">${chk.label}</span>
+                  <div class="inline-flex rounded-lg shadow-sm" role="group">
+                    ${['Yes', 'Partial', 'No'].map((opt, oIdx) => {
+          const round = oIdx === 0 ? 'rounded-l-lg' : oIdx === 2 ? 'rounded-r-lg -ml-px' : '-ml-px';
+          return `<button type="button" ${canEdit ? `data-set="${s.id}" data-check="${chk.key}" data-value="${opt}"` : 'disabled'} aria-pressed="${opt === chk.value}"
+                        class="px-3.5 py-1.5 text-xs border ${round} transition-all duration-150 ${btnStyle(opt, chk.value)} ${canEdit ? '' : 'cursor-not-allowed opacity-60'}">
+                        ${opt}
+                      </button>`;
+        }).join('')}
+                  </div>
+                </div>`).join('')}
+            </div>
+          </section>`).join('');
+        document.getElementById('audited-count').textContent = `${services.length} institution${services.length === 1 ? '' : 's'} in directory`;
+        lucide.createIcons({ nodes: [list] });
+      }
 
-    window.setCheck = function (iIdx, cIdx, val) {
-      INSTITUTIONS[iIdx].checks[cIdx].value = val;
-      renderReadiness();
-    };
+      async function load() {
+        try {
+          services = await apiFetch('/api/services', { fallback: 'Failed to load institutional readiness data.' });
+        } catch {
+          services = [];
+        }
+        render();
+        try {
+          const rows = await apiFetch('/api/readiness', { fallback: 'Failed to load readiness totals.' });
+          const totals = rows.reduce((a, r) => ({ services: a.services + r.services, verified: a.verified + r.verified, open: a.open + r.open_24_7, private: a.private + r.private_room }), { services: 0, verified: 0, open: 0, private: 0 });
+          const grid = document.getElementById('readiness-summary');
+          grid.innerHTML = [
+            ['Facilities assessed', totals.services, 'building-2'],
+            ['Verified readiness', totals.verified, 'badge-check'],
+            ['24/7 coverage', totals.open, 'clock'],
+          ].map(([label, value, icon]) => `
+            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#0D2757]/10 text-[#0D2757] flex items-center justify-center"><i data-lucide="${icon}" class="w-5 h-5"></i></div>
+              <div><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">${label}</div>
+              <div class="text-2xl font-extrabold text-[#0D2757]">${value.toLocaleString()}</div></div>
+            </div>`).join('');
+          lucide.createIcons({ nodes: [grid] });
+        } catch { /* toast already shown */ }
+      }
 
-    renderReadiness();
-    }); // end initSalamaShell.then
+      document.getElementById('readiness-list').addEventListener('click', async (e) => {
+        const btn = e.target.closest('[data-set]');
+        if (!btn) return;
+        const { set: id, check, value } = btn.dataset;
+        try {
+          await apiFetch(`/api/services/${id}`, { method: 'PATCH', body: { [check]: value }, fallback: 'Failed to save the readiness update.' });
+          toast('Readiness check saved.', 'success', 2500);
+          load();
+        } catch { /* toast already shown */ }
+      });
+
+      load();
+    });
   </script>
 </body>
+
 </html>

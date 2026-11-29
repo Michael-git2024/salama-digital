@@ -18,15 +18,37 @@ export function createAuthService({ config, users, sessions, audit }) {
   const hashPassword = (pw) => bcrypt.hash(pw, config.bcryptCost || 12);
   const mfaRequiredFor = (u) => config.mfaRequiredRoles.includes(u.role);
 
-  async function createUser({ username, displayName, password, role, actorId, mustChangePassword = true }) {
+  async function createUser({ username, displayName, password, role, actorId, mustChangePassword = true, pending = false }) {
     if (!ACCOUNT_ROLES.includes(role)) throw new HttpError(400, 'invalid_role', 'Role cannot hold an account.');
     if (!/^[a-z0-9._@-]{3,80}$/.test(username || '')) throw new HttpError(400, 'invalid_username', 'Username/Email: 3-80 chars a-z 0-9 . _ @ -');
     if (!displayName || displayName.length > 100) throw new HttpError(400, 'invalid_name', 'Display name required.');
     validatePassword(password);
     if (users.findByUsername(username)) throw new HttpError(409, 'username_taken', 'Username already exists.');
-    const u = users.create({ username, displayName, passwordHash: await hashPassword(password), role, mustChangePassword });
-    audit.log({ actorId, action: 'user.create', entityType: 'user', entityId: u.id });
+    const u = users.create({ username, displayName, passwordHash: await hashPassword(password), role, mustChangePassword,
+      accountStatus: pending ? 'pending' : 'approved' });
+    audit.log({ actorId, action: pending ? 'user.request' : 'user.create', entityType: 'user', entityId: u.id });
     return u;
+  }
+
+  function changeRole(actorId, targetId, role) {
+    if (!ACCOUNT_ROLES.includes(role)) throw new HttpError(400, 'invalid_role', 'Role cannot hold an account.');
+    const t = users.findById(targetId);
+    if (!t) throw new HttpError(404, 'not_found', 'User not found.');
+    if (actorId === targetId) throw new HttpError(400, 'self_role_change', 'You cannot change your own role.');
+    users.setRole(targetId, role);
+    audit.log({ actorId, action: 'user.role.change', entityType: 'user', entityId: targetId });
+    return users.findById(targetId);
+  }
+
+  function setStatus(actorId, targetId, status) {
+    if (!['pending', 'approved', 'deactivated'].includes(status)) throw new HttpError(400, 'invalid_status', 'status must be pending|approved|deactivated');
+    const t = users.findById(targetId);
+    if (!t) throw new HttpError(404, 'not_found', 'User not found.');
+    if (actorId === targetId && status !== 'approved') throw new HttpError(400, 'self_deactivate', 'You cannot suspend your own account.');
+    users.setStatus(targetId, status);
+    if (status !== 'approved') sessions.revokeAllForUser(targetId);
+    audit.log({ actorId, action: `user.${status}`, entityType: 'user', entityId: targetId });
+    return users.findById(targetId);
   }
 
   async function login({ username, password, totp }) {
@@ -81,6 +103,7 @@ export function createAuthService({ config, users, sessions, audit }) {
       mfaEnabled: !!u.mfa_enabled,
       mfaEnrollmentRequired: mfaRequiredFor(u) && !u.mfa_enabled,
       mustChangePassword: !!u.must_change_password,
+      accountStatus: u.account_status ?? 'approved',
     };
   }
 
@@ -117,5 +140,5 @@ export function createAuthService({ config, users, sessions, audit }) {
     audit.log({ actorId, action: active ? 'user.reactivate' : 'user.deactivate', entityType: 'user', entityId: targetId });
   }
 
-  return { hashPassword, createUser, login, authenticate, logout, beginMfaEnrollment, confirmMfa, changePassword, setActive };
+  return { hashPassword, createUser, changeRole, setStatus, login, authenticate, logout, beginMfaEnrollment, confirmMfa, changePassword, setActive };
 }

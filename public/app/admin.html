@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>System Administration – Salama Digital</title>
+  <script src="/vendor/tailwind.js"></script>
+  <script src="/vendor/lucide.js"></script>
+  <script src="/app/js/api.js"></script>
+  <script src="/app/js/shell.js"></script>
+</head>
+
+<body>
+  <div id="salama-shell">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-[#0D2757]">System Administration</h1>
+        <p class="text-sm text-slate-500 mt-1">Full-platform overview — users, database records and live system health.
+        </p>
+      </div>
+      <button id="refresh-admin"
+        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg border border-[#0D2757] text-[#0D2757] hover:bg-[#0D2757] hover:text-white text-sm font-semibold transition-all duration-200">
+        <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+        <span>Refresh</span>
+      </button>
+    </div>
+
+    <!-- Overview metric cards (GET /api/system/overview) -->
+    <section id="admin-metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm animate-pulse h-32"></div>
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm animate-pulse h-32"></div>
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm animate-pulse h-32"></div>
+      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm animate-pulse h-32"></div>
+    </section>
+
+    <div class="grid lg:grid-cols-3 gap-6">
+      <!-- System health -->
+      <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+        <div class="flex items-center gap-2 mb-4">
+          <i data-lucide="activity" class="w-5 h-5 text-[#56B847]"></i>
+          <h2 class="text-base font-bold text-[#0D2757]">System health</h2>
+        </div>
+        <ul id="health-list" class="space-y-3 text-sm">
+          <li class="h-10 rounded-lg bg-slate-100 animate-pulse"></li>
+          <li class="h-10 rounded-lg bg-slate-100 animate-pulse"></li>
+          <li class="h-10 rounded-lg bg-slate-100 animate-pulse"></li>
+        </ul>
+      </section>
+
+      <!-- Pending approvals -->
+      <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm lg:col-span-2">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <i data-lucide="user-clock" class="w-5 h-5 text-[#F27C22]"></i>
+            <h2 class="text-base font-bold text-[#0D2757]">Accounts awaiting approval</h2>
+          </div>
+          <a href="/app/users.html" class="text-[11px] font-semibold text-[#0D2757] hover:text-[#F27C22]">Manage users
+            &rarr;</a>
+        </div>
+        <div id="pending-list" class="space-y-2">
+          <div class="h-12 rounded-lg bg-slate-100 animate-pulse"></div>
+          <div class="h-12 rounded-lg bg-slate-100 animate-pulse"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Full access quick actions -->
+    <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm mt-6">
+      <h2 class="text-base font-bold text-[#0D2757] mb-4">Full platform access</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <a href="/app/records.html"
+          class="p-4 rounded-xl border border-slate-200 hover:border-[#F27C22] hover:shadow-sm transition-all">
+          <i data-lucide="database" class="w-5 h-5 text-[#F27C22]"></i>
+          <p class="mt-2 text-sm font-semibold text-[#0D2757]">Research records</p>
+          <p class="text-[11px] text-slate-500">Create, edit, import and delete records</p>
+        </a>
+        <a href="/app/abstraction.html"
+          class="p-4 rounded-xl border border-slate-200 hover:border-[#F27C22] hover:shadow-sm transition-all">
+          <i data-lucide="file-plus-2" class="w-5 h-5 text-[#F27C22]"></i>
+          <p class="mt-2 text-sm font-semibold text-[#0D2757]">Abstraction form</p>
+          <p class="text-[11px] text-slate-500">Write de-identified records directly</p>
+        </a>
+        <a href="/app/directory.html"
+          class="p-4 rounded-xl border border-slate-200 hover:border-[#F27C22] hover:shadow-sm transition-all">
+          <i data-lucide="map-pin" class="w-5 h-5 text-[#F27C22]"></i>
+          <p class="mt-2 text-sm font-semibold text-[#0D2757]">Service directory</p>
+          <p class="text-[11px] text-slate-500">Register and verify facilities</p>
+        </a>
+        <a href="/app/users.html"
+          class="p-4 rounded-xl border border-slate-200 hover:border-[#F27C22] hover:shadow-sm transition-all">
+          <i data-lucide="users" class="w-5 h-5 text-[#F27C22]"></i>
+          <p class="mt-2 text-sm font-semibold text-[#0D2757]">User management</p>
+          <p class="text-[11px] text-slate-500">Approve, promote and deactivate</p>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    initSalamaShell({ activeId: 'admin', breadcrumb: 'System Administration', pageTitle: 'System Administration' }).then(function () {
+      const { apiFetch, toast, emptyState, relativeTime } = window.SalamaAPI;
+      const LABELS = window.SALAMA_ROLE_LABELS;
+      const esc = (v) => String(v ?? '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
+      const fmt = (n) => Number(n || 0).toLocaleString();
+
+      function card(label, value, note, icon, cls) {
+        return `
+          <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-sm">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">${label}</span>
+              <div class="w-10 h-10 rounded-xl ${cls} flex items-center justify-center"><i data-lucide="${icon}" class="w-5 h-5"></i></div>
+            </div>
+            <div class="mt-2 text-3xl font-extrabold text-[#0D2757] tracking-tight">${value}</div>
+            <div class="mt-1.5 text-xs text-slate-500">${note}</div>
+          </div>`;
+      }
+
+      async function loadOverview() {
+        try {
+          const s = await apiFetch('/api/system/overview', { fallback: 'Failed to load the system overview. Please try again.' });
+          const grid = document.getElementById('admin-metrics');
+          grid.innerHTML = [
+            card('Total system users', fmt(s.total_users), `${fmt(s.active_users)} active · ${fmt(s.pending_users)} pending approval`, 'users', 'bg-[#0D2757]/10 text-[#0D2757]'),
+            card('Database records', fmt(s.total_records), 'Rows stored in research_records', 'database', 'bg-[#F27C22]/10 text-[#F27C22]'),
+            card('Active sites', fmt(s.active_sites), 'Distinct county / site-type pairs', 'map-pin', 'bg-[#56B847]/10 text-[#146C2E]'),
+            card('Pending flags', fmt(s.pending_flags), 'Records awaiting retention review', 'flag', 'bg-amber-100 text-amber-700'),
+          ].join('');
+
+          const healthy = s.health?.status === 'ok';
+          document.getElementById('health-list').innerHTML = `
+            <li class="flex items-center justify-between p-3 rounded-lg bg-[#F8FAFC] border border-slate-100">
+              <span class="font-medium text-[#0D2757]">API service</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold ${healthy ? 'text-[#146C2E]' : 'text-red-600'}"><span class="w-2 h-2 rounded-full ${healthy ? 'bg-[#56B847] animate-pulse' : 'bg-red-500'}"></span>${healthy ? 'Operational' : 'Degraded'}</span>
+            </li>
+            <li class="flex items-center justify-between p-3 rounded-lg bg-[#F8FAFC] border border-slate-100">
+              <span class="font-medium text-[#0D2757]">Database</span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-semibold ${healthy ? 'text-[#146C2E]' : 'text-red-600'}"><span class="w-2 h-2 rounded-full ${healthy ? 'bg-[#56B847]' : 'bg-red-500'}"></span>${s.health?.database === 'ok' ? 'Connected' : 'Unavailable'}</span>
+            </li>
+            <li class="flex items-center justify-between p-3 rounded-lg bg-[#F8FAFC] border border-slate-100">
+              <span class="font-medium text-[#0D2757]">Last checked</span>
+              <span class="text-xs text-slate-500">${s.health?.checked_at ? new Date(s.health.checked_at).toLocaleString() : '—'}</span>
+            </li>`;
+          lucide.createIcons({ nodes: [grid, document.getElementById('health-list')] });
+        } catch {
+          document.getElementById('health-list').innerHTML = '<li class="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">Health check failed. The server may be unreachable.</li>';
+        }
+      }
+
+      async function loadPending() {
+        const list = document.getElementById('pending-list');
+        try {
+          const users = await apiFetch('/api/users', { fallback: 'Failed to load pending accounts.' });
+          const pending = users.filter((u) => u.account_status === 'pending');
+          if (!pending.length) {
+            list.innerHTML = '<p class="text-sm text-slate-400 py-6 text-center">No accounts are awaiting approval.</p>';
+            return;
+          }
+          list.innerHTML = pending.map((u) => `
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-lg bg-[#F8FAFC] border border-amber-200">
+              <div>
+                <p class="text-sm font-semibold text-[#0D2757]">${esc(u.display_name)} <span class="text-xs font-normal text-slate-500">(${esc(u.username)})</span></p>
+                <p class="text-[11px] text-slate-500">${LABELS[u.role] || esc(u.role)} · requested ${relativeTime(u.created_at)}</p>
+              </div>
+              <div class="flex gap-2">
+                <button data-approve="${u.id}" class="px-3 py-1.5 rounded-lg bg-[#56B847] text-white text-xs font-semibold hover:bg-[#146C2E]">Approve</button>
+                <button data-reject="${u.id}" class="px-3 py-1.5 rounded-lg border border-red-200 text-red-600 text-xs font-semibold hover:bg-red-50">Reject</button>
+              </div>
+            </div>`).join('');
+        } catch {
+          list.innerHTML = '<p class="text-sm text-slate-400 py-6 text-center">Pending accounts could not be loaded.</p>';
+        }
+      }
+
+      document.getElementById('pending-list').addEventListener('click', async (e) => {
+        const approve = e.target.closest('[data-approve]')?.dataset.approve;
+        const reject = e.target.closest('[data-reject]')?.dataset.reject;
+        try {
+          if (approve) {
+            await apiFetch(`/api/users/${approve}/approve`, { method: 'POST', body: {}, fallback: 'Failed to approve the account.' });
+            toast('Account approved.', 'success');
+          }
+          if (reject) {
+            await apiFetch(`/api/users/${reject}`, { method: 'PATCH', body: { status: 'deactivated' }, fallback: 'Failed to reject the account.' });
+            toast('Access request rejected.', 'info');
+          }
+          if (approve || reject) { loadOverview(); loadPending(); }
+        } catch { /* toast already shown */ }
+      });
+
+      document.getElementById('refresh-admin').addEventListener('click', () => {
+        loadOverview(); loadPending();
+        toast('System overview refreshed.', 'info', 2500);
+      });
+
+      loadOverview();
+      loadPending();
+    });
+  </script>
+</body>
+
+</html>
