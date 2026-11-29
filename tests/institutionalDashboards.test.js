@@ -1,4 +1,4 @@
-﻿import { describe, it, expect } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import request from 'supertest';
 import { readFileSync } from 'node:fs';
 import { makeApp, loggedIn, PW } from './helpers.js';
