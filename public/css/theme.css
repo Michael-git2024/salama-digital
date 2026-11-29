@@ -46,7 +46,8 @@ body {
 .card {
   background: var(--white);
   border: 1px solid var(--border);
-  border-radius: 10px;
+  border-radius: 6px;
+  box-shadow: none;
 }
 
 .btn {
@@ -57,7 +58,7 @@ body {
   font-size: 13px;
   font-weight: 600;
   padding: 8px 14px;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid transparent;
   cursor: pointer;
   transition: background-color .15s ease, border-color .15s ease, color .15s ease;
@@ -105,19 +106,20 @@ body {
   width: 100%;
   font-size: 13px;
   color: var(--text);
-  background: var(--white);
+  background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 6px;
   padding: 8px 10px;
   outline: none;
-  transition: border-color .15s ease, box-shadow .15s ease;
+  transition: border-color .15s ease, background-color .15s ease;
 }
 
 .input:focus,
 .select:focus,
 .textarea:focus {
-  border-color: var(--orange);
-  box-shadow: 0 0 0 3px rgba(242, 124, 34, .15);
+  background: var(--white);
+  border-color: var(--navy);
+  box-shadow: 0 0 0 1px var(--navy);
 }
 
 .input.invalid,

@@ -68,6 +68,14 @@ export function createAuthService({ config, users, sessions, audit }) {
       audit.log({ actorId: u.id, action: u.is_active ? 'auth.login' : 'auth.login.inactive', outcome: 'failure' });
       throw new HttpError(401, 'invalid_credentials', 'Invalid credentials.'); // same message for inactive: no account enumeration
     }
+    if (u.account_status === 'pending') {
+      audit.log({ actorId: u.id, action: 'auth.login.pending', outcome: 'denied' });
+      throw new HttpError(403, 'account_pending', 'Your account access request is pending administrator approval.');
+    }
+    if (u.account_status === 'deactivated') {
+      audit.log({ actorId: u.id, action: 'auth.login.deactivated', outcome: 'denied' });
+      throw new HttpError(403, 'account_deactivated', 'This account has been deactivated. Contact your administrator.');
+    }
     if (u.mfa_enabled) {
       if (!totp) throw new HttpError(401, 'mfa_required', 'Authentication code required.');
       const ok = authenticator.check(String(totp), decryptField(u.mfa_secret_enc, config.mfaEncKey));

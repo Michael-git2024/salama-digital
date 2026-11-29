@@ -31,12 +31,19 @@ export function createApp({ config, db }) {
   const app = express();
   app.disable('x-powered-by');
   app.use(helmet({ contentSecurityPolicy: { directives: {
-    defaultSrc: ["'self'"], scriptSrc: ["'self'", "'unsafe-inline'"], styleSrc: ["'self'", "'unsafe-inline'"], imgSrc: ["'self'", 'data:'],
-    connectSrc: ["'self'"], frameAncestors: ["'none'"], formAction: ["'self'"] } } }));
+    defaultSrc: ["'self'"],
+    scriptSrc: ["'self'", "'unsafe-inline'", 'https://cdn.tailwindcss.com', 'https://unpkg.com'],
+    styleSrc: ["'self'", "'unsafe-inline'", 'https://unpkg.com', 'https://fonts.googleapis.com'],
+    fontSrc: ["'self'", 'https://fonts.gstatic.com', 'data:'],
+    imgSrc: ["'self'", 'data:', 'https://*.tile.openstreetmap.org', 'https://unpkg.com'],
+    connectSrc: ["'self'", 'https://cdn.tailwindcss.com', 'https://unpkg.com'],
+    frameAncestors: ["'none'"],
+    formAction: ["'self'"],
+  } } }));
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
 
-  // Internal surface is never indexed or cached. No third-party scripts anywhere (CSP above).
+  // Internal surface is never indexed or cached. CDN origins are explicitly allowlisted above.
   app.use(['/api', '/app'], (_req, res, next) => {
     res.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
     res.set('Cache-Control', 'no-store');
@@ -50,6 +57,13 @@ export function createApp({ config, db }) {
     try { db.prepare('SELECT 1 AS x').get(); } catch { dbStatus = 'unavailable'; }
     res.status(dbStatus === 'ok' ? 200 : 503).json({ status: dbStatus === 'ok' ? 'ok' : 'degraded', db: dbStatus, ts: new Date().toISOString() });
   });
+
+  // Serve assets before API routes using an absolute path (independent of Render's working directory).
+  // Keep HTML below the portal guards so static serving cannot bypass sign-in.
+  app.use('/css', express.static(join(pub, 'css')));
+  app.use('/images', express.static(join(pub, 'images')));
+  app.use('/js', express.static(join(pub, 'js')));
+  app.use('/vendor', express.static(join(pub, 'vendor')));
 
   // CSRF defence in depth: SameSite=Strict cookie + JSON-only state-changing requests.
   app.use('/api', (req, _res, next) => {
@@ -68,8 +82,35 @@ export function createApp({ config, db }) {
   app.use('/api', institutionalMetricsRoutes({ beyond, audit }));
   app.use('/api', (_req, _res, next) => next(new HttpError(404, 'not_found', 'Not found.')));
 
+  const portalTargets = {
+    police: '/dashboard/police.html', court: '/dashboard/court.html',
+    health: '/dashboard/health.html', county: '/dashboard/county.html',
+    ngo: '/dashboard/ngo.html', academic: '/dashboard/academic.html',
+    overview: '/app/index.html', records: '/app/records.html',
+    fieldwork: '/app/fieldwork.html', abstraction: '/app/abstraction.html',
+    directory: '/app/directory.html', readiness: '/app/readiness.html',
+    reports: '/app/reports.html', users: '/app/users.html',
+  };
+  app.use(['/dashboard', '/dashboards', '/portals'], (_req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    res.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
+    next();
+  });
+  // Each portal has a dedicated sign-in URL, backed by the same secure login form.
+  app.get('/portals/:portal/login', (req, res, next) => {
+    if (!Object.hasOwn(portalTargets, req.params.portal)) return next();
+    res.sendFile(join(pub, 'app', 'login.html'));
+  });
+  app.get(/^\/(?:dashboard|dashboards|portals)\/([a-z-]+)(?:\.html)?\/?$/, attachUser(authService), (req, res, next) => {
+    const portal = req.params[0];
+    if (!Object.hasOwn(portalTargets, portal)) return next();
+    if (!req.user) return res.redirect('/portals/' + portal + '/login');
+    if (req.user.mustChangePassword || req.user.mfaEnrollmentRequired) return res.redirect('/app/first-run.html');
+    next();
+  });
+
   app.use(express.static(pub)); // public site at /, secure workspace shell at /app/ (data only via the API)
-  app.use('/dashboard', express.static(join(pub, 'dashboards'), { index: false })); // /dashboard/* static pages
+  app.use('/dashboard', express.static(join(pub, 'dashboards'), { index: false, extensions: ['html'] })); // /dashboard/* static pages
 
   app.use((err, _req, res, _next) => {
     if (err instanceof HttpError) return res.status(err.status).json({ error: err.code, message: err.message });

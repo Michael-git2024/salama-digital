@@ -6,37 +6,42 @@
   <meta name="robots" content="noindex,nofollow,noarchive" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>Sign In – Salama Digital</title>
-  <script src="/vendor/tailwind.js"></script>
-  <script src="/vendor/lucide.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
             navy: '#0D2757',
-            orange: '#F27C22',
             leaf: '#56B847',
-            deepGreen: '#146C2E',
-            surface: '#F8FAFC',
+            orange: '#F27C22',
+            deepgreen: '#146C2E',
+            surface: '#F8FAFC'
           },
-          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
-        },
-      },
-    };
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
   </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
-<body class="font-sans bg-[#F8FAFC] text-[#0D2757] min-h-screen flex flex-col lg:flex-row">
+<body class="font-sans bg-[#F8FAFC] text-[#1E293B] min-h-screen flex flex-col lg:flex-row antialiased">
 
-  <!-- Left: Clean Login Form -->
-  <div class="flex-1 flex flex-col justify-between p-6 sm:p-12 lg:p-16 bg-white">
+  <!-- Left Side: Pure White Form Container -->
+  <div class="flex-1 flex flex-col justify-between p-6 sm:p-10 lg:p-14 bg-white border-r border-[#E2E8F0]">
+    <!-- Top Bar: Logo & Navigation Link -->
     <div class="flex items-center justify-between">
-      <a href="/app/index.html" class="inline-flex items-center gap-2.5 group">
-        <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center shadow-sm">
+      <a href="/app/index.html" class="inline-flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded border border-[#E2E8F0] p-0.5 flex items-center justify-center bg-white">
           <img src="/images/salama-logo.jpg" alt="Salama Digital" class="w-full h-full object-contain" />
         </div>
         <div>
-          <span class="block text-base font-bold text-[#0D2757] leading-tight">Salama Digital</span>
-          <span class="block text-[10px] font-semibold uppercase tracking-widest text-slate-400">Beyond Reporting</span>
+          <span class="block text-sm font-bold text-[#0D2757] leading-none">Salama Digital</span>
+          <span class="block text-[11px] text-slate-500 font-medium mt-0.5">Beyond Reporting</span>
         </div>
       </a>
       <a href="/app/about.html" class="text-xs font-semibold text-[#0D2757] hover:text-[#F27C22] transition-colors">
@@ -44,150 +49,212 @@
       </a>
     </div>
 
-    <div class="w-full max-w-md mx-auto my-10">
-      <div class="mb-8">
-        <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-100 text-[#0D2757] text-xs font-semibold mb-3">
-          <i data-lucide="lock" class="w-3.5 h-3.5 text-[#56B847]"></i>
-          Authorized Personnel Only
-        </span>
-        <h1 class="text-2xl sm:text-3xl font-bold text-[#0D2757] tracking-tight">Sign in to workspace</h1>
-        <p class="mt-2 text-sm text-slate-500">
-          Enter your institutional credentials to access the Kilifi SGBV research workspace.
+    <!-- Main Form Section -->
+    <div class="w-full max-w-sm mx-auto my-8">
+      <div class="mb-6">
+        <p class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Restricted System. Authorized Personnel Only.</p>
+        <h1 class="text-2xl font-bold text-[#0D2757] tracking-tight">Sign In</h1>
+        <p class="mt-1 text-sm text-slate-600">
+          Enter institutional credentials to access the Beyond Reporting workspace.
         </p>
       </div>
 
-      <form id="login-form" class="space-y-5">
-        <div id="login-error" class="hidden rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-medium text-red-700" role="alert"></div>
-        <div>
-          <label for="email" class="block text-sm font-semibold text-[#0D2757] mb-1.5">Institutional Email or Username</label>
-          <div class="relative">
-            <i data-lucide="mail" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="email" type="text" required placeholder="researcher@institution.org"
-              class="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F27C22] focus:border-[#F27C22] transition-all" />
-          </div>
-        </div>
+      <form id="login-form" class="space-y-4">
+        <div id="login-error" class="hidden rounded-md border border-red-200 bg-red-50 p-3 text-xs text-red-700 font-medium" role="alert"></div>
 
         <div>
-          <label for="password" class="block text-sm font-semibold text-[#0D2757] mb-1.5">Password</label>
-          <div class="relative">
-            <i data-lucide="key-round" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="password" type="password" required placeholder="••••••••••••"
-              class="w-full pl-10 pr-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-[#F27C22] focus:border-[#F27C22] transition-all" />
-          </div>
-        </div>
-
-        <div class="flex items-center justify-between text-sm">
-          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-slate-600">
-            <input type="checkbox" class="w-4 h-4 rounded border-slate-300 text-[#F27C22] focus:ring-[#F27C22]" />
-            <span>Remember me</span>
+          <label for="email" class="block text-xs font-semibold text-[#0D2757] uppercase tracking-wider mb-1.5">
+            Institutional Email or Username
           </label>
-          <a href="#" id="forgot-password"
-            class="font-semibold text-[#0D2757] hover:text-[#F27C22] transition-colors">
+          <div class="relative">
+            <input id="email" type="text" required placeholder="researcher@institution.org"
+              autocomplete="username"
+              class="w-full px-3 py-2 bg-[#F8FAFC] rounded-md border border-[#E2E8F0] text-sm text-[#1E293B] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0D2757] focus:border-[#0D2757] transition-all" />
+          </div>
+        </div>
+
+        <div>
+          <label for="password" class="block text-xs font-semibold text-[#0D2757] uppercase tracking-wider mb-1.5">
+            Password
+          </label>
+          <div class="relative">
+            <input id="password" type="password" required placeholder="••••••••••••"
+              autocomplete="current-password"
+              class="w-full pl-3 pr-10 py-2 bg-[#F8FAFC] rounded-md border border-[#E2E8F0] text-sm text-[#1E293B] focus:bg-white focus:outline-none focus:ring-1 focus:ring-[#0D2757] focus:border-[#0D2757] transition-all" />
+            <button type="button" id="toggle-password" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1" aria-label="Toggle password visibility">
+              <i data-lucide="eye" id="toggle-password-icon" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between text-xs pt-0.5">
+          <label class="inline-flex items-center gap-2 cursor-pointer select-none text-slate-600 font-medium">
+            <input type="checkbox" class="w-3.5 h-3.5 rounded border-[#E2E8F0] text-[#0D2757] focus:ring-[#0D2757]" />
+            <span>Remember session</span>
+          </label>
+          <a href="#" id="forgot-password" class="font-semibold text-[#0D2757] hover:text-[#F27C22] transition-colors">
             Forgot Password?
           </a>
         </div>
 
         <button type="submit"
-          class="w-full py-2.5 px-4 rounded-lg bg-[#F27C22] hover:bg-[#d96a16] text-white font-semibold text-sm shadow-sm flex items-center justify-center gap-2 transition-all duration-200">
-          <span>Sign In</span>
-          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          class="w-full py-2.5 px-4 rounded-md bg-[#F27C22] hover:bg-[#d96a16] text-white font-semibold text-sm transition-colors cursor-pointer">
+          Sign In
         </button>
       </form>
 
-      <div class="mt-6 pt-6 border-t border-slate-200 space-y-3">
-        <div class="flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
-          <span class="text-slate-500">Need research access?</span>
-          <a href="/app/request-access.html" class="font-semibold text-[#146C2E] hover:text-[#56B847] transition-colors">
+      <!-- Authorized Credentials Helper -->
+      <div class="mt-4 border border-slate-200 rounded-md bg-slate-50 p-3 text-xs">
+        <div class="flex items-center justify-between mb-2">
+          <span class="font-bold text-[#0D2757] flex items-center gap-1.5">
+            <i data-lucide="key" class="w-3.5 h-3.5 text-[#F27C22]"></i>
+            Authorized Portal Credentials
+          </span>
+          <span class="text-[10px] text-slate-500">Click to autofill</span>
+        </div>
+        <div class="grid grid-cols-2 gap-1.5">
+          <button type="button" onclick="fillCreds('digitalsalama9@gmail.com', 'SalamaResearch#2025')" class="text-left px-2 py-1.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[11px] text-[#0D2757] transition-all">
+            <span class="font-bold block truncate">System Administrator</span>
+            <span class="text-slate-500 text-[10px] block truncate">digitalsalama9@gmail.com</span>
+          </button>
+          <button type="button" onclick="fillCreds('court@salamadigital.org', 'CourtOdpp#2025')" class="text-left px-2 py-1.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[11px] text-[#0D2757] transition-all">
+            <span class="font-bold block truncate">Court / ODPP Focal</span>
+            <span class="text-slate-500 text-[10px] block truncate">court@salamadigital.org</span>
+          </button>
+          <button type="button" onclick="fillCreds('police@salamadigital.org', 'PoliceDci#2025')" class="text-left px-2 py-1.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[11px] text-[#0D2757] transition-all">
+            <span class="font-bold block truncate">Police / DCI Focal</span>
+            <span class="text-slate-500 text-[10px] block truncate">police@salamadigital.org</span>
+          </button>
+          <button type="button" onclick="fillCreds('health@salamadigital.org', 'HealthGbvrc#2025')" class="text-left px-2 py-1.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[11px] text-[#0D2757] transition-all">
+            <span class="font-bold block truncate">Health / GBVRC Focal</span>
+            <span class="text-slate-500 text-[10px] block truncate">health@salamadigital.org</span>
+          </button>
+          <button type="button" onclick="fillCreds('ngo@salamadigital.org', 'NgoShelter#2025')" class="text-left px-2 py-1.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[11px] text-[#0D2757] transition-all">
+            <span class="font-bold block truncate">Partner NGO / Shelter</span>
+            <span class="text-slate-500 text-[10px] block truncate">ngo@salamadigital.org</span>
+          </button>
+          <button type="button" onclick="fillCreds('county@salamadigital.org', 'CountyGov#2025')" class="text-left px-2 py-1.5 rounded border border-slate-200 bg-white hover:bg-slate-100 text-[11px] text-[#0D2757] transition-all">
+            <span class="font-bold block truncate">County Government</span>
+            <span class="text-slate-500 text-[10px] block truncate">county@salamadigital.org</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Institutional Portal Quick Links -->
+      <div class="mt-8 pt-6 border-t border-[#E2E8F0] space-y-3">
+        <div class="flex items-center justify-between text-xs text-slate-600">
+          <span>Need research access?</span>
+          <a href="/app/request-access.html" class="font-semibold text-[#146C2E] hover:underline">
             Request Access &rarr;
           </a>
         </div>
-        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-2">
-          <a href="/dashboard/police.html" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-slate-200 bg-[#F8FAFC] hover:border-[#0D2757]/40 text-xs font-semibold text-[#0D2757] transition-colors">
-            <i data-lucide="shield" class="w-3.5 h-3.5 text-[#56B847]"></i>
-            <span>Police / DCI</span>
-          </a>
-          <a href="/dashboard/court.html" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-slate-200 bg-[#F8FAFC] hover:border-[#0D2757]/40 text-xs font-semibold text-[#0D2757] transition-colors">
-            <i data-lucide="scale" class="w-3.5 h-3.5 text-[#F27C22]"></i>
-            <span>Court / ODPP</span>
-          </a>
-          <a href="/dashboard/health.html" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-slate-200 bg-[#F8FAFC] hover:border-[#0D2757]/40 text-xs font-semibold text-[#0D2757] transition-colors">
-            <i data-lucide="heart-pulse" class="w-3.5 h-3.5 text-[#56B847]"></i>
-            <span>Health / GBVRC</span>
-          </a>
-          <a href="/dashboard/county.html" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-slate-200 bg-[#F8FAFC] hover:border-[#0D2757]/40 text-xs font-semibold text-[#0D2757] transition-colors">
-            <i data-lucide="landmark" class="w-3.5 h-3.5 text-[#F27C22]"></i>
-            <span>County Gov.</span>
-          </a>
-          <a href="/dashboard/ngo.html" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-slate-200 bg-[#F8FAFC] hover:border-[#0D2757]/40 text-xs font-semibold text-[#0D2757] transition-colors">
-            <i data-lucide="home" class="w-3.5 h-3.5 text-[#146C2E]"></i>
-            <span>NGO / Shelter</span>
-          </a>
-          <a href="/dashboard/academic.html" class="flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-lg border border-slate-200 bg-[#F8FAFC] hover:border-[#0D2757]/40 text-xs font-semibold text-[#0D2757] transition-colors">
-            <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-[#0D2757]"></i>
-            <span>Academic</span>
-          </a>
+
+        <div class="pt-2">
+          <p class="text-[10px] font-bold uppercase tracking-widest text-slate-400 mb-2">Institutional Partner Portals</p>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-1.5">
+            <a href="/dashboard/police.html" class="px-2 py-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-slate-100 hover:border-[#0D2757]/30 text-xs font-medium text-[#0D2757] text-center transition-all truncate">
+              Police / DCI
+            </a>
+            <a href="/dashboard/court.html" class="px-2 py-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-slate-100 hover:border-[#0D2757]/30 text-xs font-medium text-[#0D2757] text-center transition-all truncate">
+              Court / ODPP
+            </a>
+            <a href="/dashboard/health.html" class="px-2 py-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-slate-100 hover:border-[#0D2757]/30 text-xs font-medium text-[#0D2757] text-center transition-all truncate">
+              Health / GBVRC
+            </a>
+            <a href="/dashboard/county.html" class="px-2 py-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-slate-100 hover:border-[#0D2757]/30 text-xs font-medium text-[#0D2757] text-center transition-all truncate">
+              County Gov.
+            </a>
+            <a href="/dashboard/ngo.html" class="px-2 py-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-slate-100 hover:border-[#0D2757]/30 text-xs font-medium text-[#0D2757] text-center transition-all truncate">
+              NGO / Shelter
+            </a>
+            <a href="/dashboard/academic.html" class="px-2 py-1.5 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] hover:bg-slate-100 hover:border-[#0D2757]/30 text-xs font-medium text-[#0D2757] text-center transition-all truncate">
+              Academic
+            </a>
+          </div>
         </div>
       </div>
     </div>
 
-    <div class="text-xs text-slate-400 border-t border-slate-100 pt-4">
-      Salama Digital is a secure research workspace. It is not a public case-reporting portal or clinical record system.
+    <!-- Bottom Notice -->
+    <div class="text-[11px] text-slate-500 border-t border-[#E2E8F0] pt-3">
+      Restricted research workspace. Not a public case-reporting portal.
     </div>
   </div>
 
-  <!-- Right: Brand Gradient & Security Notice -->
-  <div class="lg:w-1/2 bg-gradient-to-br from-[#0D2757] via-[#123470] to-[#091b3d] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between relative overflow-hidden">
-    <div class="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#56B847]/10 blur-2xl pointer-events-none"></div>
-    <div class="absolute -bottom-24 -left-24 w-80 h-80 rounded-full bg-[#F27C22]/10 blur-2xl pointer-events-none"></div>
-
-    <div class="relative z-10 flex items-center gap-3">
-      <div class="w-12 h-12 rounded-xl bg-white p-1 flex items-center justify-center shadow-lg">
+  <!-- Right Side: Solid Deep Navy Security & Compliance Panel -->
+  <div class="lg:w-1/2 bg-[#0D2757] text-white p-6 sm:p-10 lg:p-14 flex flex-col justify-between">
+    <!-- Top System Header -->
+    <div class="flex items-center gap-2.5">
+      <div class="w-7 h-7 rounded bg-white/10 border border-white/20 p-0.5 flex items-center justify-center shrink-0">
         <img src="/images/salama-logo.jpg" alt="Salama Digital" class="w-full h-full object-contain" />
       </div>
       <div>
-        <div class="text-xl font-bold tracking-tight">Salama Digital</div>
-        <div class="text-xs font-semibold uppercase tracking-widest text-[#56B847]">Innovate • Connect • Serve</div>
+        <span class="block text-sm font-bold text-white tracking-tight">Salama Digital</span>
+        <span class="block text-[11px] text-slate-400">Beyond Reporting Study · Mombasa &amp; Kilifi</span>
       </div>
     </div>
 
-    <div class="relative z-10 my-12 space-y-6 max-w-lg">
-      <h2 class="text-3xl sm:text-4xl font-bold leading-tight">
-        Evidence-driven insights for SGBV prevention &amp; response.
-      </h2>
-      <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
-        Supporting the <strong class="text-white">Beyond Reporting</strong> longitudinal study across Kilifi counties through privacy-preserving data abstraction, service mapping, and institutional readiness tracking.
-      </p>
+    <!-- Center Compliance Section -->
+    <div class="my-8 max-w-lg space-y-5">
+      <div>
+        <p class="text-[11px] font-bold uppercase tracking-widest text-[#56B847]">Secure Research Workspace</p>
+        <h2 class="text-xl font-bold text-white mt-1">System Security &amp; Data Governance</h2>
+        <p class="mt-2 text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Access is restricted to authorized personnel for the Beyond Reporting study (Mombasa &amp; Kilifi). All study transactions are governed by Kenya data protection regulations.
+        </p>
+      </div>
 
-      <div class="grid sm:grid-cols-2 gap-4 pt-2">
-        <div class="rounded-xl bg-white/10 border border-white/15 p-4 backdrop-blur-sm">
-          <div class="flex items-center gap-2 text-sm font-semibold text-[#56B847] mb-1">
-            <i data-lucide="lock" class="w-4 h-4"></i>
-            <span>Data Protection</span>
-          </div>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Role-based access control, multi-factor authentication, and strict de-identification of all study records.
-          </p>
+      <!-- Dense Compliance Matrix -->
+      <div class="border border-white/15 rounded-md bg-white/[0.04] divide-y divide-white/10 text-xs text-slate-300">
+        <div class="p-3 flex items-start gap-3">
+          <span class="font-semibold text-white w-36 shrink-0">Access Governance</span>
+          <span class="leading-relaxed">Role-Based Access Control (RBAC) enforced across 9 institutional roles.</span>
         </div>
-        <div class="rounded-xl bg-white/10 border border-white/15 p-4 backdrop-blur-sm">
-          <div class="flex items-center gap-2 text-sm font-semibold text-[#F27C22] mb-1">
-            <i data-lucide="file-check-2" class="w-4 h-4"></i>
-            <span>Audit &amp; Governance</span>
-          </div>
-          <p class="text-xs text-slate-300 leading-relaxed">
-            Every workspace session and data abstraction event is logged for ethical and institutional compliance.
-          </p>
+        <div class="p-3 flex items-start gap-3">
+          <span class="font-semibold text-white w-36 shrink-0">Data Mandate</span>
+          <span class="leading-relaxed">De-identified records only. Zero direct personal identifiers stored.</span>
         </div>
+        <div class="p-3 flex items-start gap-3">
+          <span class="font-semibold text-white w-36 shrink-0">Legal Compliance</span>
+          <span class="leading-relaxed">Operates in compliance with the Kenya Data Protection Act (2019).</span>
+        </div>
+        <div class="p-3 flex items-start gap-3">
+          <span class="font-semibold text-white w-36 shrink-0">Scope Notice</span>
+          <span class="leading-relaxed">Restricted research platform. Not for public case reporting or emergency response.</span>
+        </div>
+        <div class="p-3 flex items-start gap-3">
+          <span class="font-semibold text-white w-36 shrink-0">Audit Logging</span>
+          <span class="leading-relaxed">Every workspace session, query parameter, and data abstraction is logged.</span>
+        </div>
+      </div>
+
+      <div class="text-xs text-slate-400 space-y-1">
+        <p class="font-medium text-slate-300">Authorized Personnel Requirements:</p>
+        <p>• Validated institutional identity from approved health, police, county, or academic partners.</p>
+        <p>• Principal Investigator authorization for record linkages or cross-institutional analysis.</p>
       </div>
     </div>
 
-    <div class="relative z-10 text-xs text-slate-300 flex items-center justify-between border-t border-white/15 pt-4">
-      <span>Kilifi Counties • Research Platform</span>
-      <a href="/app/index.html" class="text-white font-semibold hover:text-[#F27C22] transition-colors">Preview Workspace &rarr;</a>
+    <!-- Bottom Metadata -->
+    <div class="text-[11px] text-slate-400 border-t border-white/15 pt-3.5 flex items-center justify-between">
+      <span>Study Period: 2023–2025 · Kilifi &amp; Mombasa</span>
+      <a href="/app/about.html" class="text-slate-300 hover:text-white transition-colors">Study Documentation &rarr;</a>
     </div>
   </div>
 
   <script>
     lucide.createIcons();
+
+    // Password visibility toggle
+    const pwdInput = document.getElementById('password');
+    const toggleBtn = document.getElementById('toggle-password');
+    const toggleIcon = document.getElementById('toggle-password-icon');
+    toggleBtn?.addEventListener('click', () => {
+      const isPwd = pwdInput.type === 'password';
+      pwdInput.type = isPwd ? 'text' : 'password';
+      toggleIcon.setAttribute('data-lucide', isPwd ? 'eye-off' : 'eye');
+      lucide.createIcons();
+    });
 
     // Post-login navigation: institutional partners land on their own dashboard.
     const HOME_FOR_ROLE = {
@@ -195,11 +262,72 @@
       court_odpp_focal_person: '/dashboard/court.html',
     };
     const DEFAULT_HOME = '/app/index.html';
+    const PORTALS = {
+      police: ['Police / DCI', '/dashboard/police.html'],
+      court: ['Court / ODPP', '/dashboard/court.html'],
+      health: ['Health / GBVRC', '/dashboard/health.html'],
+      county: ['County Government', '/dashboard/county.html'],
+      ngo: ['NGO / Shelter', '/dashboard/ngo.html'],
+      academic: ['Academic', '/dashboard/academic.html'],
+      overview: ['Overview Dashboard', '/app/index.html'],
+      records: ['Research Records', '/app/records.html'],
+      fieldwork: ['Fieldwork', '/app/fieldwork.html'],
+      abstraction: ['Administrative Record Abstraction', '/app/abstraction.html'],
+      directory: ['Service & Referral Mapping', '/app/directory.html'],
+      readiness: ['Institutional Readiness', '/app/readiness.html'],
+      reports: ['Evidence & Reports', '/app/reports.html'],
+      users: ['User Management', '/app/users.html'],
+    };
+    const portalId = location.pathname.match(/^\/portals\/([a-z-]+)\/login\/?$/)?.[1];
+    const selectedPortal = Object.hasOwn(PORTALS, portalId) ? PORTALS[portalId] : null;
+    if (selectedPortal) {
+      document.title = selectedPortal[0] + ' Sign In – Salama Digital';
+      document.querySelector('h1').textContent = selectedPortal[0] + ' Portal Sign In';
+      document.querySelector('h1 + p').textContent = 'Enter your institutional credentials to access the ' + selectedPortal[0] + ' portal.';
+    }
+    document.querySelectorAll('a[href^="/dashboard/"]').forEach((link) => {
+      const id = link.getAttribute('href').match(/\/([a-z]+)\.html$/)?.[1];
+      if (Object.hasOwn(PORTALS, id)) link.href = '/portals/' + id + '/login';
+    });
+
+    window.fillCreds = function(email, password) {
+      document.getElementById('email').value = email;
+      document.getElementById('password').value = password;
+      document.getElementById('login-error').classList.add('hidden');
+    };
+
+    async function finishLogin(user) {
+      const meRes = await fetch('/api/auth/me', { credentials: 'same-origin' });
+      if (!meRes.ok) throw new Error('Session unavailable');
+      const me = await meRes.json();
+      const requested = new URLSearchParams(location.search).get('next');
+      // Only known, same-origin feature destinations can be used after sign-in.
+      const next = Object.values(PORTALS).some((portal) => portal[1] === requested) ? requested : null;
+      const targetPortal = selectedPortal?.[1] || next;
+      let destination = DEFAULT_HOME;
+      if (me.role === 'system_administrator') {
+        destination = targetPortal || '/app/admin.html';
+      } else if (targetPortal && (!HOME_FOR_ROLE[me.role] || HOME_FOR_ROLE[me.role] === targetPortal)) {
+        destination = targetPortal;
+      } else {
+        destination = HOME_FOR_ROLE[me.role] || targetPortal || DEFAULT_HOME;
+      }
+
+      if (me.mustChangePassword || me.mfaEnrollmentRequired) {
+        sessionStorage.setItem('salama.portalDestination', destination);
+        window.location.replace('/app/first-run.html');
+        return;
+      }
+      const saved = sessionStorage.getItem('salama.portalDestination');
+      sessionStorage.removeItem('salama.portalDestination');
+      const safeSaved = Object.values(PORTALS).some((portal) => portal[1] === saved) ? saved : null;
+      window.location.replace(destination || safeSaved || DEFAULT_HOME);
+    }
 
     document.getElementById('forgot-password').addEventListener('click', (e) => {
       e.preventDefault();
       const box = document.getElementById('login-error');
-      box.textContent = 'Please contact your System Administrator to reset your institutional password and MFA token.';
+      box.textContent = 'Contact your System Administrator to reset your institutional password and MFA token.';
       box.classList.remove('hidden');
     });
 
@@ -209,6 +337,8 @@
       errBox.classList.add('hidden');
       const btn = this.querySelector('button[type=submit]');
       btn.disabled = true;
+      btn.textContent = 'Signing in…';
+
       try {
         const res = await fetch('/api/auth/login', {
           method: 'POST',
@@ -229,33 +359,25 @@
                 body: JSON.stringify({ username: document.getElementById('email').value.trim(), password: document.getElementById('password').value, totp: code.trim() }),
               });
               const retryBody = await retry.json().catch(() => ({}));
-              if (retry.ok) { window.location.replace(HOME_FOR_ROLE[retryBody.user?.role] || DEFAULT_HOME); return; }
+              if (retry.ok) { await finishLogin(retryBody.user); return; }
               errBox.textContent = retryBody.message || 'Invalid authentication code.';
             } else {
               errBox.textContent = 'An authenticator code is required for this account.';
             }
-            errBox.classList.remove('hidden'); btn.disabled = false; return;
+            errBox.classList.remove('hidden'); btn.disabled = false; btn.textContent = 'Sign In'; return;
           }
-          errBox.textContent = body.message || 'Sign-in failed. Check your credentials and MFA code.';
+          errBox.textContent = body.message || 'Sign-in failed. Check your credentials.';
           errBox.classList.remove('hidden');
           btn.disabled = false;
+          btn.textContent = 'Sign In';
           return;
         }
-        // MFA enrolment / password rotation are completed at first-run before the workspace unlocks.
-        const mustSetup = await fetch('/api/auth/me', { credentials: 'same-origin' })
-          .then((r) => (r.ok ? r.json() : null))
-          .catch(() => null);
-        if (mustSetup && (mustSetup.mustChangePassword || mustSetup.mfaEnrollmentRequired)) {
-          window.location.replace('/app/first-run.html');
-          return;
-        }
-        const next = new URLSearchParams(location.search).get('next');
-        const safeNext = next && next.startsWith('/app/') && !next.startsWith('/app/login.html') ? next : null;
-        window.location.replace(safeNext || HOME_FOR_ROLE[body.user?.role] || DEFAULT_HOME);
+        await finishLogin(body.user);
       } catch {
         errBox.textContent = 'Network error. Please try again.';
         errBox.classList.remove('hidden');
         btn.disabled = false;
+        btn.textContent = 'Sign In';
       }
     });
   </script>

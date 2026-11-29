@@ -6,7 +6,8 @@
   <title>Salama Digital – Beyond Reporting</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/css/theme.css" />
-  <script src="/vendor/tailwind.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
@@ -16,12 +17,17 @@
             leaf: '#56B847',
             orange: '#F27C22',
             deepgreen: '#146C2E',
+            surface: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
           }
         }
       }
     }
   </script>
-  <script src="/vendor/lucide.js"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-[#F8FAFC]">
   <header class="bg-[#0D2757] text-white border-b border-[#0a1e45]">
@@ -32,7 +38,7 @@
         </div>
         <div>
           <span class="block text-base font-bold leading-tight">Salama Digital</span>
-          <span class="block text-[10px] uppercase tracking-[0.15em] text-slate-400 font-semibold">Innovate · Connect · Serve</span>
+          <span class="block text-[10px] uppercase tracking-[0.15em] text-slate-400 font-semibold">Beyond Reporting Study · Mombasa &amp; Kilifi</span>
         </div>
       </div>
       <div class="flex items-center gap-3">

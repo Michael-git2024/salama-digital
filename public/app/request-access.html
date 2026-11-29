@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 
 <head>
@@ -7,8 +7,28 @@
   <meta name="robots" content="noindex,nofollow,noarchive" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <title>Request Access – Salama Digital</title>
-  <script src="/vendor/tailwind.js"></script>
-  <script src="/vendor/lucide.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0D2757',
+            leaf: '#56B847',
+            orange: '#F27C22',
+            deepgreen: '#146C2E',
+            surface: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 
 <body class="font-sans bg-[#F8FAFC] text-[#0D2757] min-h-screen flex flex-col lg:flex-row">
@@ -21,8 +41,8 @@
         <img src="/images/salama-logo.jpg" alt="Salama Digital" class="w-full h-full object-contain" />
       </div>
       <div>
-        <div class="text-lg font-bold">Salama Digital</div>
-        <div class="text-[11px] uppercase tracking-widest text-[#56B847] font-semibold">Innovate • Connect • Serve</div>
+        <div class="text-base font-bold">Salama Digital</div>
+        <div class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold">Beyond Reporting Study · Mombasa &amp; Kilifi</div>
       </div>
     </div>
 

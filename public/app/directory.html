@@ -6,10 +6,30 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow,noarchive" />
   <title>Service &amp; Referral Mapping – Salama Digital</title>
-  <script src="/vendor/tailwind.js"></script>
-  <script src="/vendor/lucide.js"></script>
   <script src="/app/js/api.js"></script>
   <script src="/app/js/shell.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0D2757',
+            leaf: '#56B847',
+            orange: '#F27C22',
+            deepgreen: '#146C2E',
+            surface: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 </head>
 
 <body>

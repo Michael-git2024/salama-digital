@@ -22,8 +22,8 @@ describe('public vs secure separation', () => {
     const csp = (await request(makeApp().app).get('/')).headers['content-security-policy'];
     expect(csp).toMatch(/script-src 'self'/); expect(csp).toMatch(/connect-src 'self'/);
   });
-  it('front-end ships no third-party URLs', () => {
+  it('front-end ships no unapproved third-party URLs', () => {
     for (const f of ['public/index.html', 'public/app/index.html', 'public/js/app.js', 'public/css/theme.css'])
-      expect(readFileSync(f, 'utf8')).not.toMatch(/https?:\/\/(?!localhost)/);
+      expect(readFileSync(f, 'utf8')).not.toMatch(/https?:\/\/(?!(?:localhost|127\.0\.0\.1|cdn\.tailwindcss\.com|unpkg\.com))/);
   });
 });

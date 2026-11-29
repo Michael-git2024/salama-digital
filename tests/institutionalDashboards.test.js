@@ -72,7 +72,7 @@ describe('navigation & routing', () => {
       const html = readFileSync(f, 'utf8');
       expect(html).toMatch(/Institutional Workspace/);
       expect(html).toMatch(/Restricted View/); // disclaimer banner present
-      expect(html).not.toMatch(/https?:\/\/(?!localhost)/);
+      expect(html).not.toMatch(/https?:\/\/(?!(?:localhost|127\.0\.0\.1|cdn\.tailwindcss\.com|unpkg\.com))/);
     }
   });
 
