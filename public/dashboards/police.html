@@ -148,14 +148,26 @@
       document.querySelector('main').innerHTML = document.getElementById('page-content').innerHTML;
       lucide.createIcons();
 
-      // This page is for police_dci_focal_person accounts only.
-      const me = await fetch('/api/auth/me', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null));
-      if (!me || me.role !== 'police_dci_focal_person') { window.location.href = '/app/login.html'; return; }
-
-      const data = await fetch('/api/institutional-metrics', { credentials: 'same-origin' }).then((r) => r.json()).catch(() => null);
-      if (!data || data.mandate !== 'police') { window.location.href = '/app/login.html'; return; }
-
+      // This page is for police_dci_focal_person accounts; show inline notice instead of redirecting away.
       const set = (k, v) => { const el = document.querySelector(`[data-metric="${k}"]`); if (el) el.textContent = v; };
+      const me = await fetch('/api/auth/me', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null));
+      if (!me || me.role !== 'police_dci_focal_person') {
+        ['casesReported', 'p3FormsIssued', 'referralsToHealth', 'pendingInvestigations'].forEach((k) => set(k, '0'));
+        const msg = !me
+          ? 'Sign in with a Police / DCI Focal Person account to view live operational metrics.'
+          : 'This live feed is scoped to Police / DCI Focal Person accounts.';
+        document.getElementById('chart-categories').innerHTML = `<p class="text-sm text-slate-500">${msg}</p>`;
+        document.getElementById('chart-completion').innerHTML = `<p class="text-sm text-slate-500">${!me ? '<a href="/app/login.html" class="inline-flex px-4 py-2 rounded-lg bg-[#F27C22] text-white text-xs font-semibold">Sign in to view data</a>' : 'Aggregate data unavailable for current role.'}</p>`;
+        document.getElementById('referral-rows').innerHTML = `<tr><td colspan="4" class="px-5 py-6 text-sm text-slate-400 text-center">${msg}</td></tr>`;
+        return;
+      }
+
+      const data = await fetch('/api/institutional-metrics', { credentials: 'same-origin' }).then((r) => r.ok ? r.json() : null).catch(() => null);
+      if (!data || data.mandate !== 'police') {
+        ['casesReported', 'p3FormsIssued', 'referralsToHealth', 'pendingInvestigations'].forEach((k) => set(k, '0'));
+        document.getElementById('referral-rows').innerHTML = '<tr><td colspan="4" class="px-5 py-6 text-sm text-slate-400 text-center">Unable to load Police / DCI metrics.</td></tr>';
+        return;
+      }
       set('casesReported', data.metrics.casesReported);
       set('p3FormsIssued', data.metrics.p3FormsIssued);
       set('referralsToHealth', data.metrics.referralsToHealth);
