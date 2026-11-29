@@ -2,38 +2,6 @@
 <html lang="en">
 
 <head>
-  <style>
-  :root {
-    --navy: #0D2757;
-    --leaf: #56B847;
-    --orange: #F27C22;
-    --surface: #F8FAFC;
-    --border: #E2E8F0;
-  }
-  * { box-sizing: border-box; }
-  html, body { overflow-x: hidden; max-width: 100%; margin: 0; background-color: var(--surface); font-family: 'Inter', system-ui, sans-serif; }
-  
-  /* Shell Layout */
-  .app-shell { min-height: 100vh; display: flex; }
-  .sidebar { width: 260px; position: fixed; inset: 0 auto 0 0; background: var(--navy); color: #fff; display: flex; flex-direction: column; padding: 24px 16px; z-index: 10; }
-  .main { margin-left: 260px; width: calc(100% - 260px); min-height: 100vh; }
-  
-  /* Topbar */
-  .topbar { height: 70px; background: white; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; position: sticky; top: 0; z-index: 5; }
-  .page { max-width: 1320px; margin: auto; padding: 32px; }
-
-  /* Brand */
-  .brand { display: flex; gap: 12px; align-items: center; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px; }
-  .brand-mark { height: 40px; width: 40px; background: var(--leaf); border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: var(--navy); }
-  .brand strong { display: block; font-size: 16px; font-weight: 700; color: white; }
-  .brand small { font-size: 10px; letter-spacing: 1.5px; color: #94a3b8; display: block; margin-top: 4px; }
-
-  /* Nav */
-  .nav { display: flex; flex-direction: column; gap: 4px; }
-  .nav-item { border: 0; background: transparent; color: #cbd5e1; padding: 12px; border-radius: 8px; text-align: left; display: flex; align-items: center; gap: 12px; font-weight: 500; cursor: pointer; font-size: 14px; text-decoration: none; }
-  .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
-  .nav-item.active { background: var(--orange); color: white; font-weight: 600; }
-  .nav-label { font-size: 11px; letter-spacing: 1px; color: #64748b; margin: 24px 12px 8px; font-weight: 600; }
 </style>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
