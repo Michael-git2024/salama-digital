@@ -1,0 +1,6 @@
+$env:JWT_SECRET = 'qa-only-jwt-secret-qa-only-jwt-secret-123'
+$env:MFA_ENC_KEY = 'a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a4b5c6d7e8f90'
+$env:PORT = '3111'
+$env:DB_PATH = './.qa/qa.db'
+$env:MFA_REQUIRED_ROLES = ''
+$env:BCRYPT_COST = '4'

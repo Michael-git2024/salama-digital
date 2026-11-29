@@ -1,0 +1,19 @@
+NAV /app/login.html
+REQ POST /api/auth/login cookie=none
+RES 200 /api/auth/login set-cookie=none
+REQ GET /api/auth/me cookie=none
+RES 200 /api/auth/me set-cookie=none
+NAV /app/first-run.html
+REQ GET /api/auth/me cookie=none
+RES 200 /api/auth/me set-cookie=none
+REQ POST /api/auth/change-password cookie=none
+RES 200 /api/auth/change-password set-cookie=none
+NAV /app/login.html?passwordUpdated=1
+REQ POST /api/auth/login cookie=none
+RES 200 /api/auth/login set-cookie=none
+REQ GET /api/auth/me cookie=none
+RES 200 /api/auth/me set-cookie=none
+NAV /app/index.html
+REQ GET /api/auth/me cookie=none
+RES 200 /api/auth/me set-cookie=none
+STATE {"url":"http://localhost:3133/app/index.html","user":null,"err":null}
