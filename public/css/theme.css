@@ -27,6 +27,11 @@
   box-sizing: border-box;
 }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 body {
   margin: 0;
   font-family: 'Inter', 'Roboto', system-ui, -apple-system, sans-serif;

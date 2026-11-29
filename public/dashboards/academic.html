@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+  <link rel="stylesheet" href="/css/theme.css" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow,noarchive" />
@@ -61,7 +62,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Study Records</span>
@@ -125,19 +126,17 @@
           <span id="output-count" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">0 strata</span>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-sm">
+          <div class="overflow-x-auto w-full"><table class="w-full text-sm">
             <thead>
               <tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 bg-[#F8FAFC] border-b border-slate-100">
-                <th class="px-5 py-3 font-bold">County</th>
-                <th class="px-5 py-3 font-bold">Site Type</th>
-                <th class="px-5 py-3 font-bold">SGBV Category</th>
-                <th class="px-5 py-3 font-bold">Aggregate Count</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">County</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Site Type</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">SGBV Category</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Aggregate Count</th>
               </tr>
             </thead>
             <tbody id="output-rows" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
+          </table></div></div></div>
 
       <div class="rounded-xl border border-slate-200 bg-white px-6 py-5 shadow-sm">
         <div class="flex items-start gap-3">
@@ -195,10 +194,10 @@
         document.getElementById('output-count').textContent = `${rows.length} strat${rows.length === 1 ? 'um' : 'a'}`;
         tbody.innerHTML = rows.length ? rows.map((r) => `
           <tr class="hover:bg-[#F8FAFC]">
-            <td class="px-5 py-3 text-[#0D2757] font-medium">${esc(r.county)}</td>
-            <td class="px-5 py-3 text-slate-600">${esc(r.site_type)}</td>
-            <td class="px-5 py-3 text-[#0D2757]">${esc(r.category)}</td>
-            <td class="px-5 py-3 font-semibold ${r.suppressed ? 'text-[#F27C22]' : 'text-[#146C2E]'}">${r.suppressed ? '&lt; 5 (Suppressed)' : Number(r.count).toLocaleString()}</td>
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-[#0D2757] font-medium">${esc(r.county)}</td>
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-slate-600">${esc(r.site_type)}</td>
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-[#0D2757]">${esc(r.category)}</td>
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-semibold ${r.suppressed ? 'text-[#F27C22]' : 'text-[#146C2E]'}">${r.suppressed ? '&lt; 5 (Suppressed)' : Number(r.count).toLocaleString()}</td>
           </tr>`).join('') : '<tr><td colspan="4" class="px-5 py-8 text-center text-sm text-slate-400">No research records found. Please ingest or create a new record.</td></tr>';
       } catch {
         document.querySelectorAll('[data-metric]').forEach((el) => { el.textContent = '0'; });

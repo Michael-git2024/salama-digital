@@ -68,7 +68,7 @@
       const cls = isActive
         ? 'bg-white/[0.08] text-white font-semibold border-l-[3px] border-l-[#F27C22] pl-3'
         : 'text-slate-300 hover:bg-white/[0.06] hover:text-white border-l-[3px] border-l-transparent pl-3';
-      return `<a href="${item.href}" class="flex items-center gap-3 pr-3.5 py-2.5 rounded-r-lg text-sm transition-all duration-200 ${cls}">
+      return `<a href="${item.href}" class="flex items-center gap-3 pr-3.5 py-3 rounded-r-lg text-sm transition-all duration-200 ${cls}">
         <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0${isActive ? ' text-[#F27C22]' : ''}"></i>
         <span>${item.label}</span>
       </a>`;
@@ -170,7 +170,7 @@
     appShell.className = 'min-h-screen flex bg-[#F8FAFC] text-[#0D2757] font-sans';
     appShell.innerHTML = `
       <!-- Desktop Sidebar -->
-      <aside class="hidden lg:flex lg:flex-col w-[272px] bg-[#0D2757] text-white shrink-0 border-r border-[#0a1e45]">
+      <aside class="hidden md:flex md:flex-col w-[272px] bg-[#0D2757] text-white shrink-0 border-r border-[#0a1e45]">
         <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
           <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0">
             <img src="/images/salama-logo.jpg" alt="Salama Digital" class="w-full h-full object-contain" />
@@ -208,10 +208,10 @@
       </aside>
 
       <!-- Mobile Drawer Backdrop -->
-      <div id="mobile-backdrop" class="fixed inset-0 bg-slate-900/60 z-40 hidden lg:hidden backdrop-blur-sm"></div>
+      <div id="mobile-backdrop" class="fixed inset-0 bg-slate-900/60 z-40 hidden md:hidden backdrop-blur-sm"></div>
 
       <!-- Mobile Sidebar Drawer -->
-      <aside id="mobile-drawer" class="fixed inset-y-0 left-0 w-72 bg-[#0D2757] text-white z-50 transform -translate-x-full transition-transform duration-200 lg:hidden flex flex-col">
+      <aside id="mobile-drawer" class="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-[#0D2757] text-white z-50 transform -translate-x-full transition-transform duration-200 md:hidden flex flex-col shadow-2xl">
         <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
           <div class="flex items-center gap-2.5">
             <div class="w-9 h-9 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0">
@@ -222,7 +222,7 @@
               <div class="text-[10px] uppercase tracking-widest text-slate-400">Beyond Reporting</div>
             </div>
           </div>
-          <button id="close-mobile-menu" class="p-1.5 rounded-lg text-slate-300 hover:text-white hover:bg-white/10" aria-label="Close menu">
+          <button id="close-mobile-menu" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Close menu">
             <i data-lucide="x" class="w-5 h-5"></i>
           </button>
         </div>
@@ -232,11 +232,11 @@
       </aside>
 
       <!-- Main Column -->
-      <div class="flex-1 flex flex-col min-w-0">
+      <div class="flex-1 flex flex-col min-w-0 w-full overflow-x-hidden">
         <!-- Top Navbar -->
-        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 sm:px-8 h-14 flex items-center justify-between gap-4">
-          <div class="flex items-center gap-3 min-w-0">
-            <button id="open-mobile-menu" class="lg:hidden p-2 rounded-lg border border-slate-200 text-[#0D2757] hover:bg-slate-50" aria-label="Open menu">
+        <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200/80 px-4 md:px-8 h-14 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <button id="open-mobile-menu" class="md:hidden p-2 -ml-1 rounded-lg border border-slate-200 text-[#0D2757] hover:bg-slate-50 cursor-pointer" aria-label="Open menu">
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
             <div class="flex items-center gap-2 text-sm truncate">
@@ -247,17 +247,17 @@
           </div>
 
           <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-            <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0D2757]/5 border border-[#0D2757]/10 text-xs font-medium text-[#0D2757]">
+            <div class="hidden lg:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0D2757]/5 border border-[#0D2757]/10 text-xs font-medium text-[#0D2757]">
               <span class="w-2 h-2 rounded-full bg-[#56B847] animate-pulse"></span>
               <span>Research workspace</span>
             </div>
-            ${me ? `<button id="sign-out-btn" class="px-3 py-1.5 rounded-lg bg-[#0D2757] text-white text-xs font-semibold hover:bg-[#163a7a] transition-colors shadow-sm">Sign out</button>`
-              : `<a href="/app/login.html" class="px-3 py-1.5 rounded-lg bg-[#0D2757] text-white text-xs font-semibold hover:bg-[#163a7a] transition-colors shadow-sm">Sign in</a>`}
+            ${me ? `<button id="sign-out-btn" class="px-3 py-1.5 rounded-lg bg-[#0D2757] text-white text-xs font-semibold hover:bg-[#163a7a] transition-colors shadow-sm cursor-pointer whitespace-nowrap">Sign out</button>`
+              : `<a href="/app/login.html" class="px-3 py-1.5 rounded-lg bg-[#0D2757] text-white text-xs font-semibold hover:bg-[#163a7a] transition-colors shadow-sm whitespace-nowrap">Sign in</a>`}
           </div>
         </header>
 
         <!-- Page Content -->
-        <main class="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto">
+        <main class="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto">
           ${setupBanner}
           ${mainContent}
         </main>

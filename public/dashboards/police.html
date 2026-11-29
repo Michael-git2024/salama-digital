@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+  <link rel="stylesheet" href="/css/theme.css" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow,noarchive" />
@@ -67,7 +68,7 @@
       </div>
 
       <!-- Metric Cards (static MVP data) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
         <div class="bg-white rounded-xl border border-slate-200 p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cases Reported (Current
@@ -133,20 +134,18 @@
           <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">No names · No identifiers</span>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-sm">
+          <div class="overflow-x-auto w-full"><table class="w-full text-sm">
             <thead>
               <tr
                 class="text-left text-[11px] uppercase tracking-wider text-slate-400 bg-[#F8FAFC] border-b border-slate-100">
-                <th class="px-5 py-3 font-bold">Referral ID</th>
-                <th class="px-5 py-3 font-bold">Date Initiated</th>
-                <th class="px-5 py-3 font-bold">Destination Institution</th>
-                <th class="px-5 py-3 font-bold">Status</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Referral ID</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Date Initiated</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Destination Institution</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Status</th>
               </tr>
             </thead>
             <tbody id="referral-rows" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
+          </table></div></div></div>
     </div>
   </template>
 
@@ -214,9 +213,9 @@
       const rows = data.recentReferralPathways || [];
       document.getElementById('referral-rows').innerHTML = rows.length ? rows.map((r) => `
         <tr class="hover:bg-[#F8FAFC]">
-          <td class="px-5 py-3 font-mono text-xs text-slate-500">${r.referralId}</td>
-          <td class="px-5 py-3 text-[#0D2757]">${r.dateInitiated}</td>
-          <td class="px-5 py-3 text-[#0D2757]">${r.destinationInstitution}</td>
+          <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-mono text-xs text-slate-500">${r.referralId}</td>
+          <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-[#0D2757]">${r.dateInitiated}</td>
+          <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-[#0D2757]">${r.destinationInstitution}</td>
           <td class="px-5 py-3">
             <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${r.status === 'Completed' ? 'bg-[#56B847]/15 text-[#146C2E]' : 'bg-[#F27C22]/15 text-[#b3550f]'}">${r.status}</span>
           </td>

@@ -1,6 +1,7 @@
 ﻿<!doctype html>
 <html lang="en">
 <head>
+  <link rel="stylesheet" href="/css/theme.css" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow,noarchive" />
@@ -45,14 +46,14 @@
     </div>
 
     <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto w-full">
         <table class="min-w-full text-sm text-left">
           <thead class="bg-slate-50 border-b border-slate-200 text-[#0D2757] text-[11px] uppercase tracking-wider">
             <tr>
-              <th class="px-5 py-3.5 font-semibold">Report Name</th>
-              <th class="px-5 py-3.5 font-semibold">Scope</th>
-              <th class="px-5 py-3.5 font-semibold">Date Generated</th>
-              <th class="px-5 py-3.5 font-semibold">File Type</th>
+              <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-semibold">Report Name</th>
+              <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-semibold">Scope</th>
+              <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-semibold">Date Generated</th>
+              <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-semibold">File Type</th>
               <th class="px-5 py-3.5 font-semibold text-right">Action</th>
             </tr>
           </thead>
@@ -96,16 +97,16 @@
         empty.classList.add('hidden');
         tbody.innerHTML = rows.map((r) => `
           <tr class="hover:bg-slate-50 transition-colors">
-            <td class="px-5 py-4 font-semibold text-[#0D2757] flex items-center gap-2.5">
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-semibold text-[#0D2757] flex items-center gap-2.5">
               <i data-lucide="file-text" class="w-4 h-4 text-[#F27C22] shrink-0"></i>
               <span>${r.name}</span>
             </td>
-            <td class="px-5 py-4 text-slate-600">${r.scope}</td>
-            <td class="px-5 py-4 text-slate-600">Generated on demand</td>
-            <td class="px-5 py-4">
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-slate-600">${r.scope}</td>
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-slate-600">Generated on demand</td>
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5">
               <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-[#0D2757] text-xs font-semibold">${r.type}</span>
             </td>
-            <td class="px-5 py-4 text-right">
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-right">
               <button type="button" data-report="${REPORTS.indexOf(r)}"
                 class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#56B847] hover:bg-[#146C2E] text-[#0D2757] hover:text-white text-xs font-semibold transition-all duration-200">
                 <i data-lucide="download" class="w-3.5 h-3.5"></i>

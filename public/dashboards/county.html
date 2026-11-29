@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+  <link rel="stylesheet" href="/css/theme.css" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow,noarchive" />
@@ -61,7 +62,7 @@
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
         <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Verified Facilities</span>
@@ -125,20 +126,18 @@
           <span id="case-count" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">0 active</span>
         </div>
         <div class="overflow-x-auto">
-          <table class="w-full text-sm">
+          <div class="overflow-x-auto w-full"><table class="w-full text-sm">
             <thead>
               <tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 bg-[#F8FAFC] border-b border-slate-100">
-                <th class="px-5 py-3 font-bold">Ref ID</th>
-                <th class="px-5 py-3 font-bold">County</th>
-                <th class="px-5 py-3 font-bold">Category</th>
-                <th class="px-5 py-3 font-bold">Destination Agency</th>
-                <th class="px-5 py-3 font-bold">Status</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Ref ID</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">County</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Category</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Destination Agency</th>
+                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Status</th>
               </tr>
             </thead>
             <tbody id="case-rows" class="divide-y divide-slate-100"></tbody>
-          </table>
-        </div>
-      </div>
+          </table></div></div></div>
     </div>
   </template>
 
@@ -188,10 +187,10 @@
         document.getElementById('case-count').textContent = `${rows.length} record${rows.length === 1 ? '' : 's'}`;
         tbody.innerHTML = rows.length ? rows.map((r) => `
           <tr class="hover:bg-[#F8FAFC]">
-            <td class="px-5 py-3 font-mono text-xs text-slate-500">${esc(r.coded_record_id)}</td>
-            <td class="px-5 py-3 text-[#0D2757]">${esc(r.county)}</td>
-            <td class="px-5 py-3 text-[#0D2757]">${esc(r.category)}</td>
-            <td class="px-5 py-3 text-[#0D2757]">${esc(r.lead_agency)}</td>
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-mono text-xs text-slate-500">${esc(r.coded_record_id)}</td>
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-[#0D2757]">${esc(r.county)}</td>
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-[#0D2757]">${esc(r.category)}</td>
+            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-[#0D2757]">${esc(r.lead_agency)}</td>
             <td class="px-5 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${BADGE[r.status] || 'bg-slate-100 text-slate-500'}">${esc(r.status)}</span></td>
           </tr>`).join('') : '<tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">No coordination cases found. Please log a referral or create a record.</td></tr>';
       } catch {

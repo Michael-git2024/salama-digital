@@ -2,6 +2,7 @@
 <html lang="en">
 
 <head>
+  <link rel="stylesheet" href="/css/theme.css" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow,noarchive" />
@@ -108,14 +109,14 @@
           </button>
         </div>
       </div>
-      <div class="overflow-x-auto">
+      <div class="overflow-x-auto w-full">
         <table class="min-w-full text-sm text-left">
           <thead class="bg-slate-50 border-b border-slate-200 text-[#0D2757] text-[11px] uppercase tracking-wider">
             <tr>
-              <th class="px-5 py-3.5 font-semibold">User</th>
-              <th class="px-5 py-3.5 font-semibold">Email / Username</th>
-              <th class="px-5 py-3.5 font-semibold">Assigned Role</th>
-              <th class="px-5 py-3.5 font-semibold">Status</th>
+              <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-semibold">User</th>
+              <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-semibold">Email / Username</th>
+              <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-semibold">Assigned Role</th>
+              <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-semibold">Status</th>
               <th class="px-5 py-3.5 font-semibold text-right">Actions</th>
             </tr>
           </thead>
@@ -215,11 +216,11 @@
           } else {
             tbody.innerHTML = users.map((u) => `
               <tr class="hover:bg-slate-50 transition-colors">
-                <td class="px-5 py-3.5 font-semibold text-[#0D2757]">${esc(u.display_name)}</td>
-                <td class="px-5 py-3.5 text-slate-600">${esc(u.username)}</td>
-                <td class="px-5 py-3.5"><span class="px-2.5 py-1 rounded-md bg-slate-100 text-[#0D2757] text-xs font-semibold">${LABELS[u.role] || esc(u.role)}</span></td>
-                <td class="px-5 py-3.5">${statusBadge(u)}</td>
-                <td class="px-5 py-3.5 text-right whitespace-nowrap">
+                <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-semibold text-[#0D2757]">${esc(u.display_name)}</td>
+                <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-slate-600">${esc(u.username)}</td>
+                <td class="px-2.5 py-3 sm:px-4 sm:py-3.5"><span class="px-2.5 py-1 rounded-md bg-slate-100 text-[#0D2757] text-xs font-semibold">${LABELS[u.role] || esc(u.role)}</span></td>
+                <td class="px-2.5 py-3 sm:px-4 sm:py-3.5">${statusBadge(u)}</td>
+                <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-right whitespace-nowrap">
                   ${u.account_status === 'pending' ? `<button data-approve="${u.id}" class="px-2.5 py-1 rounded-lg bg-[#56B847] text-white text-[11px] font-semibold hover:bg-[#146C2E]">Approve</button>` : ''}
                   <button data-role="${u.id}" class="ml-1 px-2.5 py-1 rounded-lg border border-[#0D2757] text-[#0D2757] text-[11px] font-semibold hover:bg-[#0D2757] hover:text-white">Edit role</button>
                   ${u.account_status === 'pending' ? '' : u.is_active
