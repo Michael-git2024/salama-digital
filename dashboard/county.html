@@ -4,223 +4,169 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow,noarchive" />
-  <title>County Government Dashboard – Salama Digital</title>
+  <title>County Government Portal — Salama Digital</title>
   <link rel="icon" type="image/jpeg" href="/images/salama-logo.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            navy: '#0D2757',
-            leaf: '#56B847',
-            orange: '#F27C22',
-            deepgreen: '#146C2E',
-            surface: '#F8FAFC'
-          },
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
-    :root {
-      --navy: #0D2757;
-      --leaf: #56B847;
-      --orange: #F27C22;
-      --surface: #F8FAFC;
-      --border: #E2E8F0;
-      --text: #1E293B;
-    }
-    * { box-sizing: border-box; }
-    html, body { overflow-x: hidden; max-width: 100%; margin: 0; background-color: var(--surface); color: var(--text); font-family: 'Inter', system-ui, sans-serif; }
-    .app-shell { min-height: 100vh; display: flex; }
-    .sidebar { width: 260px; position: fixed; inset: 0 auto 0 0; background: var(--navy); color: #fff; display: flex; flex-direction: column; padding: 24px 16px; z-index: 10; }
-    .main { margin-left: 260px; width: calc(100% - 260px); min-height: 100vh; }
-    .topbar { height: 70px; background: white; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; position: sticky; top: 0; z-index: 5; }
-    .page { max-width: 1320px; margin: auto; padding: 32px; }
-    .brand { display: flex; gap: 12px; align-items: center; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px; }
-    .brand-mark { height: 40px; width: 40px; background: white; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: var(--navy); }
-    .brand strong { display: block; font-size: 16px; font-weight: 700; color: white; }
-    .brand small { font-size: 10px; letter-spacing: 1.5px; color: #94a3b8; display: block; margin-top: 4px; }
-    .nav { display: flex; flex-direction: column; gap: 4px; }
-    .nav-item { border: 0; background: transparent; color: #cbd5e1; padding: 12px; border-radius: 8px; text-align: left; display: flex; align-items: center; gap: 12px; font-weight: 500; cursor: pointer; font-size: 14px; text-decoration: none; }
-    .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
-    .nav-item.active { background: var(--orange); color: white; font-weight: 600; }
-    .nav-label { font-size: 11px; letter-spacing: 1px; color: #64748b; margin: 24px 12px 8px; font-weight: 600; }
-    .card { background: white; border-radius: 8px; border: 1px solid var(--border); padding: 24px; }
-    .table-container { width: 100%; overflow-x: auto; background: white; border-radius: 8px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
-    th { background: #f8fafc; padding: 12px 16px; font-weight: 600; color: #475569; border-bottom: 1px solid var(--border); }
-    td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: #1e293b; }
-    tr:last-child td { border-bottom: 0; }
-    tr:hover td { background: #f8fafc; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; }
-    .btn-orange { background: var(--orange); color: white; }
-    .btn-orange:hover { background: #d96a16; }
-    .btn-navy { background: var(--navy); color: white; }
-    .btn-navy:hover { background: #163a7a; }
-    .btn-outline { background: white; border: 1px solid var(--border); color: #334155; }
-    .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
-    .badge-leaf { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
-    .badge-orange { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
-    .badge-slate { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
-    @media (max-width: 768px) {
-      .sidebar { position: static; width: 100%; height: auto; }
-      .main { margin-left: 0; width: 100%; }
-      .app-shell { flex-direction: column; }
-    }
+    :root{--navy:#0D2757;--orange:#F27C22;--leaf:#56B847;--border:#E2E8F0;--surface:#F8FAFC;}
+    *{box-sizing:border-box;}
+    html,body{margin:0;background:var(--surface);color:#1E293B;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden;}
+    .shell{min-height:100vh;display:flex;}
+    .sidebar{width:260px;position:fixed;inset:0 auto 0 0;background:var(--navy);display:flex;flex-direction:column;z-index:10;}
+    .main{margin-left:260px;width:calc(100% - 260px);min-height:100vh;display:flex;flex-direction:column;}
+    .topbar{height:64px;background:white;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 32px;position:sticky;top:0;z-index:5;}
+    .page{max-width:1280px;margin:0 auto;padding:32px;}
+    .brand{display:flex;gap:12px;align-items:center;padding:20px 20px 16px;border-bottom:1px solid rgba(255,255,255,.1);}
+    .brand-logo{width:40px;height:40px;border-radius:10px;background:white;padding:2px;overflow:hidden;flex-shrink:0;}
+    .brand-logo img{width:100%;height:100%;object-fit:contain;}
+    .brand-text strong{display:block;font-size:14px;font-weight:700;color:white;}
+    .brand-text small{display:block;font-size:10px;color:#94a3b8;letter-spacing:1.2px;text-transform:uppercase;margin-top:2px;}
+    .nav{display:flex;flex-direction:column;gap:2px;padding:16px 12px;}
+    .nav-label{font-size:10px;letter-spacing:1px;color:#475569;font-weight:700;text-transform:uppercase;padding:14px 10px 6px;}
+    .nav-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;color:#cbd5e1;font-size:13px;font-weight:500;text-decoration:none;border:0;background:transparent;cursor:pointer;width:100%;text-align:left;}
+    .nav-item:hover{background:rgba(255,255,255,.06);color:white;}
+    .nav-item.active{background:var(--orange);color:white;font-weight:600;}
+    .sidebar-footer{padding:16px;border-top:1px solid rgba(255,255,255,.08);margin-top:auto;}
+    .card{background:white;border:1px solid var(--border);border-radius:10px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+    .metric-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.9px;color:#94a3b8;display:flex;align-items:center;gap:6px;}
+    .metric-value{font-size:28px;font-weight:800;color:#1e293b;margin:6px 0 4px;line-height:1;}
+    .metric-sub{font-size:12px;color:#94a3b8;}
+    .skel{background:#e2e8f0;border-radius:4px;animation:pulse 1.6s ease-in-out infinite;}
+    .skel-val{height:32px;width:72px;}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.5}}
+    .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;}
+    .badge-slate{background:#f1f5f9;color:#475569;border:1px solid #cbd5e1;}
+    @media(max-width:768px){.sidebar{position:static;width:100%;height:auto;}.main{margin-left:0;width:100%;}.shell{flex-direction:column;}}
   </style>
 </head>
-<body class="bg-[#F8FAFC]">
-  <div class="app-shell">
-    <aside class="sidebar">
-      <div class="brand">
-        <div class="brand-mark" style="background:white;padding:3px;overflow:hidden;"><img src="/images/salama-logo.jpg" alt="Salama Digital" style="width:100%;height:100%;object-fit:contain;border-radius:7px;" /></div>
-        <div>
-          <strong>Salama Digital</strong>
-          <small>BEYOND REPORTING</small>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-logo"><img src="/images/salama-logo.jpg" alt="Salama Digital" /></div>
+      <div class="brand-text"><strong>Salama Digital</strong><small>Beyond Reporting</small></div>
+    </div>
+    <nav class="nav">
+      <div class="nav-label">County Government</div>
+      <a href="/dashboard/county.html" class="nav-item active">
+        <i data-lucide="bar-chart-2" class="w-4 h-4"></i> Dashboard Overview
+      </a>
+      <div class="nav-label">Account</div>
+      <button class="nav-item" onclick="handleSignOut()">
+        <i data-lucide="log-out" class="w-4 h-4"></i> Sign Out
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div style="font-size:11px;color:#475569;line-height:1.5;">
+        <div style="color:#56B847;font-weight:700;font-size:10px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px;">&#x1F512; Access Control</div>
+        RBAC enforced. Aggregate data only. All actions audit-logged.
+      </div>
+    </div>
+  </aside>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div style="font-size:14px;font-weight:700;color:#0D2757;">County Government Focal Desk</div>
+        <div style="font-size:11px;color:#94a3b8;" id="period-label">Loading period…</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span id="user-badge" style="font-size:12px;color:#475569;"></span>
+        <button onclick="handleSignOut()" style="font-size:12px;color:#94a3b8;background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;">
+          <i data-lucide="log-out" class="w-4 h-4"></i> Sign Out
+        </button>
+      </div>
+    </div>
+
+    <main class="page">
+      <div style="margin-bottom:24px;">
+        <h1 style="font-size:20px;font-weight:800;color:#0D2757;margin:0 0 4px;">County Coordination Summary</h1>
+        <p style="font-size:13px;color:#64748b;margin:0;">
+          De-identified multi-sectoral SGBV response metrics for Mombasa &amp; Kilifi counties. KDPA 2019 compliant.
+        </p>
+      </div>
+
+      <div id="error-banner" style="display:none;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:#991b1b;"></div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-bottom:24px;">
+        <div class="card">
+          <div class="metric-label"><i data-lucide="database" class="w-3.5 h-3.5"></i> Total System Records</div>
+          <div class="metric-value skel skel-val" id="m-total"></div>
+          <div class="metric-sub">All institutional abstractions</div>
+        </div>
+        <div class="card">
+          <div class="metric-label"><i data-lucide="shield" class="w-3.5 h-3.5"></i> Police / DCI Cases</div>
+          <div class="metric-value skel skel-val" id="m-police"></div>
+          <div class="metric-sub">Gender desk reports</div>
+        </div>
+        <div class="card">
+          <div class="metric-label"><i data-lucide="scale" class="w-3.5 h-3.5"></i> Court / ODPP Files</div>
+          <div class="metric-value skel skel-val" id="m-court"></div>
+          <div class="metric-sub">Prosecution registry</div>
+        </div>
+        <div class="card">
+          <div class="metric-label"><i data-lucide="heart-pulse" class="w-3.5 h-3.5"></i> Health / GBVRC Intakes</div>
+          <div class="metric-value skel skel-val" id="m-health"></div>
+          <div class="metric-sub">Clinical care episodes</div>
         </div>
       </div>
-      <nav class="nav">
-        <div class="nav-label">COUNTY GOVERNMENT WORKSPACE</div>
-        <a href="/dashboard/county.html" class="nav-item active">
-          <i data-lucide="landmark" class="w-4 h-4"></i>
-          <span>County Government Dashboard</span>
-        </a>
-        <a href="/app/readiness.html" class="nav-item">
-          <i data-lucide="shield-check" class="w-4 h-4"></i>
-          <span>Institutional Readiness</span>
-        </a>
-        <a href="/app/map.html" class="nav-item">
-          <i data-lucide="map-pin" class="w-4 h-4"></i>
-          <span>Service &amp; Referral Map</span>
-        </a>
-        <a href="/app/reports.html" class="nav-item">
-          <i data-lucide="file-bar-chart" class="w-4 h-4"></i>
-          <span>Evidence &amp; Reports</span>
-        </a>
-      </nav>
-    </aside>
 
-    <div class="main">
-      <header class="topbar">
-        <div class="flex items-center gap-2">
-          <span class="text-xs font-semibold text-slate-400">Institutional Workspace</span>
-          <span class="text-xs text-slate-300">/</span>
-          <span class="text-xs font-bold text-[#0D2757]">County Government Focal Desk</span>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #f1f5f9;padding-bottom:12px;margin-bottom:16px;">
+          <div style="font-size:14px;font-weight:700;color:#0D2757;">Active Study Jurisdictions</div>
+          <span class="badge badge-slate" id="compliance-badge">KDPA 2019</span>
         </div>
-        <div class="flex items-center gap-3">
-          <span class="badge badge-leaf">Inter-Agency Feed</span>
-          <button onclick="handleSignOut()" class="btn btn-navy text-xs py-1.5 px-3">Sign Out</button>
+        <div id="sites-list" style="display:flex;flex-wrap:wrap;gap:12px;">
+          <div class="skel" style="height:44px;width:140px;border-radius:8px;"></div>
+          <div class="skel" style="height:44px;width:140px;border-radius:8px;"></div>
         </div>
-      </header>
-
-      <main class="page">
-        <!-- System Governance Notice -->
-        <div class="card mb-6 border-l-4 border-l-[#0D2757]">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#0D2757] block mb-1">
-            Institutional Workspace &bull; DEPARTMENT OF GENDER &bull; SOCIAL SERVICES &bull; HEALTH
-          </span>
-          <h1 class="text-2xl font-bold text-[#0D2757]">County Government Inter-Agency Dashboard</h1>
-          <p class="text-xs text-slate-600 mt-1">
-            Restricted View: County-level infrastructure, facility readiness, referral coordination, and inter-agency resource allocation metrics across Kilifi and Mombasa.
-          </p>
-        </div>
-
-        <!-- 4 Metric Cards -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <div class="card">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Response Facilities</div>
-            <div class="text-2xl font-bold text-[#0D2757] mt-1">10</div>
-            <div class="text-xs text-slate-500 mt-1">Health, Police &amp; Shelters</div>
-          </div>
-          <div class="card">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Audit-Verified Services</div>
-            <div class="text-2xl font-bold text-[#56B847] mt-1">100%</div>
-            <div class="text-xs text-slate-500 mt-1">10 of 10 facilities audited</div>
-          </div>
-          <div class="card">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">24/7 Response Desks</div>
-            <div class="text-2xl font-bold text-[#0D2757] mt-1">7</div>
-            <div class="text-xs text-slate-500 mt-1">Round-the-clock emergency care</div>
-          </div>
-          <div class="card">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Multi-Agency Cases</div>
-            <div class="text-2xl font-bold text-[#F27C22] mt-1">32</div>
-            <div class="text-xs text-slate-500 mt-1">Joint intervention pathways</div>
-          </div>
-        </div>
-
-        <!-- Sub-County Capacity Breakdown -->
-        <div class="card mb-6">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-            <div>
-              <h2 class="text-base font-bold text-[#0D2757]">Sub-County Service Capacity &amp; Verification</h2>
-              <p class="text-xs text-slate-500">Service directory readiness across study administrative units.</p>
-            </div>
-            <span class="badge badge-leaf text-[10px]">ALL VERIFIED</span>
-          </div>
-
-          <div class="table-container">
-            <table>
-              <thead>
-                <tr>
-                  <th>Sub-County</th>
-                  <th>Primary Healthcare GBVRC</th>
-                  <th>Police Gender Desk</th>
-                  <th>Safe Shelter</th>
-                  <th>Inter-Agency Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td class="font-semibold text-[#0D2757]">Kilifi North</td>
-                  <td>Kilifi County Referral Hospital</td>
-                  <td>Kilifi Police Station</td>
-                  <td>Available (Referral)</td>
-                  <td><span class="badge badge-leaf">Active</span></td>
-                </tr>
-                <tr>
-                  <td class="font-semibold text-[#0D2757]">Malindi</td>
-                  <td>Malindi Sub-County Hospital</td>
-                  <td>Malindi Police Station</td>
-                  <td>Available (Referral)</td>
-                  <td><span class="badge badge-leaf">Active</span></td>
-                </tr>
-                <tr>
-                  <td class="font-semibold text-[#0D2757]">Kaloleni</td>
-                  <td>Mariakani Hospital GBVRC</td>
-                  <td>Mariakani Police Desk</td>
-                  <td>Available (Referral)</td>
-                  <td><span class="badge badge-leaf">Active</span></td>
-                </tr>
-                <tr>
-                  <td class="font-semibold text-[#0D2757]">Mvita (Mombasa)</td>
-                  <td>Coast General Hospital GBVRC</td>
-                  <td>Central Police Station</td>
-                  <td>Tewana Safe Shelter</td>
-                  <td><span class="badge badge-leaf">Active</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </main>
-    </div>
+      </div>
+    </main>
   </div>
+</div>
 
-  <script>
-    if (window.lucide) lucide.createIcons();
-    async function handleSignOut() {
-      try {
-        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' });
-      } catch {}
-      window.location.href = '/app/login.html';
+<script>
+  lucide.createIcons();
+  async function handleSignOut() {
+    try { await fetch('/api/auth/logout',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:'{}'}); } catch {}
+    window.location.href = '/';
+  }
+  function setMetric(id, val) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.remove('skel','skel-val');
+    el.textContent = val === null || val === undefined ? '—' : String(val);
+  }
+  async function loadSummary() {
+    try {
+      const r = await fetch('/api/portal-summary', { credentials: 'same-origin' });
+      if (!r.ok) {
+        if (r.status === 401) return window.location.href = '/portals/county/login';
+        const err = await r.json().catch(() => ({}));
+        document.getElementById('error-banner').style.display = '';
+        document.getElementById('error-banner').textContent = err.message || 'Failed to load summary.';
+        ['m-total','m-police','m-court','m-health'].forEach(id => setMetric(id, '—'));
+        return;
+      }
+      const d = await r.json();
+      document.getElementById('period-label').textContent = `Reporting period: ${d.period || '—'}`;
+      setMetric('m-total',  d.totals?.allRecords ?? 0);
+      setMetric('m-police', d.totals?.policeCases ?? 0);
+      setMetric('m-court',  d.totals?.courtCases ?? 0);
+      setMetric('m-health', d.totals?.healthIntakes ?? 0);
+      const sites = d.sitesActive || [];
+      document.getElementById('sites-list').innerHTML = sites.length
+        ? sites.map(s => `<div style="background:#f8fafc;border:1px solid var(--border);border-radius:8px;padding:10px 18px;font-size:13px;font-weight:700;color:#0D2757;">${s} County</div>`).join('')
+        : '<span style="font-size:13px;color:#94a3b8;">No records available for this period.</span>';
+      lucide.createIcons();
+    } catch {
+      document.getElementById('error-banner').style.display = '';
+      document.getElementById('error-banner').textContent = 'Network error. Please refresh.';
     }
-  </script>
+  }
+  fetch('/api/auth/me',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(u=>{if(u)document.getElementById('user-badge').textContent=u.displayName||u.username||'';}).catch(()=>{});
+  loadSummary();
+</script>
 </body>
 </html>

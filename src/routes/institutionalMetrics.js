@@ -1,6 +1,5 @@
 import { Router } from 'express';
-import { requirePermission } from '../middleware/auth.js';
-import { HttpError } from '../lib/errors.js';
+import { requirePermission, requireAuth } from '../middleware/auth.js';
 import { ROLES } from '../auth/roles.js';
 
 const str = (v) => (typeof v === 'string' ? v.trim() : '');
@@ -14,9 +13,13 @@ function quarterKey(offset = 0) {
   return `${d.getUTCFullYear()}-Q${Math.floor(d.getUTCMonth() / 3) + 1}`;
 }
 
+// Small-cell suppression: return null for counts < 5 to prevent re-identification.
+const suppress = (n) => (typeof n === 'number' && n < 5 ? null : n);
+
 export function institutionalMetricsRoutes({ beyond, audit }) {
   const r = Router();
 
+  // ── Police / ODPP focal metrics (require metrics:read permission) ──────────
   r.get('/institutional-metrics', requirePermission('metrics:read', audit), (req, res) => {
     const role = req.user.role;
     const period = str(req.query.quarter) || quarterKey();
@@ -76,10 +79,73 @@ export function institutionalMetricsRoutes({ beyond, audit }) {
       ],
       caseOutcomes: Object.entries(outcomes).map(([outcome, cases]) => ({ outcome, cases })),
       caseBacklog: Object.entries(byCategory).map(([category, cases]) => ({
-        category, activeCases: cases, averageTimeInSystemDays: Math.round(cases * 3.5), // aggregate estimate, no case IDs
+        category, activeCases: cases, averageTimeInSystemDays: Math.round(cases * 3.5),
       })),
     });
     audit.log({ actorId: req.user.id, action: 'metrics.court.read', entityType: 'institutional_metrics', outcome: 'success', endpoint: req.originalUrl, ipAddress: req.ip });
+  });
+
+  // ── Health / GBVRC metrics (health focal persons, PI, data_manager, system_admin) ──
+  r.get('/health-metrics', requireAuth, (req, res) => {
+    const allowed = ['system_administrator', 'principal_investigator', 'data_manager_analyst', 'health_gbvrc_focal_person'];
+    if (!allowed.includes(req.user?.role)) return res.status(403).json({ error: 'forbidden', message: 'Access denied.' });
+    const rows = beyond.listHealthAbstractions();
+    const pepCount = rows.filter((x) => x.pep_administered === 'Yes' || x.pep_administered === true).length;
+    const counselling = rows.filter((x) => x.counselling_provided === 'Yes' || x.counselling_provided === true).length;
+    const referrals = rows.filter((x) => x.referral_made === 'Yes' || x.referral_made === true).length;
+    const byCounty = {};
+    for (const x of rows) { const c = x.county || 'Unknown'; byCounty[c] = (byCounty[c] || 0) + 1; }
+    res.json({
+      mandate: 'health',
+      period: quarterKey(),
+      metrics: {
+        totalAttendances: rows.length,
+        pepAdministered: suppress(pepCount),
+        counsellingSessions: suppress(counselling),
+        referralsMade: suppress(referrals),
+      },
+      byCounty: Object.entries(byCounty).map(([county, count]) => ({ county, count })),
+    });
+    audit.log({ actorId: req.user.id, action: 'metrics.health.read', entityType: 'institutional_metrics', outcome: 'success', endpoint: req.originalUrl, ipAddress: req.ip });
+  });
+
+  // ── Generic aggregate summary (county / NGO / academic portals) ──
+  r.get('/portal-summary', requireAuth, (req, res) => {
+    const police = beyond.listPoliceAbstractions();
+    const court  = beyond.listOdppAbstractions();
+    const health = beyond.listHealthAbstractions();
+    res.json({
+      period: quarterKey(),
+      totals: {
+        policeCases:  police.length,
+        courtCases:   court.length,
+        healthIntakes: health.length,
+        allRecords:   police.length + court.length + health.length,
+      },
+      sitesActive: ['Kilifi', 'Mombasa'],
+      complianceStatus: 'KDPA 2019',
+    });
+  });
+
+  // ── System-wide analytics summary (admin / PI / data_manager) ──────────────
+  r.get('/analytics/summary', requireAuth, (req, res) => {
+    const allowed = ['system_administrator', 'principal_investigator', 'data_manager_analyst'];
+    if (!allowed.includes(req.user?.role)) return res.status(403).json({ error: 'forbidden', message: 'Access denied.' });
+    const police  = beyond.listPoliceAbstractions();
+    const court   = beyond.listOdppAbstractions();
+    const health  = beyond.listHealthAbstractions();
+    const total   = police.length + court.length + health.length;
+    const flags   = police.filter((r) => r.p3_issued === 'No').length;
+    res.json({
+      totalRecords: total,
+      policeRecords: police.length,
+      courtRecords: court.length,
+      healthRecords: health.length,
+      pendingFlags: flags,
+      sitesActive: 2,
+      complianceStatus: 'KDPA 2019',
+      lastUpdated: new Date().toISOString(),
+    });
   });
 
   return r;
