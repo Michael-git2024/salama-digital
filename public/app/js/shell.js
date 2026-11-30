@@ -174,9 +174,14 @@
     appShell.innerHTML = `
       <!-- Desktop Sidebar -->
       <aside class="hidden md:flex md:flex-col w-[272px] bg-[#0D2757] text-white shrink-0 border-r border-[#0a1e45]">
-        <div class="px-5 py-5 border-b border-white/10 flex flex-col justify-center">
-          <div class="text-[14px] font-bold tracking-wider text-white uppercase leading-tight">SALAMA DIGITAL</div>
-          <div class="text-[10px] font-semibold text-slate-400">Beyond Reporting</div>
+        <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
+          <div style="width:40px;height:40px;border-radius:10px;background:white;padding:2px;overflow:hidden;flex-shrink:0;">
+            <img src="/images/salama-logo.jpg" alt="Salama Digital" style="width:100%;height:100%;object-fit:contain;" />
+          </div>
+          <div>
+            <div class="text-[14px] font-bold tracking-wider text-white uppercase leading-tight">SALAMA DIGITAL</div>
+            <div class="text-[10px] font-semibold text-slate-400">Beyond Reporting</div>
+          </div>
         </div>
 
         <nav class="flex-1 px-2 py-5 overflow-y-auto" aria-label="Workspace navigation">
@@ -211,9 +216,14 @@
       <!-- Mobile Sidebar Drawer -->
       <aside id="mobile-drawer" class="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-[#0D2757] text-white z-50 transform -translate-x-full transition-transform duration-200 md:hidden flex flex-col shadow-2xl">
         <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
-          <div>
-            <div class="text-sm font-extrabold tracking-wider text-white uppercase leading-tight">SALAMA DIGITAL</div>
-            <div class="text-[10px] tracking-wide text-slate-400">Beyond Reporting</div>
+          <div class="flex items-center gap-3">
+            <div style="width:36px;height:36px;border-radius:8px;background:white;padding:2px;overflow:hidden;flex-shrink:0;">
+              <img src="/images/salama-logo.jpg" alt="Salama Digital" style="width:100%;height:100%;object-fit:contain;" />
+            </div>
+            <div>
+              <div class="text-sm font-extrabold tracking-wider text-white uppercase leading-tight">SALAMA DIGITAL</div>
+              <div class="text-[10px] tracking-wide text-slate-400">Beyond Reporting</div>
+            </div>
           </div>
           <button id="close-mobile-menu" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Close menu">
             <i data-lucide="x" class="w-5 h-5"></i>
