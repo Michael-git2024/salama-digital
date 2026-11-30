@@ -16,15 +16,20 @@
   ];
 
   const ROLE_NAV = {
+    super_admin: ['overview', 'records', 'abstraction', 'directory', 'readiness', 'reports', 'users', 'admin', 'fieldwork'],
     system_administrator: ['overview', 'records', 'abstraction', 'directory', 'readiness', 'reports', 'users', 'admin', 'fieldwork'],
+    police: ['dashboard-police', 'referral-logs', 'reports'],
     police_dci_focal_person: ['dashboard-police', 'referral-logs', 'reports'],
+    court: ['dashboard-court', 'reports'],
     court_odpp_focal_person: ['dashboard-court', 'reports'],
+    enumerator: ['records', 'fieldwork'],
     research_enumerator: ['records', 'fieldwork'],
     field_supervisor: ['records', 'fieldwork'],
     principal_investigator: ['overview', 'records', 'abstraction', 'directory', 'readiness', 'reports', 'fieldwork'],
     data_manager_analyst: ['overview', 'records', 'abstraction', 'directory', 'readiness', 'reports', 'fieldwork'],
     institutional_focal_person: ['overview', 'directory', 'readiness', 'reports'],
     public_visitor: [],
+    public: [],
   };
   function visibleNavItems(role) {
     const allowed = ROLE_NAV[role] || [];
@@ -70,7 +75,7 @@
   ];
 
   function buildNavLinks(activeId, items, role) {
-    const isPartner = role === 'police_dci_focal_person' || role === 'court_odpp_focal_person';
+    const isPublic = role === 'public_visitor' || role === 'public';
     const linkHtml = (item) => {
       const isActive = item.id === activeId;
       const cls = isActive
@@ -82,19 +87,13 @@
       </a>`;
     };
 
-    const portalsSection = '';
-
-    const publicItems = role === 'public_visitor' ? [
-      { id: 'directory-public', label: 'Service Directory', href: '/app/directory.html', icon: 'map-pin' },
-      ...SECONDARY_ITEMS,
-    ] : [];
+    const publicItems = isPublic ? SECONDARY_ITEMS : [];
     return `
       <div class="space-y-0.5">
-        ${items.length ? '<p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">ADMINISTRATION</p>' : ''}
+        ${items.length ? '<p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">NAVIGATION</p>' : ''}
         ${items.map(linkHtml).join('')}
       </div>
-      ${portalsSection}
-      ${publicItems.length ? `<div class="mt-6 pt-4 border-t border-white/10 space-y-0.5"><p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">INSTITUTIONAL</p>${publicItems.map(linkHtml).join('')}</div>` : ''}
+      ${publicItems.length ? `<div class="mt-4 pt-3 border-t border-white/10 space-y-0.5"><p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">PUBLIC</p>${publicItems.map(linkHtml).join('')}</div>` : ''}
     `;
   }
 
@@ -133,15 +132,15 @@
     const appShell = document.getElementById('salama-shell');
     if (!appShell) return window.salamaRequireAuth();
     // Never leave an empty shell: if auth cannot be resolved, render the recovery view instead.
-    return window.salamaRequireAuth().then((me) => renderShell({ appShell, activeId, breadcrumb, pageTitle, role: me?.role || requestedRole || null, me }))
+    return window.salamaRequireAuth().then((me) => renderShell({ appShell, activeId, breadcrumb, pageTitle, role: requestedRole || me?.role || 'public_visitor', me }))
       .catch((err) => {
         console.error('shell render failed:', err);
         appShell.innerHTML = '<div class="max-w-xl mx-auto mt-10 bg-white border border-slate-200 rounded-xl p-6 text-center"><h1 class="text-base font-bold text-[#0D2757]">Something went wrong loading this page</h1><p class="mt-1 text-sm text-slate-500">Reload the page. If it persists, sign in again.</p><a class="mt-4 inline-flex px-4 py-2 rounded-lg bg-[#F27C22] text-white text-sm font-semibold" href="/app/login.html">Go to sign in</a></div>';
       });
   };
 
-  async function renderShell({ appShell, activeId, breadcrumb, pageTitle, me }) {
-    const role = me?.role || 'public_visitor';
+  async function renderShell({ appShell, activeId, breadcrumb, pageTitle, role: explicitRole, me }) {
+    const role = explicitRole || me?.role || 'public_visitor';
     if (!me && isProtectedPage()) {
       // Either the guard is mid-redirect (page is hidden) or auth genuinely failed: never leave an empty shell.
       document.documentElement.style.visibility = '';

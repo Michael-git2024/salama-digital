@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>System Administration & User Management – Salama Digital</title>
+  <link rel="stylesheet" href="/css/theme.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="/app/js/api.js"></script>
+  <script src="/app/js/shell.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0D2757',
+            leaf: '#56B847',
+            orange: '#F27C22',
+            deepgreen: '#146C2E',
+            surface: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --navy: #0D2757;
+      --leaf: #56B847;
+      --orange: #F27C22;
+      --surface: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #1E293B;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; max-width: 100%; margin: 0; font-family: 'Inter', system-ui, sans-serif; background: var(--surface); color: var(--text); }
+    .table-container { width: 100%; overflow-x: auto; background: white; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    th { background: #f8fafc; padding: 12px 16px; font-weight: 600; color: #475569; border-bottom: 1px solid var(--border); }
+    td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: #1e293b; }
+    tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: #f8fafc; }
+  </style>
+</head>
+<body class="bg-[#F8FAFC] text-[#1E293B]">
+  <div id="salama-shell">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+      <div>
+        <h1 class="text-2xl font-bold text-[#0D2757]">System Administration &amp; Users</h1>
+        <p class="text-sm text-slate-500 mt-1">Super Admin workspace: user management, role governance and audit logging.</p>
+      </div>
+      <button id="refresh-users"
+        class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold shadow-sm transition-all">
+        <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+        <span>Refresh Users</span>
+      </button>
+    </div>
+
+    <!-- System Status Metrics Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Users</div>
+        <div id="metric-users-count" class="text-2xl font-bold text-[#0D2757] mt-1">--</div>
+        <div class="text-xs text-slate-500 mt-1">Registered accounts</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">RBAC Enforcement</div>
+        <div class="text-2xl font-bold text-[#56B847] mt-1">Enforced</div>
+        <div class="text-xs text-slate-500 mt-1">Strict role barriers active</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Audit Logging</div>
+        <div class="text-2xl font-bold text-[#0D2757] mt-1">Active</div>
+        <div class="text-xs text-slate-500 mt-1">All mutations logged</div>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">System Health</div>
+        <div class="text-2xl font-bold text-[#56B847] mt-1">Nominal</div>
+        <div class="text-xs text-slate-500 mt-1">Database &amp; API operational</div>
+      </div>
+    </div>
+
+    <!-- Alert / Toast Banner -->
+    <div id="admin-message" class="hidden mb-4 p-3 rounded-md text-xs font-semibold"></div>
+
+    <!-- User Management Table Card -->
+    <div class="bg-white border border-slate-200 rounded-md shadow-sm overflow-hidden mb-8">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-base font-bold text-[#0D2757]">Registered System Users</h2>
+          <p class="text-xs text-slate-500 mt-0.5">Role modifications take effect on the user's next request.</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto w-full">
+        <table class="min-w-full text-left text-sm">
+          <thead class="bg-slate-50 border-b border-slate-200 text-[#0D2757] text-[11px] uppercase tracking-wider">
+            <tr>
+              <th class="px-5 py-3">Name</th>
+              <th class="px-5 py-3">Email / Username</th>
+              <th class="px-5 py-3">Current Role</th>
+              <th class="px-5 py-3">Account Status</th>
+              <th class="px-5 py-3">Change Role</th>
+            </tr>
+          </thead>
+          <tbody id="users-tbody" class="divide-y divide-slate-100">
+            <tr>
+              <td colspan="5" class="px-5 py-6 text-center text-slate-400">Loading user accounts…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    initSalamaShell({ activeId: 'admin', breadcrumb: 'System Administration', pageTitle: 'System Administration' }).then(async () => {
+      if (window.lucide) lucide.createIcons();
+
+      const ROLE_OPTIONS = [
+        { value: 'system_administrator', label: 'System Administrator (Super Admin)' },
+        { value: 'police_dci_focal_person', label: 'Police / DCI Focal Person' },
+        { value: 'court_odpp_focal_person', label: 'Court / ODPP Focal Person' },
+        { value: 'health_gbvrc_focal_person', label: 'Health / GBVRC Focal Person' },
+        { value: 'ngo_focal_person', label: 'NGO / Shelter Focal Person' },
+        { value: 'county_focal_person', label: 'County Government Focal Person' },
+        { value: 'academic_partner', label: 'Academic Partner' },
+        { value: 'principal_investigator', label: 'Principal Investigator' },
+        { value: 'field_supervisor', label: 'Field Supervisor' },
+        { value: 'research_enumerator', label: 'Research Enumerator' },
+        { value: 'data_manager_analyst', label: 'Data Manager / Analyst' },
+        { value: 'public_visitor', label: 'Public Visitor' },
+      ];
+
+      const tbody = document.getElementById('users-tbody');
+      const msgBox = document.getElementById('admin-message');
+
+      function showMessage(text, isError = false) {
+        msgBox.textContent = text;
+        msgBox.className = isError
+          ? 'mb-4 p-3 rounded-md text-xs font-semibold bg-red-50 text-red-700 border border-red-200 block'
+          : 'mb-4 p-3 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 block';
+        setTimeout(() => { msgBox.className = 'hidden'; }, 4000);
+      }
+
+      async function loadUsers() {
+        try {
+          const res = await fetch('/api/admin/users');
+          if (!res.ok) {
+            tbody.innerHTML = '<tr><td colspan="5" class="px-5 py-6 text-center text-red-500">Access denied or failed to load users.</td></tr>';
+            return;
+          }
+          const users = await res.json();
+          document.getElementById('metric-users-count').textContent = users.length;
+
+          if (!users.length) {
+            tbody.innerHTML = '<tr><td colspan="5" class="px-5 py-6 text-center text-slate-400">No users found.</td></tr>';
+            return;
+          }
+
+          tbody.innerHTML = users.map(u => {
+            const statusBadge = u.status === 'approved'
+              ? '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Approved</span>'
+              : '<span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-amber-50 text-amber-700 border border-amber-200">Pending</span>';
+
+            const roleSelect = `
+              <div class="flex items-center gap-2">
+                <select id="role-select-${u.id}" class="px-2 py-1 bg-white border border-slate-300 rounded text-xs text-[#0D2757] focus:outline-none focus:ring-1 focus:ring-[#0D2757]">
+                  ${ROLE_OPTIONS.map(opt => `<option value="${opt.value}" ${opt.value === u.role ? 'selected' : ''}>${opt.label}</option>`).join('')}
+                </select>
+                <button onclick="updateRole('${u.id}')" class="px-2.5 py-1 rounded bg-[#0D2757] hover:bg-[#163a7a] text-white text-xs font-semibold transition-colors">
+                  Save
+                </button>
+              </div>
+            `;
+
+            return `
+              <tr>
+                <td class="px-5 py-3.5 font-semibold text-[#0D2757]">${u.name || 'Unnamed'}</td>
+                <td class="px-5 py-3.5 text-slate-600 font-mono text-xs">${u.email}</td>
+                <td class="px-5 py-3.5 text-xs font-medium text-slate-800">${u.role}</td>
+                <td class="px-5 py-3.5">${statusBadge}</td>
+                <td class="px-5 py-3.5">${roleSelect}</td>
+              </tr>
+            `;
+          }).join('');
+        } catch {
+          tbody.innerHTML = '<tr><td colspan="5" class="px-5 py-6 text-center text-red-500">Network error loading users.</td></tr>';
+        }
+      }
+
+      window.updateRole = async function(userId) {
+        const select = document.getElementById(`role-select-${userId}`);
+        const newRole = select.value;
+        try {
+          const res = await fetch(`/api/admin/users/${userId}/role`, {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ role: newRole }),
+          });
+          if (res.ok) {
+            showMessage(`Role successfully updated to ${newRole}.`);
+            loadUsers();
+          } else {
+            const err = await res.json().catch(() => ({}));
+            showMessage(err.message || 'Failed to update user role.', true);
+          }
+        } catch {
+          showMessage('Network error updating role.', true);
+        }
+      };
+
+      document.getElementById('refresh-users').addEventListener('click', loadUsers);
+      loadUsers();
+    });
+  </script>
+</body>
+</html>

@@ -89,6 +89,58 @@ export function createApp({ config, db }) {
       res.json({ id: updated.id, name: updated.display_name, email: updated.username, role: updated.role, status: updated.account_status });
     } catch (err) { next(err); }
   });
+
+  const SUBCOUNTY_COORDS = {
+    'kilifi north': { lat: -3.6305, lng: 39.8499 }, 'kilifi south': { lat: -3.8500, lng: 39.7800 },
+    'malindi': { lat: -3.2175, lng: 40.1191 }, 'magarini': { lat: -3.0000, lng: 40.1000 },
+    'ganze': { lat: -3.7000, lng: 39.5500 }, 'kaloleni': { lat: -3.8000, lng: 39.6000 },
+    'rabai': { lat: -3.9300, lng: 39.5700 }, 'kauma': { lat: -3.6000, lng: 39.7500 },
+    'chonyi': { lat: -3.7800, lng: 39.7300 }, 'mombasa': { lat: -4.0435, lng: 39.6682 },
+    'mvita': { lat: -4.0550, lng: 39.6630 }, 'nyali': { lat: -4.0250, lng: 39.7000 },
+    'kisauni': { lat: -3.9800, lng: 39.7100 }, 'changamwe': { lat: -4.0200, lng: 39.6200 },
+    'likoni': { lat: -4.0850, lng: 39.6550 }, 'jomvu': { lat: -4.0050, lng: 39.6000 },
+  };
+  app.get('/api/map/services', (req, res) => {
+    const list = beyond.listServices();
+    if (list.length > 0) {
+      return res.json(list.map((s, idx) => {
+        const base = SUBCOUNTY_COORDS[(s.sub_county || '').toLowerCase().trim()] || SUBCOUNTY_COORDS[(s.county || '').toLowerCase().trim()] || { lat: -3.6305, lng: 39.8499 };
+        const offsetLat = ((idx % 5) - 2) * 0.005;
+        const offsetLng = (((idx + 2) % 5) - 2) * 0.005;
+        return {
+          id: s.id, name: s.name, type: s.type, county: s.county, sub_county: s.sub_county,
+          verified: s.verified === 1 || s.verified === true, open_24_7: s.open_24_7 === 1 || s.open_24_7 === true,
+          private_room: s.private_room === 1 || s.private_room === true,
+          operating_hours_verified: s.operating_hours_verified === 1 || s.operating_hours_verified === true,
+          lat: Number((base.lat + offsetLat).toFixed(4)), lng: Number((base.lng + offsetLng).toFixed(4)),
+        };
+      }));
+    }
+    res.json([
+      { id: 'srv-1', name: 'Kilifi County Referral Hospital GBVRC', type: 'Health', county: 'Kilifi', sub_county: 'Kilifi North', verified: true, open_24_7: true, private_room: true, operating_hours_verified: true, lat: -3.6305, lng: 39.8499 },
+      { id: 'srv-2', name: 'Malindi Sub-County Hospital GBV Centre', type: 'Health', county: 'Kilifi', sub_county: 'Malindi', verified: true, open_24_7: true, private_room: true, operating_hours_verified: true, lat: -3.2175, lng: 40.1191 },
+      { id: 'srv-3', name: 'Kilifi Police Station Gender Desk', type: 'Police', county: 'Kilifi', sub_county: 'Kilifi North', verified: true, open_24_7: true, private_room: true, operating_hours_verified: true, lat: -3.6280, lng: 39.8520 },
+      { id: 'srv-4', name: 'Malindi Police Station Gender Desk & DCI', type: 'Police', county: 'Kilifi', sub_county: 'Malindi', verified: true, open_24_7: true, private_room: false, operating_hours_verified: true, lat: -3.2150, lng: 40.1160 },
+      { id: 'srv-5', name: 'Mariakani Sub-County Hospital GBVRC', type: 'Health', county: 'Kilifi', sub_county: 'Kaloleni', verified: true, open_24_7: true, private_room: true, operating_hours_verified: true, lat: -3.8650, lng: 39.4750 },
+      { id: 'srv-6', name: 'Coast Coastline Women Crisis Center', type: 'Shelter', county: 'Kilifi', sub_county: 'Kilifi South', verified: true, open_24_7: true, private_room: true, operating_hours_verified: true, lat: -3.8500, lng: 39.7800 },
+      { id: 'srv-7', name: 'Coast Education & Legal Aid Hub', type: 'NGO', county: 'Kilifi', sub_county: 'Ganze', verified: true, open_24_7: false, private_room: true, operating_hours_verified: true, lat: -3.7000, lng: 39.5500 },
+      { id: 'srv-8', name: 'Coast General Teaching & Referral Hospital GBVRC', type: 'Health', county: 'Mombasa', sub_county: 'Mvita', verified: true, open_24_7: true, private_room: true, operating_hours_verified: true, lat: -4.0435, lng: 39.6682 },
+      { id: 'srv-9', name: 'Central Police Station Mombasa Gender Desk', type: 'Police', county: 'Mombasa', sub_county: 'Mvita', verified: true, open_24_7: true, private_room: true, operating_hours_verified: true, lat: -4.0500, lng: 39.6710 },
+      { id: 'srv-10', name: 'Tewana Safe Shelter', type: 'Shelter', county: 'Mombasa', sub_county: 'Nyali', verified: true, open_24_7: true, private_room: true, operating_hours_verified: true, lat: -4.0250, lng: 39.7000 },
+    ]);
+  });
+  app.get('/api/analytics/police', authorize(['super_admin', 'police']), (_req, res) => {
+    const rows = beyond.listPoliceAbstractions();
+    res.json({
+      metrics: {
+        casesReported: rows.length,
+        p3FormsIssued: rows.filter((r) => r.p3_issued === 'Yes').length,
+        referralsToHealth: rows.filter((r) => r.referral_initiated === 'Yes').length,
+        pendingInvestigations: rows.filter((r) => r.p3_issued !== 'Yes').length,
+      },
+      records: rows,
+    });
+  });
   app.use('/api', accessRequestRoutes({ authService }));
   app.use('/api/users', userRoutes({ authService, users, audit }));
   app.use('/api', liveDataRoutes({ beyond, users, audit, db }));
@@ -114,6 +166,7 @@ export function createApp({ config, db }) {
   const PAGE_ROLES = {
     '/app/admin.html': ['system_administrator'], '/app/users.html': ['system_administrator'], '/app/admin-users.html': ['system_administrator'],
     '/app/directory.html': ['system_administrator', 'principal_investigator', 'data_manager_analyst', 'institutional_focal_person', 'public_visitor'],
+    '/app/map.html': ['system_administrator', 'principal_investigator', 'data_manager_analyst', 'institutional_focal_person', 'public_visitor'],
     '/app/about.html': ['system_administrator', 'principal_investigator', 'field_supervisor', 'research_enumerator', 'data_manager_analyst', 'institutional_focal_person', 'police_dci_focal_person', 'court_odpp_focal_person', 'public_visitor'],
     '/app/records.html': ['system_administrator', 'principal_investigator', 'field_supervisor', 'research_enumerator', 'data_manager_analyst'],
     '/app/abstraction.html': ['system_administrator', 'principal_investigator', 'field_supervisor', 'research_enumerator', 'data_manager_analyst'],
@@ -124,13 +177,25 @@ export function createApp({ config, db }) {
   };
   app.use('/app', attachUser(authService), (req, res, next) => {
     if (['/login.html', '/first-run.html', '/request-access.html'].includes(req.path)) return next();
-    if (['/directory.html', '/about.html'].includes(req.path) && !req.user) return next();
+    if (['/directory.html', '/map.html', '/about.html'].includes(req.path) && !req.user) return next();
     if (!req.user) return res.redirect('/app/login.html?next=' + encodeURIComponent(req.path));
     if (req.user.mustChangePassword || req.user.mfaEnrollmentRequired) return res.redirect('/app/first-run.html');
     const roles = PAGE_ROLES['/app' + req.path];
     if (!roles || !roles.includes(req.user.role)) return res.status(403).send('Access denied. Insufficient permissions.');
     next();
   });
+  app.get('/records.html', attachUser(authService), (req, res, next) => {
+    if (!req.user) return res.redirect('/app/login.html?next=/records.html');
+    const allowed = ['system_administrator', 'principal_investigator', 'field_supervisor', 'research_enumerator', 'data_manager_analyst'];
+    if (!allowed.includes(req.user.role)) return res.status(403).send('Access denied. Insufficient permissions.');
+    next();
+  });
+  app.get('/admin.html', attachUser(authService), (req, res, next) => {
+    if (!req.user) return res.redirect('/app/login.html?next=/admin.html');
+    if (req.user.role !== 'system_administrator') return res.status(403).send('Access denied. Insufficient permissions.');
+    next();
+  });
+  app.get('/police.html', (_req, res) => res.redirect('/dashboard/police.html'));
   app.use('/about.html', (_req, res, next) => next());
   // Each portal has a dedicated sign-in URL, backed by the same secure login form.
   app.get('/portals/:portal/login', (req, res, next) => {

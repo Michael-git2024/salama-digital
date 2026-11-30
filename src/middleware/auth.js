@@ -20,8 +20,19 @@ export const requireAuth = (req, _res, next) =>
   next(req.user ? undefined : new HttpError(401, 'unauthenticated', 'Authentication required.'));
 
 // Explicit role allow-list for narrowly scoped administrative routes.
+const ROLE_ALIASES = {
+  super_admin: 'system_administrator',
+  admin: 'system_administrator',
+  police: 'police_dci_focal_person',
+  court: 'court_odpp_focal_person',
+  enumerator: 'research_enumerator',
+  supervisor: 'field_supervisor',
+  public: 'public_visitor',
+};
+
 export function authorize(roles) {
-  const allowedRoles = Array.isArray(roles) ? roles : [roles];
+  const raw = Array.isArray(roles) ? roles : [roles];
+  const allowedRoles = raw.flatMap((r) => [r, ROLE_ALIASES[r] || r]);
   return (req, res, next) => {
     if (!req.user) return next(new HttpError(401, 'unauthenticated', 'Authentication required.'));
     if (req.user.accountStatus === 'pending' || req.user.mustChangePassword || req.user.mfaEnrollmentRequired || !allowedRoles.includes(req.user.role)) {

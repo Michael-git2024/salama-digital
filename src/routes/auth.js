@@ -10,7 +10,7 @@ export function authRoutes({ config, authService }) {
     try {
       const { token, user } = await authService.login(req.body || {});
       res.cookie(COOKIE, token, cookieOpts());
-      res.json({ user: { username: user.username, displayName: user.display_name, role: user.role } });
+      res.json({ token, role: user.role, user: { username: user.username, displayName: user.display_name, role: user.role } });
     } catch (e) { next(e); }
   });
   r.post('/logout', requireAuth, (req, res) => {
