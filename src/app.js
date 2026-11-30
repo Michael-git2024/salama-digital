@@ -52,7 +52,7 @@ export function createApp({ config, db }) {
   });
 
   // Force root route to serve exact index.html with inline CSS
-  app.get('/', (_req, res) => res.sendFile(join(rootDir, 'index.html')));
+  app.get(['/', '/index.html'], (_req, res) => res.sendFile(join(rootDir, 'index.html')));
 
   // Internal surface is never indexed. CDN origins are explicitly allowlisted above.
   app.use(['/api', '/app'], (_req, res, next) => {
@@ -220,7 +220,7 @@ export function createApp({ config, db }) {
     next();
   });
 
-  app.use(express.static(pub)); // public site at /, secure workspace shell at /app/ (data only via the API)
+  app.use(express.static(pub, { index: false })); // static assets under public/ without overriding root /
   app.use('/dashboard', express.static(join(rootDir, 'dashboard'), { index: false, extensions: ['html'] }));
   app.use('/dashboard', express.static(join(pub, 'dashboards'), { index: false, extensions: ['html'] })); // /dashboard/* static pages
 
