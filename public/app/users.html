@@ -50,14 +50,14 @@
 
     <!-- Summary cards (live from database) -->
     <section id="user-summary" class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
-      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
-      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
-      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm animate-pulse h-24"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm animate-pulse h-24"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm animate-pulse h-24"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm animate-pulse h-24"></div>
     </section>
 
     <!-- Provision user panel -->
-    <div id="provision-panel" class="hidden bg-white border border-slate-200 rounded-xl p-5 shadow-sm mb-6">
+    <div id="provision-panel" class="hidden bg-white border border-slate-200 rounded-md p-5 shadow-sm mb-6">
       <div class="flex items-center justify-between mb-3">
         <h2 class="text-sm font-bold text-[#0D2757]">Provision a new account</h2>
         <button id="close-provision" class="p-1 rounded-lg text-slate-400 hover:text-[#0D2757] hover:bg-slate-100"
@@ -91,7 +91,7 @@
         you approve them.</p>
     </div>
 
-    <div class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+    <div class="bg-white border border-slate-200 rounded-md shadow-sm overflow-hidden">
       <div
         class="px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <h2 class="text-sm font-bold text-[#0D2757]">Accounts</h2>
@@ -134,7 +134,7 @@
 
   <!-- Edit Role Modal -->
   <div id="role-modal" class="fixed inset-0 bg-slate-900/50 z-50 hidden items-center justify-center p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-xl border border-slate-200">
+    <div class="bg-white rounded-md max-w-md w-full p-6 shadow-xl border border-slate-200">
       <h3 class="text-lg font-bold text-[#0D2757] mb-1">Edit User Role</h3>
       <p id="role-modal-user" class="text-xs text-slate-500 mb-4"></p>
       <label for="role-select"
@@ -185,7 +185,7 @@
           ];
           const grid = document.getElementById('user-summary');
           grid.innerHTML = cards.map(([label, value, icon, cls]) => `
-            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center gap-3">
+            <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm flex items-center gap-3">
               <div class="w-9 h-9 rounded-lg ${cls} flex items-center justify-center shrink-0"><i data-lucide="${icon}" class="w-4 h-4"></i></div>
               <div class="min-w-0">
                 <div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">${label}</div>

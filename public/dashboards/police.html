@@ -42,7 +42,7 @@
           <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">Beyond Reporting ·
             Institutional Partner</p>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0D2757] tracking-tight flex items-center gap-3">
-            <span class="w-10 h-10 rounded-xl bg-[#0D2757] flex items-center justify-center shrink-0">
+            <span class="w-10 h-10 rounded-md bg-[#0D2757] flex items-center justify-center shrink-0">
               <i data-lucide="shield" class="w-5 h-5 text-[#56B847]"></i>
             </span>
             Institutional Workspace: National Police Service / DCI
@@ -58,18 +58,22 @@
       </div>
 
       <!-- Data Disclaimer Banner (critical alert styling: orange) -->
-      <div class="rounded-xl border border-[#F27C22]/40 bg-[#F27C22]/10 px-5 py-4 flex items-start gap-3" role="alert">
-        <i data-lucide="shield-alert" class="w-5 h-5 text-[#F27C22] shrink-0 mt-0.5"></i>
-        <div>
-          <p class="text-sm font-bold text-[#0D2757]">Restricted View: Aggregate operational metrics only.</p>
-          <p class="text-xs text-slate-600 mt-0.5">No individual survivor data is accessible from this workspace. All
-            figures are de-identified counts aggregated per institutional mandate.</p>
+      <div class="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-[13px] text-[#0D2757]" role="alert">
+        <div class="flex items-center gap-2 font-bold text-amber-900">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 shrink-0"></i>
+          <span>System Notice: Restricted Data</span>
         </div>
+        <p class="mt-1 text-slate-700 leading-relaxed">
+          Warning: Salama Digital is a secure research database. Do not enter Personally Identifiable Information (PII) into unapproved fields. Unauthorized access is logged and monitored.
+        </p>
+        <p class="mt-1 text-xs text-slate-500">
+          Restricted View: Aggregate operational metrics only. No individual survivor data is accessible from this workspace.
+        </p>
       </div>
 
       <!-- Metric Cards (static MVP data) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="bg-white rounded-md border border-slate-200 p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cases Reported (Current
               Quarter)</span>
@@ -78,7 +82,7 @@
           <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="casesReported">—</p>
           <p class="mt-1 text-[11px] text-slate-400">Gender Desk abstraction feed</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="bg-white rounded-md border border-slate-200 p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">P3 Forms Issued</span>
             <i data-lucide="file-check-2" class="w-4 h-4 text-[#0D2757]/40"></i>
@@ -86,7 +90,7 @@
           <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="p3FormsIssued">—</p>
           <p class="mt-1 text-[11px] text-slate-400">Police Form P3 completion</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="bg-white rounded-md border border-slate-200 p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Referrals to GBVRC /
               Health</span>
@@ -95,7 +99,7 @@
           <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="referralsToHealth">—</p>
           <p class="mt-1 text-[11px] text-slate-400">Initiated referral pathway count</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="bg-white rounded-md border border-slate-200 p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pending Investigations</span>
             <i data-lucide="hourglass" class="w-4 h-4 text-[#F27C22]"></i>
@@ -107,14 +111,14 @@
 
       <!-- Charts -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="bg-white rounded-md border border-slate-200 p-5">
           <h2 class="text-sm font-bold text-[#0D2757] flex items-center gap-2">
             <i data-lucide="bar-chart-3" class="w-4 h-4 text-[#0D2757]/50"></i>
             Reported Offence Categories
           </h2>
           <div id="chart-categories" class="mt-4 space-y-3" aria-label="Bar chart: reported offence categories"></div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="bg-white rounded-md border border-slate-200 p-5">
           <h2 class="text-sm font-bold text-[#0D2757] flex items-center gap-2">
             <i data-lucide="pie-chart" class="w-4 h-4 text-[#0D2757]/50"></i>
             Referral Completion Rate
@@ -125,7 +129,7 @@
       </div>
 
       <!-- Recent Referral Pathways -->
-      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <div class="bg-white rounded-md border border-slate-200 overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
           <h2 class="text-sm font-bold text-[#0D2757] flex items-center gap-2">
             <i data-lucide="git-branch" class="w-4 h-4 text-[#0D2757]/50"></i>

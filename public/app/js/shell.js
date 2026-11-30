@@ -74,9 +74,9 @@
     const linkHtml = (item) => {
       const isActive = item.id === activeId;
       const cls = isActive
-        ? 'bg-white/[0.08] text-white font-semibold border-l-[3px] border-l-[#F27C22] pl-3'
-        : 'text-slate-300 hover:bg-white/[0.06] hover:text-white border-l-[3px] border-l-transparent pl-3';
-      return `<a href="${item.href}" class="flex items-center gap-3 pr-3.5 py-3 rounded-r-lg text-sm transition-all duration-200 ${cls}">
+        ? 'bg-[#0D2757] text-white font-semibold border-l-4 border-l-[#F27C22] pl-3'
+        : 'text-slate-300 hover:bg-white/[0.06] hover:text-white border-l-4 border-l-transparent pl-3';
+      return `<a href="${item.href}" class="flex items-center gap-3 pr-3.5 py-2.5 rounded-r text-[13px] transition-all duration-150 ${cls}">
         <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0${isActive ? ' text-[#F27C22]' : ''}"></i>
         <span>${item.label}</span>
       </a>`;
@@ -90,11 +90,11 @@
     ] : [];
     return `
       <div class="space-y-0.5">
-        ${items.length ? '<p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Workspace Modules</p>' : ''}
+        ${items.length ? '<p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">ADMINISTRATION</p>' : ''}
         ${items.map(linkHtml).join('')}
       </div>
       ${portalsSection}
-      ${publicItems.length ? `<div class="mt-6 pt-4 border-t border-white/10 space-y-0.5"><p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Information</p>${publicItems.map(linkHtml).join('')}</div>` : ''}
+      ${publicItems.length ? `<div class="mt-6 pt-4 border-t border-white/10 space-y-0.5"><p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">INSTITUTIONAL</p>${publicItems.map(linkHtml).join('')}</div>` : ''}
     `;
   }
 
@@ -175,14 +175,9 @@
     appShell.innerHTML = `
       <!-- Desktop Sidebar -->
       <aside class="hidden md:flex md:flex-col w-[272px] bg-[#0D2757] text-white shrink-0 border-r border-[#0a1e45]">
-        <div class="px-5 py-5 border-b border-white/10 flex items-center gap-3">
-          <div class="w-11 h-11 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0">
-            <img src="/images/salama-logo.jpg" alt="Salama Digital" class="w-full h-full object-contain" />
-          </div>
-          <div>
-            <div class="text-[15px] font-bold tracking-tight text-white leading-tight">Salama Digital</div>
-            <div class="text-[10px] font-semibold uppercase tracking-[0.15em] text-slate-400">Beyond Reporting</div>
-          </div>
+        <div class="px-5 py-5 border-b border-white/10 flex flex-col justify-center">
+          <div class="text-[14px] font-bold tracking-wider text-white uppercase leading-tight">SALAMA DIGITAL</div>
+          <div class="text-[10px] font-semibold text-slate-400">Beyond Reporting</div>
         </div>
 
         <nav class="flex-1 px-2 py-5 overflow-y-auto" aria-label="Workspace navigation">
@@ -190,21 +185,21 @@
         </nav>
 
         <div class="p-4 space-y-3.5 border-t border-white/10">
-          <div class="rounded-lg bg-white/[0.05] border border-white/10 p-3">
+          <div class="rounded-md bg-white/[0.05] border border-white/10 p-3">
             <div class="flex items-center gap-1.5 text-[11px] font-bold text-[#56B847] uppercase tracking-wider">
               <i data-lucide="lock" class="w-3 h-3"></i>
-              <span>Privacy first</span>
+              <span>Access Control</span>
             </div>
             <p class="mt-1 text-[11px] leading-relaxed text-slate-400">
-              Research data access is restricted. This MVP is for synthetic or approved non-sensitive records only.
+              Restricted Access: Role-based permissions enforced. All activities logged.
             </p>
           </div>
           <div class="flex items-center gap-3 px-1">
-            <div class="w-9 h-9 rounded-full bg-[#F27C22] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
+            <div class="w-9 h-9 rounded-md bg-[#F27C22] text-white font-bold text-xs flex items-center justify-center shrink-0 shadow-sm">
               ${initials}
             </div>
             <div class="min-w-0">
-              <div class="text-sm font-semibold text-white truncate">${me?.displayName || me?.username || 'Not signed in'}</div>
+              <div class="text-[13px] font-semibold text-white truncate">${me?.displayName || me?.username || 'Not signed in'}</div>
               <div class="text-[11px] text-slate-400 truncate">${me ? (ROLE_LABELS[me.role] || me.role) : 'Public visitor'}</div>
             </div>
           </div>
@@ -217,14 +212,9 @@
       <!-- Mobile Sidebar Drawer -->
       <aside id="mobile-drawer" class="fixed inset-y-0 left-0 w-72 max-w-[85vw] bg-[#0D2757] text-white z-50 transform -translate-x-full transition-transform duration-200 md:hidden flex flex-col shadow-2xl">
         <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
-          <div class="flex items-center gap-2.5">
-            <div class="w-9 h-9 rounded-lg bg-white p-0.5 flex items-center justify-center shrink-0">
-              <img src="/images/salama-logo.jpg" alt="Salama Digital" class="w-full h-full object-contain" />
-            </div>
-            <div>
-              <div class="text-sm font-bold text-white">Salama Digital</div>
-              <div class="text-[10px] uppercase tracking-widest text-slate-400">Beyond Reporting</div>
-            </div>
+          <div>
+            <div class="text-sm font-extrabold tracking-wider text-white uppercase leading-tight">SALAMA DIGITAL</div>
+            <div class="text-[10px] tracking-wide text-slate-400">Beyond Reporting</div>
           </div>
           <button id="close-mobile-menu" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Close menu">
             <i data-lucide="x" class="w-5 h-5"></i>

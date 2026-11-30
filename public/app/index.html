@@ -35,67 +35,70 @@
 
 <body>
     <div id="salama-shell">
-        <!-- Hero Snapshot -->
-        <section
-            class="rounded-2xl bg-gradient-to-r from-[#0D2757] to-[#163a7a] text-white p-6 sm:p-8 shadow-sm mb-6 flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <div class="max-w-2xl">
-                <span
-                    class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-[#56B847] mb-2">
-                    <i data-lucide="activity" class="w-3.5 h-3.5"></i>
-                    Digital Research &amp; Evidence
-                </span>
-                <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Beyond reporting. <span
-                        class="text-[#56B847]">Into understanding.</span></h1>
-                <p class="mt-2 text-sm text-slate-300 leading-relaxed">
-                    Evidence, systems and survivor-centred insights to strengthen SGBV prevention and
-                    response across Kilifi. Every figure below is read live from the platform database.
+        <!-- System Notice: Restricted Data -->
+        <div class="mb-5 rounded-md border border-amber-300 bg-amber-50 p-4 text-[13px] text-[#0D2757]">
+            <div class="flex items-center gap-2 font-bold text-amber-900">
+                <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 shrink-0"></i>
+                <span>System Notice: Restricted Data</span>
+            </div>
+            <p class="mt-1 text-slate-700 leading-relaxed">
+                Warning: Salama Digital is a secure research database. Do not enter Personally Identifiable Information (PII) into unapproved fields. Unauthorized access is logged and monitored.
+            </p>
+        </div>
+
+        <!-- Clean Top Header (Administrative) -->
+        <div class="bg-white border border-slate-200 rounded-md p-5 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Workspace / Overview</p>
+                <h1 class="text-[18px] font-bold text-[#0D2757]">Research Data Management</h1>
+                <p class="mt-0.5 text-[13px] text-slate-500">
+                    Restricted Access: Role-based permissions enforced. Database Metrics.
                 </p>
             </div>
-            <div class="flex flex-wrap gap-3 shrink-0">
+            <div class="flex flex-wrap gap-2.5 shrink-0">
                 <a href="/app/records.html"
-                    class="px-4 py-2.5 rounded-lg bg-[#F27C22] hover:bg-[#d96a16] text-white text-sm font-semibold inline-flex items-center gap-2 transition-all duration-200 shadow-sm">
-                    <span>Explore research workspace</span>
-                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    class="px-3.5 py-2 rounded-md bg-[#F27C22] hover:bg-[#d96a16] text-white text-[13px] font-semibold inline-flex items-center gap-2 transition-colors">
+                    <span>Access project modules</span>
                 </a>
                 <a href="/app/about.html"
-                    class="px-4 py-2.5 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-white/20 text-sm font-semibold transition-all duration-200">
-                    Learn about the study
+                    class="px-3.5 py-2 rounded-md bg-white border border-slate-300 text-[#0D2757] hover:bg-slate-50 text-[13px] font-semibold transition-colors">
+                    View Protocol Documentation
                 </a>
             </div>
-        </section>
+        </div>
 
-        <!-- Platform Snapshot Label -->
+        <!-- System Overview Header -->
         <div class="flex items-center justify-between mb-4">
             <div>
-                <h2 class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Platform Snapshot</h2>
-                <p class="text-lg font-bold text-[#0D2757] -mt-0.5">Research at a glance</p>
+                <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Platform Status</h2>
+                <p class="text-[15px] font-bold text-[#0D2757]">System Overview</p>
             </div>
             <span id="snapshot-status" class="text-xs text-slate-400 font-medium inline-flex items-center gap-1.5">
                 <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                <span>Loading live database…</span>
+                <span>Connecting to database…</span>
             </span>
         </div>
 
         <!-- 4 Metric Cards (populated from GET /api/analytics/summary) -->
         <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full gap-4 mb-6" aria-busy="true" id="metrics-grid">
-            <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-sm">
-                <div class="h-3 w-28 bg-slate-200 rounded animate-pulse mb-4"></div>
-                <div class="h-8 w-20 bg-slate-200 rounded animate-pulse mb-3"></div>
+            <div class="bg-white border border-slate-200 rounded-md p-4">
+                <div class="h-3 w-28 bg-slate-200 rounded animate-pulse mb-3"></div>
+                <div class="h-7 w-20 bg-slate-200 rounded animate-pulse mb-2"></div>
                 <div class="h-3 w-32 bg-slate-100 rounded animate-pulse"></div>
             </div>
-            <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-sm">
-                <div class="h-3 w-28 bg-slate-200 rounded animate-pulse mb-4"></div>
-                <div class="h-8 w-20 bg-slate-200 rounded animate-pulse mb-3"></div>
+            <div class="bg-white border border-slate-200 rounded-md p-4">
+                <div class="h-3 w-28 bg-slate-200 rounded animate-pulse mb-3"></div>
+                <div class="h-7 w-20 bg-slate-200 rounded animate-pulse mb-2"></div>
                 <div class="h-3 w-32 bg-slate-100 rounded animate-pulse"></div>
             </div>
-            <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-sm">
-                <div class="h-3 w-28 bg-slate-200 rounded animate-pulse mb-4"></div>
-                <div class="h-8 w-20 bg-slate-200 rounded animate-pulse mb-3"></div>
+            <div class="bg-white border border-slate-200 rounded-md p-4">
+                <div class="h-3 w-28 bg-slate-200 rounded animate-pulse mb-3"></div>
+                <div class="h-7 w-20 bg-slate-200 rounded animate-pulse mb-2"></div>
                 <div class="h-3 w-32 bg-slate-100 rounded animate-pulse"></div>
             </div>
-            <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-sm">
-                <div class="h-3 w-28 bg-slate-200 rounded animate-pulse mb-4"></div>
-                <div class="h-8 w-20 bg-slate-200 rounded animate-pulse mb-3"></div>
+            <div class="bg-white border border-slate-200 rounded-md p-4">
+                <div class="h-3 w-28 bg-slate-200 rounded animate-pulse mb-3"></div>
+                <div class="h-7 w-20 bg-slate-200 rounded animate-pulse mb-2"></div>
                 <div class="h-3 w-32 bg-slate-100 rounded animate-pulse"></div>
             </div>
         </section>
@@ -103,41 +106,39 @@
         <!-- Chart + Recent Activity -->
         <div class="grid lg:grid-cols-3 gap-6">
             <!-- Record volume by site type (live from database aggregates) -->
-            <div class="lg:col-span-2 bg-white border border-slate-200/80 rounded-xl p-6 shadow-sm">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+            <div class="lg:col-span-2 bg-white border border-slate-200 rounded-md p-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
-                        <h2 class="text-base font-bold text-[#0D2757]">Records by Site Type</h2>
-                        <p class="text-xs text-slate-400 mt-0.5">Live counts from the research records table
-                        </p>
+                        <h2 class="text-[15px] font-bold text-[#0D2757]">Records by Site Type</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">Aggregated active research records</p>
                     </div>
-                    <span
-                        class="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        <i data-lucide="database" class="w-3.5 h-3.5"></i>
-                        Database
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
+                        <i data-lucide="database" class="w-3.5 h-3.5 text-slate-400"></i>
+                        Live Dataset
                     </span>
                 </div>
                 <div id="chart-body" class="min-h-[200px] flex items-center justify-center">
                     <div class="w-full space-y-3 animate-pulse">
-                        <div class="h-6 bg-slate-100 rounded"></div>
-                        <div class="h-6 bg-slate-100 rounded w-5/6"></div>
-                        <div class="h-6 bg-slate-100 rounded w-2/3"></div>
+                        <div class="h-5 bg-slate-100 rounded"></div>
+                        <div class="h-5 bg-slate-100 rounded w-5/6"></div>
+                        <div class="h-5 bg-slate-100 rounded w-2/3"></div>
                     </div>
                 </div>
             </div>
 
             <!-- Recent Activity Feed (live records) -->
-            <div class="bg-white border border-slate-200/80 rounded-xl p-6 shadow-sm flex flex-col">
+            <div class="bg-white border border-slate-200 rounded-md p-5 flex flex-col">
                 <div class="flex items-center justify-between mb-4">
-                    <h2 class="text-base font-bold text-[#0D2757]">Recent Records</h2>
+                    <h2 class="text-[15px] font-bold text-[#0D2757]">Recent Records</h2>
                     <button id="refresh-activity"
-                        class="inline-flex items-center gap-1 text-[10px] font-bold text-[#146C2E] uppercase tracking-wider hover:text-[#56B847]">
-                        <i data-lucide="refresh-cw" class="w-3 h-3"></i>
+                        class="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0D2757] hover:text-[#F27C22]">
+                        <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-slate-400"></i>
                         Refresh
                     </button>
                 </div>
-                <ul id="activity-list" class="space-y-3 flex-1">
-                    <li class="p-3 rounded-lg bg-[#F8FAFC] border border-slate-100 animate-pulse h-16"></li>
-                    <li class="p-3 rounded-lg bg-[#F8FAFC] border border-slate-100 animate-pulse h-16"></li>
+                <ul id="activity-list" class="space-y-2.5 flex-1 text-[13px]">
+                    <li class="p-3 rounded-md bg-[#F8FAFC] border border-slate-100 animate-pulse h-16"></li>
+                    <li class="p-3 rounded-md bg-[#F8FAFC] border border-slate-100 animate-pulse h-16"></li>
                 </ul>
             </div>
         </div>
@@ -147,17 +148,15 @@
                 const { apiFetch, toast, relativeTime } = window.SalamaAPI;
                 const fmt = (n) => Number(n || 0).toLocaleString();
 
-                function metricCard({ label, icon, iconClass, value, note, noteClass }) {
+                function metricCard({ label, icon, value, note, noteClass }) {
                     return `
-                    <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-sm hover:shadow-md transition-all duration-200 group">
+                    <div class="bg-white border border-slate-200 rounded-md p-4 transition-all duration-150">
                         <div class="flex items-center justify-between">
-                            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">${label}</span>
-                            <div class="w-10 h-10 rounded-xl ${iconClass} flex items-center justify-center">
-                                <i data-lucide="${icon}" class="w-5 h-5"></i>
-                            </div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">${label}</span>
+                            <i data-lucide="${icon}" class="w-4 h-4 text-slate-400"></i>
                         </div>
-                        <div class="mt-2 text-3xl font-extrabold text-[#0D2757] tracking-tight">${value}</div>
-                        <div class="mt-1.5 text-xs ${noteClass || 'text-slate-500'}">${note}</div>
+                        <div class="mt-2 text-2xl font-extrabold text-[#0D2757] tracking-tight">${value}</div>
+                        <div class="mt-1 text-xs ${noteClass || 'text-slate-500'}">${note}</div>
                     </div>`;
                 }
 
@@ -167,16 +166,16 @@
                         const grid = document.getElementById('metrics-grid');
                         grid.setAttribute('aria-busy', 'false');
                         grid.innerHTML = [
-                            metricCard({ label: 'Research records', icon: 'hash', iconClass: 'bg-[#F27C22]/10 text-[#F27C22]', value: fmt(s.total_records), note: s.total_records ? 'Stored in the platform database' : 'No records yet — ingest or create one', noteClass: s.total_records ? 'text-slate-500' : 'text-[#F27C22] font-medium' }),
-                            metricCard({ label: 'Active sites', icon: 'map-pin', iconClass: 'bg-[#56B847]/10 text-[#56B847]', value: fmt(s.active_sites), note: s.active_sites ? 'Distinct county / site-type combinations' : 'No active sites recorded yet' }),
-                            metricCard({ label: 'Pending flags', icon: 'flag', iconClass: 'bg-[#0D2757]/10 text-[#0D2757]', value: fmt(s.pending_flags), note: 'Records awaiting retention review' }),
-                            metricCard({ label: 'System health', icon: 'shield-check', iconClass: 'bg-[#56B847]/10 text-[#146C2E]', value: '✓', note: 'RBAC · MFA · Audit logging active', noteClass: 'text-[#146C2E] font-medium' }),
+                            metricCard({ label: 'Total Active Records', icon: 'database', value: fmt(s.total_records), note: s.total_records ? 'Active database records' : 'No records stored', noteClass: s.total_records ? 'text-slate-500' : 'text-slate-400' }),
+                            metricCard({ label: 'Verified Facilities', icon: 'map-pin', value: fmt(s.active_sites), note: s.active_sites ? 'Mapped county sites' : 'No sites recorded' }),
+                            metricCard({ label: 'Data Quality Alerts', icon: 'alert-triangle', value: fmt(s.pending_flags), note: 'Records awaiting review' }),
+                            metricCard({ label: 'System Status: Online', icon: 'shield-check', value: 'Active', note: 'RBAC, MFA & audit logging active', noteClass: 'text-[#146C2E] font-medium' }),
                         ].join('');
                         lucide.createIcons({ nodes: [grid] });
                         const status = document.getElementById('snapshot-status');
-                        status.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#56B847] animate-pulse"></span><span>Live · updated ${new Date().toLocaleTimeString()}</span>`;
+                        status.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#56B847]"></span><span>Online · updated ${new Date().toLocaleTimeString()}</span>`;
                     } catch {
-                        document.getElementById('snapshot-status').innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500"></span><span>Database unavailable</span>`;
+                        document.getElementById('snapshot-status').innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500"></span><span>Database offline</span>`;
                     }
                 }
 
@@ -202,8 +201,8 @@
                                         <span>${r.bucket}</span>
                                         <span class="text-slate-500">${r.suppressed ? 'Suppressed (&lt;5)' : `${r.count} records`}</span>
                                     </div>
-                                    <div class="h-3 rounded-full bg-slate-100 overflow-hidden">
-                                        <div class="h-full rounded-full ${r.suppressed ? 'bg-slate-300' : 'bg-gradient-to-r from-[#F27C22] to-[#d96a16]'}" style="width:${r.suppressed ? 30 : Math.round((r.count / max) * 100)}%"></div>
+                                    <div class="h-3 rounded-md bg-slate-100 overflow-hidden">
+                                        <div class="h-full rounded-md ${r.suppressed ? 'bg-slate-300' : 'bg-[#F27C22]'}" style="width:${r.suppressed ? 30 : Math.round((r.count / max) * 100)}%"></div>
                                     </div>
                                 </div>`).join('')}
                         </div>`;

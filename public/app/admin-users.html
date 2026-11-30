@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -10,18 +11,30 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+
 <body>
   <div id="salama-shell">
     <section class="mb-6">
       <h1 class="text-2xl font-bold text-[#0D2757]">User Management</h1>
-      <p class="mt-1 text-sm text-slate-500">Review registered accounts and update assigned roles. System Administrator only.</p>
+      <p class="mt-1 text-sm text-slate-500">Review registered accounts and update assigned roles. System Administrator
+        only.</p>
     </section>
-    <div class="overflow-x-auto rounded-xl border-slate-200 bg-white shadow-sm">
+    <div class="overflow-x-auto rounded-md border border-slate-200 bg-white shadow-sm">
       <table class="min-w-full text-left text-sm">
-        <thead class="border-b bg-slate-50 text-[11px] uppercase tracking-wider text-[#0D2757]"><tr>
-          <th class="px-5 py-3">Name</th><th class="px-5 py-3">Email</th><th class="px-5 py-3">Role</th><th class="px-5 py-3">Status</th><th class="px-5 py-3">Change Role</th>
-        </tr></thead>
-        <tbody id="admin-users-rows" class="divide-y divide-slate-100"><tr><td colspan="5" class="px-5 py-6 text-slate-500">Loading users…</td></tr></tbody>
+        <thead class="border-b bg-slate-50 text-[11px] uppercase tracking-wider text-[#0D2757]">
+          <tr>
+            <th class="px-5 py-3">Name</th>
+            <th class="px-5 py-3">Email</th>
+            <th class="px-5 py-3">Role</th>
+            <th class="px-5 py-3">Status</th>
+            <th class="px-5 py-3">Change Role</th>
+          </tr>
+        </thead>
+        <tbody id="admin-users-rows" class="divide-y divide-slate-100">
+          <tr>
+            <td colspan="5" class="px-5 py-6 text-slate-500">Loading users…</td>
+          </tr>
+        </tbody>
       </table>
     </div>
     <p id="admin-users-message" class="mt-3 text-sm text-slate-500" role="status"></p>
@@ -69,4 +82,5 @@
     });
   </script>
 </body>
+
 </html>

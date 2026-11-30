@@ -48,14 +48,14 @@
     </div>
 
     <div id="readiness-summary" class="grid sm:grid-cols-3 gap-4 mb-6">
-      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
-      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
-      <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm animate-pulse h-24"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm animate-pulse h-24"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm animate-pulse h-24"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm animate-pulse h-24"></div>
     </div>
 
     <div id="readiness-list" class="space-y-6">
-      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm animate-pulse h-40"></div>
-      <div class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm animate-pulse h-40"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-6 shadow-sm animate-pulse h-40"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-6 shadow-sm animate-pulse h-40"></div>
     </div>
   </div>
 
@@ -93,7 +93,7 @@
           return;
         }
         list.innerHTML = services.map((s) => `
-          <section class="bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden">
+          <section class="bg-white border border-slate-200 rounded-md shadow-sm overflow-hidden">
             <div class="px-6 py-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <div>
                 <h2 class="text-base font-bold text-[#0D2757]">${esc(s.name)}</h2>
@@ -140,8 +140,8 @@
             ['Verified readiness', totals.verified, 'badge-check'],
             ['24/7 coverage', totals.open, 'clock'],
           ].map(([label, value, icon]) => `
-            <div class="bg-white border border-slate-200 rounded-xl p-4 shadow-sm flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-[#0D2757]/10 text-[#0D2757] flex items-center justify-center"><i data-lucide="${icon}" class="w-5 h-5"></i></div>
+            <div class="bg-white border border-slate-200 rounded-md p-4 shadow-sm flex items-center gap-3">
+              <div class="w-9 h-9 rounded-md bg-[#0D2757]/10 text-[#0D2757] flex items-center justify-center"><i data-lucide="${icon}" class="w-4 h-4"></i></div>
               <div><div class="text-[10px] font-bold uppercase tracking-widest text-slate-400">${label}</div>
               <div class="text-2xl font-extrabold text-[#0D2757]">${value.toLocaleString()}</div></div>
             </div>`).join('');

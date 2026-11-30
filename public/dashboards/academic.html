@@ -41,7 +41,7 @@
         <div>
           <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">Beyond Reporting · Institutional Partner</p>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0D2757] tracking-tight flex items-center gap-3">
-            <span class="w-10 h-10 rounded-xl bg-[#0D2757] flex items-center justify-center shrink-0">
+            <span class="w-10 h-10 rounded-md bg-[#0D2757] flex items-center justify-center shrink-0">
               <i data-lucide="graduation-cap" class="w-5 h-5 text-[#56B847]"></i>
             </span>
             Institutional Workspace: Academic / Research Partners
@@ -54,16 +54,21 @@
         </span>
       </div>
 
-      <div class="rounded-xl border border-[#F27C22]/40 bg-[#F27C22]/10 px-5 py-4 flex items-start gap-3" role="alert">
-        <i data-lucide="shield-alert" class="w-5 h-5 text-[#F27C22] shrink-0 mt-0.5"></i>
-        <div>
-          <p class="text-sm font-bold text-[#0D2757]">Restricted View: Research governance and suppressed aggregate metrics only.</p>
-          <p class="text-xs text-slate-600 mt-0.5">Cells with fewer than 5 records are automatically suppressed (&lt; 5) to protect survivor confidentiality. Cross-institution linkage requires PI-authorised ethical clearance.</p>
+      <div class="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-[13px] text-[#0D2757]" role="alert">
+        <div class="flex items-center gap-2 font-bold text-amber-900">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 shrink-0"></i>
+          <span>System Notice: Restricted Data</span>
         </div>
+        <p class="mt-1 text-slate-700 leading-relaxed">
+          Warning: Salama Digital is a secure research database. Do not enter Personally Identifiable Information (PII) into unapproved fields. Unauthorized access is logged and monitored.
+        </p>
+        <p class="mt-1 text-xs text-slate-500">
+          Restricted View: Research governance and suppressed aggregate metrics only. Cells with fewer than 5 records are automatically suppressed (&lt; 5).
+        </p>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="bg-white rounded-md border border-slate-200 p-5 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Study Records</span>
             <i data-lucide="database" class="w-4 h-4 text-[#0D2757]/40"></i>
@@ -71,7 +76,7 @@
           <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="totalRecords">—</p>
           <p class="mt-1 text-[11px] text-slate-400">De-identified research records</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="bg-white rounded-md border border-slate-200 p-5 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Active Study Sites</span>
             <i data-lucide="map-pin" class="w-4 h-4 text-[#0D2757]/40"></i>
@@ -79,7 +84,7 @@
           <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="activeSites">—</p>
           <p class="mt-1 text-[11px] text-slate-400">Distinct county &amp; site strata</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="bg-white rounded-md border border-slate-200 p-5 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">PI-Authorised Linkages</span>
             <i data-lucide="link-2" class="w-4 h-4 text-[#0D2757]/40"></i>
@@ -87,7 +92,7 @@
           <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="linkedRecords">—</p>
           <p class="mt-1 text-[11px] text-slate-400">Ethically cleared cross-links</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm">
+        <div class="bg-white rounded-md border border-slate-200 p-5 shadow-sm">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Mapped Facilities</span>
             <i data-lucide="building-2" class="w-4 h-4 text-[#0D2757]/40"></i>
@@ -98,7 +103,7 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <div class="bg-white rounded-md border border-slate-200 p-6 shadow-sm">
           <h2 class="text-sm font-bold text-[#0D2757] mb-1">Records by SGBV Domain</h2>
           <p class="text-xs text-slate-400 mb-5">Small-cell suppression applied (&lt; 5 hidden)</p>
           <div id="chart-category" class="space-y-3">
@@ -107,7 +112,7 @@
           </div>
         </div>
 
-        <div class="bg-white rounded-xl border border-slate-200 p-6 shadow-sm">
+        <div class="bg-white rounded-md border border-slate-200 p-6 shadow-sm">
           <h2 class="text-sm font-bold text-[#0D2757] mb-1">Records by County</h2>
           <p class="text-xs text-slate-400 mb-5">Small-cell suppression applied (&lt; 5 hidden)</p>
           <div id="chart-county" class="space-y-3">

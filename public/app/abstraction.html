@@ -35,30 +35,25 @@
 
 <body>
   <div id="salama-shell">
-    <div class="mb-6">
-      <h1 class="text-2xl font-bold text-[#0D2757]">Research Record Abstraction</h1>
-      <p class="text-sm text-slate-500 mt-1">Structured entry of de-identified institutional register abstractions into
-        the Beyond Reporting database.</p>
+    <div class="mb-5">
+      <h1 class="text-[18px] font-bold text-[#0D2757]">Research Record Abstraction</h1>
+      <p class="text-[13px] text-slate-500 mt-0.5">Structured entry of de-identified institutional register abstractions into the research database.</p>
     </div>
 
-    <!-- Methodological Warning Banner -->
-    <div class="mb-6 rounded-xl bg-[#F27C22]/10 border border-[#F27C22]/40 p-4 flex items-start gap-3">
-      <div class="w-8 h-8 rounded-lg bg-[#F27C22] text-white flex items-center justify-center shrink-0">
-        <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+    <!-- Methodological Notice / Restricted Data -->
+    <div class="mb-5 rounded-md border border-amber-300 bg-amber-50 p-4 text-[13px] text-[#0D2757]">
+      <div class="flex items-center gap-2 font-bold text-amber-900">
+        <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 shrink-0"></i>
+        <span>System Notice: Restricted Data</span>
       </div>
-      <div>
-        <h2 class="text-sm font-bold text-[#0D2757]">Methodological Notice</h2>
-        <p class="text-xs sm:text-sm text-[#0D2757]/90 mt-0.5 font-medium">
-          Do not infer population prevalence from administrative records. Institutional registers reflect
-          service-seeking events only.
-          Never enter names, phone numbers, emails or exact coordinates — the server rejects direct identifiers.
-        </p>
-      </div>
+      <p class="mt-1 text-slate-700 leading-relaxed">
+        Warning: Salama Digital is a secure research database. Do not enter Personally Identifiable Information (PII) into unapproved fields. Unauthorized access is logged and monitored.
+      </p>
     </div>
 
     <div class="grid lg:grid-cols-5 gap-6">
       <!-- Form -->
-      <div class="lg:col-span-3 bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+      <div class="lg:col-span-3 bg-white border border-slate-200 rounded-md p-5 shadow-sm">
         <h2 class="text-base font-bold text-[#0D2757] mb-4">New Abstraction</h2>
         <form id="abstraction-form" class="space-y-4" novalidate>
           <div class="grid sm:grid-cols-2 gap-4">
@@ -155,7 +150,7 @@
       </div>
 
       <!-- Recent Abstracted Entries (live) -->
-      <div class="lg:col-span-2 bg-white border border-slate-200 rounded-xl p-6 shadow-sm flex flex-col">
+      <div class="lg:col-span-2 bg-white border border-slate-200 rounded-md p-5 shadow-sm flex flex-col">
         <div class="flex items-center justify-between mb-4">
           <h2 class="text-base font-bold text-[#0D2757]">Recent Abstractions</h2>
           <a href="/app/records.html" class="text-[11px] font-semibold text-[#0D2757] hover:text-[#F27C22]">View all

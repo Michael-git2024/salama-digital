@@ -50,15 +50,15 @@
 
     <!-- Overview metric cards (GET /api/system/overview) -->
     <section id="admin-metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 w-full gap-4 mb-6">
-      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm animate-pulse h-32"></div>
-      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm animate-pulse h-32"></div>
-      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm animate-pulse h-32"></div>
-      <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm animate-pulse h-32"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-5 shadow-sm animate-pulse h-32"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-5 shadow-sm animate-pulse h-32"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-5 shadow-sm animate-pulse h-32"></div>
+      <div class="bg-white border border-slate-200 rounded-md p-5 shadow-sm animate-pulse h-32"></div>
     </section>
 
     <div class="grid lg:grid-cols-3 gap-6">
       <!-- System health -->
-      <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm">
+      <section class="bg-white border border-slate-200 rounded-md p-5 shadow-sm">
         <div class="flex items-center gap-2 mb-4">
           <i data-lucide="activity" class="w-5 h-5 text-[#56B847]"></i>
           <h2 class="text-base font-bold text-[#0D2757]">System health</h2>
@@ -71,7 +71,7 @@
       </section>
 
       <!-- Pending approvals -->
-      <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm lg:col-span-2">
+      <section class="bg-white border border-slate-200 rounded-md p-5 shadow-sm lg:col-span-2">
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center gap-2">
             <i data-lucide="user-clock" class="w-5 h-5 text-[#F27C22]"></i>
@@ -88,29 +88,29 @@
     </div>
 
     <!-- Full access quick actions -->
-    <section class="bg-white border border-slate-200 rounded-xl p-6 shadow-sm mt-6">
+    <section class="bg-white border border-slate-200 rounded-md p-5 shadow-sm mt-6">
       <h2 class="text-base font-bold text-[#0D2757] mb-4">Full platform access</h2>
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
         <a href="/app/records.html"
-          class="p-4 rounded-xl border border-slate-200 hover:border-[#F27C22] hover:shadow-sm transition-all">
+          class="p-4 rounded-md border border-slate-200 hover:border-[#F27C22] hover:shadow-sm transition-all">
           <i data-lucide="database" class="w-5 h-5 text-[#F27C22]"></i>
           <p class="mt-2 text-sm font-semibold text-[#0D2757]">Research records</p>
           <p class="text-[11px] text-slate-500">Create, edit, import and delete records</p>
         </a>
         <a href="/app/abstraction.html"
-          class="p-4 rounded-xl border border-slate-200 hover:border-[#F27C22] hover:shadow-sm transition-all">
+          class="p-4 rounded-md border border-slate-200 hover:border-[#F27C22] hover:shadow-sm transition-all">
           <i data-lucide="file-plus-2" class="w-5 h-5 text-[#F27C22]"></i>
           <p class="mt-2 text-sm font-semibold text-[#0D2757]">Abstraction form</p>
           <p class="text-[11px] text-slate-500">Write de-identified records directly</p>
         </a>
         <a href="/app/directory.html"
-          class="p-4 rounded-xl border border-slate-200 hover:border-[#F27C22] hover:shadow-sm transition-all">
+          class="p-4 rounded-md border border-slate-200 hover:border-[#F27C22] hover:shadow-sm transition-all">
           <i data-lucide="map-pin" class="w-5 h-5 text-[#F27C22]"></i>
           <p class="mt-2 text-sm font-semibold text-[#0D2757]">Service directory</p>
           <p class="text-[11px] text-slate-500">Register and verify facilities</p>
         </a>
         <a href="/app/users.html"
-          class="p-4 rounded-xl border border-slate-200 hover:border-[#F27C22] hover:shadow-sm transition-all">
+          class="p-4 rounded-md border border-slate-200 hover:border-[#F27C22] hover:shadow-sm transition-all">
           <i data-lucide="users" class="w-5 h-5 text-[#F27C22]"></i>
           <p class="mt-2 text-sm font-semibold text-[#0D2757]">User management</p>
           <p class="text-[11px] text-slate-500">Approve, promote and deactivate</p>
@@ -128,7 +128,7 @@
 
       function card(label, value, note, icon, cls) {
         return `
-          <div class="bg-white border border-slate-200/80 rounded-xl p-5 shadow-sm">
+          <div class="bg-white border border-slate-200 rounded-md p-5 shadow-sm">
             <div class="flex items-center justify-between">
               <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">${label}</span>
               <div class="w-10 h-10 rounded-xl ${cls} flex items-center justify-center"><i data-lucide="${icon}" class="w-5 h-5"></i></div>

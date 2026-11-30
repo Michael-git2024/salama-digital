@@ -42,7 +42,7 @@
           <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">Beyond Reporting ·
             Institutional Partner</p>
           <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0D2757] tracking-tight flex items-center gap-3">
-            <span class="w-10 h-10 rounded-xl bg-[#0D2757] flex items-center justify-center shrink-0">
+            <span class="w-10 h-10 rounded-md bg-[#0D2757] flex items-center justify-center shrink-0">
               <i data-lucide="scale" class="w-5 h-5 text-[#56B847]"></i>
             </span>
             Institutional Workspace: ODPP &amp; Judiciary
@@ -57,18 +57,22 @@
       </div>
 
       <!-- Data Disclaimer Banner -->
-      <div class="rounded-xl border border-[#F27C22]/40 bg-[#F27C22]/10 px-5 py-4 flex items-start gap-3" role="alert">
-        <i data-lucide="shield-alert" class="w-5 h-5 text-[#F27C22] shrink-0 mt-0.5"></i>
-        <div>
-          <p class="text-sm font-bold text-[#0D2757]">Restricted View: Aggregate case progression metrics only.</p>
-          <p class="text-xs text-slate-600 mt-0.5">No case numbers, party names or individual survivor data are
-            accessible. All figures are de-identified counts per institutional mandate.</p>
+      <div class="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-[13px] text-[#0D2757]" role="alert">
+        <div class="flex items-center gap-2 font-bold text-amber-900">
+          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 shrink-0"></i>
+          <span>System Notice: Restricted Data</span>
         </div>
+        <p class="mt-1 text-slate-700 leading-relaxed">
+          Warning: Salama Digital is a secure research database. Do not enter Personally Identifiable Information (PII) into unapproved fields. Unauthorized access is logged and monitored.
+        </p>
+        <p class="mt-1 text-xs text-slate-500">
+          Restricted View: Aggregate case progression metrics only. No case numbers, party names or individual survivor data are accessible.
+        </p>
       </div>
 
       <!-- Metric Cards (static MVP data) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="bg-white rounded-md border border-slate-200 p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cases Received for
               Prosecution</span>
@@ -77,7 +81,7 @@
           <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="casesReceived">—</p>
           <p class="mt-1 text-[11px] text-slate-400">ODPP intake abstraction feed</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="bg-white rounded-md border border-slate-200 p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cases Filed in Court</span>
             <i data-lucide="gavel" class="w-4 h-4 text-[#0D2757]/40"></i>
@@ -85,7 +89,7 @@
           <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="casesFiled">—</p>
           <p class="mt-1 text-[11px] text-slate-400">Registered with the Judiciary</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="bg-white rounded-md border border-slate-200 p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Convictions Secured</span>
             <i data-lucide="badge-check" class="w-4 h-4 text-[#56B847]"></i>
@@ -93,7 +97,7 @@
           <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="convictionsSecured">—</p>
           <p class="mt-1 text-[11px] text-slate-400">Trial outcomes concluded as convicted</p>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="bg-white rounded-md border border-slate-200 p-5">
           <div class="flex items-center justify-between">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cases Pending / Adjourned</span>
             <i data-lucide="hourglass" class="w-4 h-4 text-[#F27C22]"></i>
@@ -105,14 +109,14 @@
 
       <!-- Charts -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="bg-white rounded-md border border-slate-200 p-5">
           <h2 class="text-sm font-bold text-[#0D2757] flex items-center gap-2">
             <i data-lucide="filter" class="w-4 h-4 text-[#0D2757]/50"></i>
             Case Progression Timeline
           </h2>
           <div id="chart-funnel" class="mt-4 space-y-2.5" aria-label="Funnel chart: case progression"></div>
         </div>
-        <div class="bg-white rounded-xl border border-slate-200 p-5">
+        <div class="bg-white rounded-md border border-slate-200 p-5">
           <h2 class="text-sm font-bold text-[#0D2757] flex items-center gap-2">
             <i data-lucide="pie-chart" class="w-4 h-4 text-[#0D2757]/50"></i>
             Case Outcomes
@@ -123,7 +127,7 @@
       </div>
 
       <!-- Case Backlog Overview -->
-      <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+      <div class="bg-white rounded-md border border-slate-200 overflow-hidden">
         <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
           <h2 class="text-sm font-bold text-[#0D2757] flex items-center gap-2">
             <i data-lucide="list-ordered" class="w-4 h-4 text-[#0D2757]/50"></i>
