@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report an Incident | Salama Digital</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 30px 16px;
+      background: #F5F6F4;
+      color: #263445;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: #172F50;
+      color: white;
+      padding: 25px;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .header h1 { margin: 0 0 8px; font-size: 25px; }
+    .header p { margin: 0; color: #dce5ee; line-height: 1.6; }
+
+    .form-card {
+      background: white;
+      padding: 28px;
+      border: 1px solid #e1e6e9;
+      border-radius: 0 0 12px 12px;
+    }
+
+    .notice {
+      background: #fff5e9;
+      border-left: 4px solid #D77A38;
+      padding: 13px;
+      margin-bottom: 22px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      font-size: 14px;
+      margin: 18px 0 7px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ccd5dc;
+      border-radius: 7px;
+      font: inherit;
+      background: white;
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid #6F9468;
+      border-color: #6F9468;
+    }
+
+    .hint {
+      color: #667482;
+      font-size: 12px;
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .submit-button {
+      width: 100%;
+      border: 0;
+      background: #172F50;
+      color: white;
+      padding: 14px;
+      border-radius: 7px;
+      font-size: 15px;
+      font-weight: bold;
+      margin-top: 24px;
+      cursor: pointer;
+    }
+
+    .submit-button:hover { background: #24466f; }
+    .submit-button:disabled { opacity: .6; cursor: wait; }
+
+    .result {
+      display: none;
+      background: #edf5eb;
+      border: 1px solid #b9d2b2;
+      padding: 18px;
+      border-radius: 8px;
+      margin-top: 20px;
+      line-height: 1.6;
+    }
+
+    .reference {
+      display: block;
+      font-size: 23px;
+      font-weight: bold;
+      color: #172F50;
+      margin: 10px 0;
+      letter-spacing: 1px;
+    }
+
+    .error {
+      color: #a12b2b;
+      font-size: 13px;
+      margin-top: 14px;
+    }
+
+    .back-link {
+      display: inline-block;
+      margin-top: 20px;
+      color: #172F50;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    @media (max-width: 500px) {
+      .form-card { padding: 20px; }
+      .header h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>Report an Incident</h1>
+      <p>Salama Digital — Confidential reporting and support access</p>
+    </header>
+
+    <section class="form-card">
+      <div class="notice">
+        <strong>Please read:</strong> This form is a development feature and is
+        not currently connected to emergency dispatch. Submitting a report
+        does not mean police, medical staff or another responder has been
+        notified. If you are in immediate danger, seek help from a trusted
+        person or verified emergency service.
+      </div>
+
+      <form id="reportForm">
+        <label for="category">Type of incident</label>
+        <select id="category" name="category" required>
+          <option value="">Select incident type</option>
+          <option value="Physical violence">Physical violence</option>
+          <option value="Sexual violence">Sexual violence</option>
+          <option value="Emotional or psychological abuse">Emotional or psychological abuse</option>
+          <option value="Economic abuse">Economic abuse</option>
+          <option value="Harassment or threats">Harassment or threats</option>
+          <option value="Other">Other</option>
+        </select>
+
+        <label for="urgency">How urgent is the situation?</label>
+        <select id="urgency" name="urgency" required>
+          <option value="">Select urgency</option>
+          <option value="Immediate danger">I am in immediate danger</option>
+          <option value="Urgent">I need help urgently</option>
+          <option value="Not immediate">I am reporting an incident, but it is not immediate</option>
+        </select>
+
+        <label for="county">County</label>
+        <select id="county" name="county" required>
+          <option value="">Select county</option>
+          <option value="Kilifi">Kilifi</option>
+          <option value="Mombasa">Mombasa</option>
+        </select>
+
+        <label for="location">Location of the incident</label>
+        <input
+          type="text"
+          id="location"
+          name="location"
+          maxlength="300"
+          placeholder="Enter area, town, landmark or location details"
+          required
+        >
+        <p class="hint">Only provide a location you feel safe sharing.</p>
+
+        <label for="description">What happened?</label>
+        <textarea
+          id="description"
+          name="description"
+          maxlength="3000"
+          placeholder="Briefly describe what happened. Do not include names or identifying details unless necessary."
+          required
+        ></textarea>
+
+        <label for="contact">Safe contact information (optional)</label>
+        <input
+          type="text"
+          id="contact"
+          name="contact"
+          maxlength="150"
+          placeholder="A safe phone number or email address"
+        >
+        <p class="hint">Only provide contact details if it is safe for us to use them.</p>
+
+        <label style="display:flex;gap:10px;align-items:flex-start;font-weight:normal;line-height:1.5">
+          <input type="checkbox" id="consent" required style="width:auto;margin-top:3px">
+          <span>I understand this is a development reporting feature and that submitting this form does not guarantee emergency assistance.</span>
+        </label>
+
+        <button class="submit-button" id="submitButton" type="submit">
+          Submit Report
+        </button>
+
+        <p class="error" id="errorMessage"></p>
+      </form>
+
+      <div class="result" id="resultMessage">
+        <strong>Your report has been submitted.</strong>
+        <p>Your reference number is:</p>
+        <span class="reference" id="referenceNumber"></span>
+        <p>Keep this number safe. It identifies your submission. It does not mean that a responder has been dispatched.</p>
+      </div>
+
+      <a class="back-link" href="/">← Back to Salama Digital</a>
+    </section>
+  </main>
+
+  <script>
+    const form = document.getElementById('reportForm');
+    const button = document.getElementById('submitButton');
+    const errorMessage = document.getElementById('errorMessage');
+    const resultMessage = document.getElementById('resultMessage');
+
+    form.addEventListener('submit', async function(event) {
+      event.preventDefault();
+
+      errorMessage.textContent = '';
+      button.disabled = true;
+      button.textContent = 'Submitting...';
+
+      const report = {
+        category: document.getElementById('category').value,
+        urgency: document.getElementById('urgency').value,
+        county: document.getElementById('county').value,
+        location: document.getElementById('location').value.trim(),
+        description: document.getElementById('description').value.trim(),
+        contact: document.getElementById('contact').value.trim()
+      };
+
+      try {
+        const response = await fetch('/api/public/reports', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(report)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(data.message || 'Unable to submit your report.');
+        }
+
+        document.getElementById('referenceNumber').textContent = data.reference;
+        resultMessage.style.display = 'block';
+        form.reset();
+        form.style.display = 'none';
+
+      } catch (error) {
+        errorMessage.textContent = error.message;
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Submit Report';
+      }
+    });
+  </script>
+</body>
+</html>
