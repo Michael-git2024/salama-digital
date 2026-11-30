@@ -122,5 +122,29 @@ app.get('/api/dashboard', auth, (req, res) => {
   const total = db.prepare('SELECT count(*) n FROM research_records').get().n;
   try { 
     res.status(201).json({ id: result.lastInsertRowid });
+    // FORCE INJECT CSS TO LIVE URL
+app.get('/css/theme.css', (req, res) => {
+  res.setHeader('Content-Type', 'text/css');
+  res.send(`
+    :root { --navy: #0D2757; --leaf: #56B847; --orange: #F27C22; --surface: #F8FAFC; --border: #E2E8F0; }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; max-width: 100%; margin: 0; background-color: var(--surface); font-family: 'Inter', system-ui, sans-serif; color: #1E293B; }
+    
+    .app-shell { min-height: 100vh; display: flex; }
+    .sidebar { width: 260px; position: fixed; inset: 0 auto 0 0; background: var(--navy); color: #fff; display: flex; flex-direction: column; padding: 24px 16px; z-index: 10; }
+    .main { margin-left: 260px; width: calc(100% - 260px); min-height: 100vh; }
+    .topbar { height: 64px; background: white; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; position: sticky; top: 0; z-index: 5; }
+    .page { max-width: 1200px; margin: auto; padding: 32px; }
+    
+    .brand { display: flex; gap: 12px; align-items: center; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px; }
+    .brand strong { display: block; font-size: 16px; font-weight: 700; color: white; }
+    .brand small { font-size: 10px; letter-spacing: 1.5px; color: #94a3b8; display: block; margin-top: 4px; }
+    
+    .nav-item { border: 0; background: transparent; color: #cbd5e1; padding: 10px 12px; border-radius: 6px; text-align: left; display: block; font-weight: 500; cursor: pointer; font-size: 13px; text-decoration: none; margin-bottom: 4px; }
+    .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
+    .nav-item.active { background: var(--orange); color: white; font-weight: 600; }
+    .nav-label { font-size: 10px; letter-spacing: 1.2px; color: #64748b; margin: 24px 12px 8px; font-weight: 700; }
+  `);
+});
 
 
