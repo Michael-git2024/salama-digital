@@ -59,7 +59,10 @@ describe('live data API', () => {
     expect((await agent.patch(`/api/records/${row.id}`).send(record)).status).toBe(403);
     const { agent: enumAgent } = await loggedIn(ctx, 'enum_imp', ROLES.ENUMERATOR);
     expect((await enumAgent.post('/api/records/import').send({ csv })).status).toBe(403);
-    expect((await enumAgent.get('/api/records')).status).toBe(403);
+    expect((await enumAgent.get('/api/records')).status).toBe(200);
+    const { agent: policeAgent } = await loggedIn(ctx, 'police_records', ROLES.POLICE_FOCAL);
+    expect((await policeAgent.get('/api/records')).status).toBe(403);
+    expect((await policeAgent.post('/api/records').send(record)).status).toBe(403);
   });
 
   it('imports CSV on the backend and validates schema', async () => {

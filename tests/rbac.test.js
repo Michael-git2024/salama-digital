@@ -26,10 +26,11 @@ describe('role model', () => {
   it('institutional partner roles hold ONLY their metrics permission', () => {
     for (const role of [ROLES.POLICE_FOCAL, ROLES.COURT_FOCAL]) {
       expect(can(role, 'metrics:read')).toBe(true);
-      for (const p of ['datasets:pi:read', 'users:manage', 'audit:read', 'analytics:aggregate:read',
+      for (const p of ['datasets:pi:read', 'users:manage', 'audit:read',
                        'ingest:police', 'ingest:odpp', 'ingest:health', 'linkage:authorize', 'records:link',
                        'services:read', 'referrals:create', 'referrals:update', 'readiness:read', 'retention:manage'])
         expect(can(role, p)).toBe(false);
+      expect(can(role, 'analytics:aggregate:read')).toBe(true);
     }
     expect(can(ROLES.POLICE_FOCAL, 'metrics:court')).toBe(false); // mandate separation
     expect(can(ROLES.COURT_FOCAL, 'metrics:police')).toBe(false);

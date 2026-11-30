@@ -13,10 +13,12 @@ describe('institutional partner RBAC (Police/DCI, Court/ODPP)', () => {
   it.each([ROLES.POLICE_FOCAL, ROLES.COURT_FOCAL])('%s is 403 on raw records and demographics endpoints', async (role) => {
     const ctx = makeApp();
     const agent = await login(ctx, role);
-    for (const path of ['/api/records', '/api/analytics/aggregate', '/api/datasets/pi-restricted',
+    for (const path of ['/api/records', '/api/datasets/pi-restricted',
       '/api/audit', '/api/users', '/api/police', '/api/odpp', '/api/health',
       '/api/linkage/records', '/api/retention/police/x'])
       expect((await agent.get(path)).status).toBe(403);
+    // Partners may see aggregate metrics but cannot download raw records.
+    expect((await agent.get('/api/analytics/aggregate')).status).toBe(200);
     // POST surfaces are equally blocked
     expect((await agent.post('/api/ingest/police').send({ records: [] })).status).toBe(403);
     expect(ctx.repos.audit.list().some((a) => a.action.startsWith('denied:partner:'))).toBe(true);
@@ -82,11 +84,12 @@ describe('navigation & routing', () => {
     expect(html).toMatch(/court_odpp_focal_person:\s*['"]\/dashboard\/court/);
   });
 
-  it('sidebar filters nav links by role (partners see only their dashboard + reports)', () => {
+  it('sidebar allow-lists modules per role and exposes admin users only to system administrators', () => {
     const js = readFileSync('public/app/js/shell.js', 'utf8');
-    expect(js).toMatch(/dashboard-police/);
-    expect(js).toMatch(/roles:\s*\['police_dci_focal_person'\]/);
-    expect(js).toMatch(/isPartner/);
+    expect(js).toMatch(/police_dci_focal_person:\s*\['dashboard-police', 'referral-logs', 'reports'\]/);
+    expect(js).toMatch(/court_odpp_focal_person:\s*\['dashboard-court', 'reports'\]/);
+    expect(js).toMatch(/system_administrator:\s*\[[^\]]*'users'/);
+    expect(js).toMatch(/research_enumerator:\s*\['records', 'fieldwork'\]/);
   });
 });
 

@@ -1,27 +1,34 @@
-﻿// Shared workspace shell: renders sidebar, mobile drawer, top navbar, and footer disclaimer.
+// Shared workspace shell: renders sidebar, mobile drawer, top navbar, and footer disclaimer.
 (function () {
   const NAV_ITEMS = [
-    { id: 'overview', label: 'Overview Dashboard', href: '/app/index.html', icon: 'layout-dashboard', roles: 'internal' },
-    { id: 'admin', label: 'System Administration', href: '/app/admin.html', icon: 'shield-check', roles: ['system_administrator'] },
-    { id: 'dashboard-police', label: 'Police/DCI Dashboard', href: '/dashboard/police.html', icon: 'shield', roles: ['police_dci_focal_person'] },
-    { id: 'dashboard-court', label: 'Court/ODPP Dashboard', href: '/dashboard/court.html', icon: 'scale', roles: ['court_odpp_focal_person'] },
-    { id: 'records', label: 'Research Records', href: '/app/records.html', icon: 'database', roles: 'internal' },
-    { id: 'fieldwork', label: 'Fieldwork Dashboard', href: '/app/fieldwork.html', icon: 'clipboard-check', roles: ['system_administrator', 'principal_investigator', 'field_supervisor', 'research_enumerator', 'data_manager_analyst'] },
-    { id: 'abstraction', label: 'Admin Abstraction', href: '/app/abstraction.html', icon: 'file-plus-2', roles: 'internal' },
-    { id: 'directory', label: 'Service & Referral Map', href: '/app/directory.html', icon: 'map-pin', roles: 'internal' },
-    { id: 'readiness', label: 'Institutional Readiness', href: '/app/readiness.html', icon: 'shield-check', roles: 'internal' },
-    { id: 'reports', label: 'Evidence & Reports', href: '/app/reports.html', icon: 'file-bar-chart', roles: 'all' },
-    { id: 'users', label: 'User Management', href: '/app/users.html', icon: 'users', roles: ['system_administrator'] },
+    { id: 'overview', label: 'Overview Dashboard', href: '/app/index.html', icon: 'layout-dashboard' },
+    { id: 'admin', label: 'System Administration', href: '/app/admin.html', icon: 'shield-check' },
+    { id: 'dashboard-police', label: 'Police/DCI Dashboard', href: '/dashboard/police.html', icon: 'shield' },
+    { id: 'referral-logs', label: 'Referral Logs', href: '/dashboard/police.html#referral-rows', icon: 'git-branch' },
+    { id: 'dashboard-court', label: 'Court/ODPP Dashboard', href: '/dashboard/court.html', icon: 'scale' },
+    { id: 'records', label: 'Research Records', href: '/app/records.html', icon: 'database' },
+    { id: 'fieldwork', label: 'Fieldwork Dashboard', href: '/app/fieldwork.html', icon: 'clipboard-check' },
+    { id: 'abstraction', label: 'Admin Abstraction', href: '/app/abstraction.html', icon: 'file-plus-2' },
+    { id: 'directory', label: 'Service & Referral Map', href: '/app/directory.html', icon: 'map-pin' },
+    { id: 'readiness', label: 'Institutional Readiness', href: '/app/readiness.html', icon: 'shield-check' },
+    { id: 'reports', label: 'Evidence & Reports', href: '/app/reports.html', icon: 'file-bar-chart' },
+    { id: 'users', label: 'User Management', href: '/app/admin-users.html', icon: 'users' },
   ];
 
-  // Institutional partners (Police/DCI, Court/ODPP) see only their dashboard + Evidence/Reports.
+  const ROLE_NAV = {
+    system_administrator: ['overview', 'records', 'abstraction', 'directory', 'readiness', 'reports', 'users', 'admin', 'fieldwork'],
+    police_dci_focal_person: ['dashboard-police', 'referral-logs', 'reports'],
+    court_odpp_focal_person: ['dashboard-court', 'reports'],
+    research_enumerator: ['records', 'fieldwork'],
+    field_supervisor: ['records', 'fieldwork'],
+    principal_investigator: ['overview', 'records', 'abstraction', 'directory', 'readiness', 'reports', 'fieldwork'],
+    data_manager_analyst: ['overview', 'records', 'abstraction', 'directory', 'readiness', 'reports', 'fieldwork'],
+    institutional_focal_person: ['overview', 'directory', 'readiness', 'reports'],
+    public_visitor: [],
+  };
   function visibleNavItems(role) {
-    const isPartner = role === 'police_dci_focal_person' || role === 'court_odpp_focal_person';
-    if (isPartner) return NAV_ITEMS.filter((item) => item.roles === 'all' || (Array.isArray(item.roles) && item.roles.includes(role)));
-    return NAV_ITEMS.filter((item) =>
-      item.roles === 'all' ? true :
-      Array.isArray(item.roles) ? item.roles.includes(role) :
-      item.roles === 'internal');
+    const allowed = ROLE_NAV[role] || [];
+    return NAV_ITEMS.filter((item) => allowed.includes(item.id));
   }
 
   // The session cookie is httpOnly (invisible to document.cookie) and right after login.html sets it a
@@ -49,6 +56,7 @@
   window.SALAMA_ROLE_LABELS = ROLE_LABELS;
 
   const SECONDARY_ITEMS = [
+    { id: 'directory-public', label: 'Service Directory', href: '/app/directory.html', icon: 'map-pin' },
     { id: 'about', label: 'About Beyond Reporting', href: '/app/about.html', icon: 'info' },
   ];
 
@@ -74,23 +82,19 @@
       </a>`;
     };
 
-    const portalsSection = isPartner ? '' : `
-      <div class="mt-6 pt-4 border-t border-white/10 space-y-0.5">
-        <p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Institutional Portals</p>
-        ${PORTAL_ITEMS.map(linkHtml).join('')}
-      </div>
-    `;
+    const portalsSection = '';
 
+    const publicItems = role === 'public_visitor' ? [
+      { id: 'directory-public', label: 'Service Directory', href: '/app/directory.html', icon: 'map-pin' },
+      ...SECONDARY_ITEMS,
+    ] : [];
     return `
       <div class="space-y-0.5">
-        <p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Workspace Modules</p>
+        ${items.length ? '<p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Workspace Modules</p>' : ''}
         ${items.map(linkHtml).join('')}
       </div>
       ${portalsSection}
-      <div class="mt-6 pt-4 border-t border-white/10 space-y-0.5">
-        <p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Study &amp; Governance</p>
-        ${SECONDARY_ITEMS.map(linkHtml).join('')}
-      </div>
+      ${publicItems.length ? `<div class="mt-6 pt-4 border-t border-white/10 space-y-0.5"><p class="px-3.5 pb-1.5 text-[10px] font-bold uppercase tracking-widest text-slate-500">Information</p>${publicItems.map(linkHtml).join('')}</div>` : ''}
     `;
   }
 
@@ -104,7 +108,7 @@
 
   // Pages that require a signed-in session (everything under /app except sign-in/first-run) must not
   // render an anonymous shell full of failing requests.
-  const PUBLIC_PAGES = ['/app/login.html', '/app/first-run.html', '/app/request-access.html', '/app/about.html'];
+  const PUBLIC_PAGES = ['/app/login.html', '/app/first-run.html', '/app/request-access.html', '/app/about.html', '/app/directory.html'];
   function isProtectedPage() {
     return location.pathname.startsWith('/app/') && !PUBLIC_PAGES.includes(location.pathname);
   }
@@ -125,11 +129,11 @@
     });
   };
 
-  window.initSalamaShell = function ({ activeId, breadcrumb, pageTitle }) {
+  window.initSalamaShell = function ({ activeId, breadcrumb, pageTitle, role: requestedRole }) {
     const appShell = document.getElementById('salama-shell');
     if (!appShell) return window.salamaRequireAuth();
     // Never leave an empty shell: if auth cannot be resolved, render the recovery view instead.
-    return window.salamaRequireAuth().then((me) => renderShell({ appShell, activeId, breadcrumb, pageTitle, me }))
+    return window.salamaRequireAuth().then((me) => renderShell({ appShell, activeId, breadcrumb, pageTitle, role: me?.role || requestedRole || null, me }))
       .catch((err) => {
         console.error('shell render failed:', err);
         appShell.innerHTML = '<div class="max-w-xl mx-auto mt-10 bg-white border border-slate-200 rounded-xl p-6 text-center"><h1 class="text-base font-bold text-[#0D2757]">Something went wrong loading this page</h1><p class="mt-1 text-sm text-slate-500">Reload the page. If it persists, sign in again.</p><a class="mt-4 inline-flex px-4 py-2 rounded-lg bg-[#F27C22] text-white text-sm font-semibold" href="/app/login.html">Go to sign in</a></div>';
@@ -137,7 +141,7 @@
   };
 
   async function renderShell({ appShell, activeId, breadcrumb, pageTitle, me }) {
-    const role = me?.role || null;
+    const role = me?.role || 'public_visitor';
     if (!me && isProtectedPage()) {
       // Either the guard is mid-redirect (page is hidden) or auth genuinely failed: never leave an empty shell.
       document.documentElement.style.visibility = '';

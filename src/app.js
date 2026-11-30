@@ -9,7 +9,7 @@ import { createAuditRepository } from './repositories/auditRepository.js';
 import { createDatasetRepository } from './repositories/datasetRepository.js';
 import { createBeyondReportingRepository } from './repositories/beyondReportingRepository.js';
 import { createAuthService } from './services/authService.js';
-import { attachUser, blockInstitutionalPartners } from './middleware/auth.js';
+import { attachUser, blockInstitutionalPartners, authorize } from './middleware/auth.js';
 import { authRoutes } from './routes/auth.js';
 import { accessRequestRoutes, userRoutes } from './routes/users.js';
 import { researchRoutes } from './routes/research.js';
@@ -75,6 +75,20 @@ export function createApp({ config, db }) {
   app.use('/api', attachUser(authService));
   app.use('/api', blockInstitutionalPartners(audit));
   app.use('/api/auth', authRoutes({ config, authService }));
+  // Public visitors may read the service directory only.
+  app.use('/api/services', (req, _res, next) => req.user?.role === 'public_visitor' && req.method !== 'GET'
+    ? next(new HttpError(403, 'forbidden', 'Access denied. Insufficient permissions.')) : next());
+  // Legacy user management endpoints remain available under /api/users; the dedicated admin API shares the same role guard.
+  app.use('/api/admin', authorize(['system_administrator']));
+  app.get('/api/admin/users', (_req, res) => res.json(users.list().map((u) => ({
+    id: u.id, name: u.display_name, email: u.username, role: u.role, status: u.account_status,
+  }))));
+  app.patch('/api/admin/users/:id/role', (req, res, next) => {
+    try {
+      const updated = authService.changeRole(req.user.id, req.params.id, req.body?.role);
+      res.json({ id: updated.id, name: updated.display_name, email: updated.username, role: updated.role, status: updated.account_status });
+    } catch (err) { next(err); }
+  });
   app.use('/api', accessRequestRoutes({ authService }));
   app.use('/api/users', userRoutes({ authService, users, audit }));
   app.use('/api', liveDataRoutes({ beyond, users, audit, db }));
@@ -97,6 +111,27 @@ export function createApp({ config, db }) {
     res.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
     next();
   });
+  const PAGE_ROLES = {
+    '/app/admin.html': ['system_administrator'], '/app/users.html': ['system_administrator'], '/app/admin-users.html': ['system_administrator'],
+    '/app/directory.html': ['system_administrator', 'principal_investigator', 'data_manager_analyst', 'institutional_focal_person', 'public_visitor'],
+    '/app/about.html': ['system_administrator', 'principal_investigator', 'field_supervisor', 'research_enumerator', 'data_manager_analyst', 'institutional_focal_person', 'police_dci_focal_person', 'court_odpp_focal_person', 'public_visitor'],
+    '/app/records.html': ['system_administrator', 'principal_investigator', 'field_supervisor', 'research_enumerator', 'data_manager_analyst'],
+    '/app/abstraction.html': ['system_administrator', 'principal_investigator', 'field_supervisor', 'research_enumerator', 'data_manager_analyst'],
+    '/app/fieldwork.html': ['system_administrator', 'principal_investigator', 'field_supervisor', 'research_enumerator', 'data_manager_analyst'],
+    '/app/readiness.html': ['system_administrator', 'principal_investigator', 'data_manager_analyst', 'institutional_focal_person'],
+    '/app/reports.html': ['system_administrator', 'principal_investigator', 'data_manager_analyst', 'institutional_focal_person', 'police_dci_focal_person', 'court_odpp_focal_person'],
+    '/app/index.html': ['system_administrator', 'principal_investigator', 'field_supervisor', 'research_enumerator', 'data_manager_analyst'],
+  };
+  app.use('/app', attachUser(authService), (req, res, next) => {
+    if (['/login.html', '/first-run.html', '/request-access.html'].includes(req.path)) return next();
+    if (['/directory.html', '/about.html'].includes(req.path) && !req.user) return next();
+    if (!req.user) return res.redirect('/app/login.html?next=' + encodeURIComponent(req.path));
+    if (req.user.mustChangePassword || req.user.mfaEnrollmentRequired) return res.redirect('/app/first-run.html');
+    const roles = PAGE_ROLES['/app' + req.path];
+    if (!roles || !roles.includes(req.user.role)) return res.status(403).send('Access denied. Insufficient permissions.');
+    next();
+  });
+  app.use('/about.html', (_req, res, next) => next());
   // Each portal has a dedicated sign-in URL, backed by the same secure login form.
   app.get('/portals/:portal/login', (req, res, next) => {
     if (!Object.hasOwn(portalTargets, req.params.portal)) return next();

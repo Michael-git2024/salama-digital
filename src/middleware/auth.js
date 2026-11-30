@@ -19,6 +19,18 @@ export function attachUser(authService) {
 export const requireAuth = (req, _res, next) =>
   next(req.user ? undefined : new HttpError(401, 'unauthenticated', 'Authentication required.'));
 
+// Explicit role allow-list for narrowly scoped administrative routes.
+export function authorize(roles) {
+  const allowedRoles = Array.isArray(roles) ? roles : [roles];
+  return (req, res, next) => {
+    if (!req.user) return next(new HttpError(401, 'unauthenticated', 'Authentication required.'));
+    if (req.user.accountStatus === 'pending' || req.user.mustChangePassword || req.user.mfaEnrollmentRequired || !allowedRoles.includes(req.user.role)) {
+      return res.status(403).json({ error: 'Access denied. Insufficient permissions.' });
+    }
+    next();
+  };
+}
+
 // External institutional partners (Police/DCI, Court/ODPP) can NEVER touch raw records,
 // survivor demographics, PI datasets or any write surface — regardless of path aliasing.
 export function blockInstitutionalPartners(audit) {
@@ -37,6 +49,7 @@ export function blockInstitutionalPartners(audit) {
 // Sessions that still owe MFA enrolment or a password change can only use /api/auth/* (which uses requireAuth).
 export function requirePermission(perm, audit) {
   return (req, _res, next) => {
+    if (!req.user && perm === 'services:read' && req.method === 'GET') return next();
     if (!req.user) return next(new HttpError(401, 'unauthenticated', 'Authentication required.'));
     if (req.user.accountStatus === 'pending') return next(new HttpError(403, 'account_pending', 'Your account is awaiting System Administrator approval.'));
     if (req.user.mustChangePassword) return next(new HttpError(403, 'password_change_required', 'Change your password first.'));

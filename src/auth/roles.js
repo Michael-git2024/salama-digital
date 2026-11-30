@@ -22,8 +22,8 @@ export const PERMISSIONS = Object.freeze({
   'users:manage': [R.SYSTEM_ADMIN],
   // Research records: read / create+update / bulk CSV import / hard delete are separate grants.
   // Institutional focal persons may read and bulk-import their register extracts, but cannot hand-edit rows.
-  'records:read': [R.SYSTEM_ADMIN, R.PI, R.FIELD_SUPERVISOR, R.DATA_MANAGER, R.FOCAL_PERSON],
-  'records:manage': [R.SYSTEM_ADMIN, R.PI, R.FIELD_SUPERVISOR, R.DATA_MANAGER],
+  'records:read': [R.SYSTEM_ADMIN, R.PI, R.FIELD_SUPERVISOR, R.ENUMERATOR, R.DATA_MANAGER, R.FOCAL_PERSON],
+  'records:manage': [R.SYSTEM_ADMIN, R.PI, R.FIELD_SUPERVISOR, R.ENUMERATOR, R.DATA_MANAGER],
   'records:import': [R.SYSTEM_ADMIN, R.PI, R.DATA_MANAGER, R.FOCAL_PERSON],
   'analytics:summary:read': [R.SYSTEM_ADMIN, R.PI, R.FIELD_SUPERVISOR, R.DATA_MANAGER, R.FOCAL_PERSON],
   'services:manage': [R.SYSTEM_ADMIN, R.FOCAL_PERSON, R.PI],
@@ -37,7 +37,7 @@ export const PERMISSIONS = Object.freeze({
   'fieldwork:view': [R.PI, R.FIELD_SUPERVISOR, R.ENUMERATOR],
   'fieldwork:assign': [R.PI, R.FIELD_SUPERVISOR],
   'survey:submit': [R.ENUMERATOR],
-  'analytics:aggregate:read': [R.PI, R.FIELD_SUPERVISOR, R.DATA_MANAGER, R.FOCAL_PERSON],
+  'analytics:aggregate:read': [R.PI, R.FIELD_SUPERVISOR, R.DATA_MANAGER, R.FOCAL_PERSON, R.POLICE_FOCAL, R.COURT_FOCAL],
   'exports:create': [R.PI, R.DATA_MANAGER],
   // Beyond Reporting institutional ingestion, linkage, referrals, readiness, retention
   'ingest:police': [R.PI, R.DATA_MANAGER],
@@ -45,7 +45,7 @@ export const PERMISSIONS = Object.freeze({
   'ingest:health': [R.PI, R.DATA_MANAGER],
   'linkage:authorize': [R.PI],
   'records:link': [R.PI, R.DATA_MANAGER],
-  'services:read': [R.PI, R.FIELD_SUPERVISOR, R.ENUMERATOR, R.DATA_MANAGER, R.FOCAL_PERSON],
+  'services:read': [R.PI, R.FIELD_SUPERVISOR, R.ENUMERATOR, R.DATA_MANAGER, R.FOCAL_PERSON, R.PUBLIC],
   'referrals:create': [R.PI, R.FIELD_SUPERVISOR, R.ENUMERATOR, R.DATA_MANAGER, R.FOCAL_PERSON],
   'referrals:update': [R.PI, R.FIELD_SUPERVISOR, R.DATA_MANAGER, R.FOCAL_PERSON],
   'readiness:read': [R.PI, R.FIELD_SUPERVISOR, R.DATA_MANAGER, R.FOCAL_PERSON],
@@ -58,7 +58,7 @@ export const PERMISSIONS = Object.freeze({
 
 // Raw/individual-level data endpoints that institutional partners must NEVER reach (403 by design).
 // Paths are relative to the /api mount (the blocker middleware runs inside app.use('/api')).
-export const FORBIDDEN_PARTNER_PATHS = Object.freeze(['/records', '/analytics/aggregate', '/datasets/pi-restricted', '/audit', '/users', '/ingest', '/linkage', '/retention', '/police', '/odpp', '/health', '/referrals']);
+export const FORBIDDEN_PARTNER_PATHS = Object.freeze(['/records', '/datasets/pi-restricted', '/audit', '/users', '/ingest', '/linkage', '/retention', '/police', '/odpp', '/health', '/referrals']);
 
 export const HOME_FOR_ROLE = Object.freeze({
   [ROLES.POLICE_FOCAL]: '/dashboard/police',

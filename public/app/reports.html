@@ -77,11 +77,15 @@
     initSalamaShell({ activeId: 'reports', breadcrumb: 'Evidence & Reports', pageTitle: 'Evidence & Reports' }).then(function () {
 
     // Only deliverables that can be produced from live database data are listed. Generated on demand.
-    const REPORTS = [
-      { name: 'Research Records Register', scope: 'Research records', type: 'CSV • live export', mode: 'csv-records' },
-      { name: 'Service Directory Register', scope: 'Service directory', type: 'CSV • live export', mode: 'csv-services' },
-      { name: 'Aggregate Counts (county × category)', scope: 'Aggregate analytics', type: 'CSV • live export', mode: 'csv-aggregate' },
-    ];
+    const role = window.SALAMA_USER?.role;
+    const aggregateOnly = role === 'police_dci_focal_person' || role === 'court_odpp_focal_person';
+    const REPORTS = aggregateOnly
+      ? [{ name: 'Aggregate Counts (county × category)', scope: 'Aggregate analytics', type: 'CSV • live export', mode: 'csv-aggregate' }]
+      : [
+        { name: 'Research Records Register', scope: 'Research records', type: 'CSV • live export', mode: 'csv-records' },
+        { name: 'Service Directory Register', scope: 'Service directory', type: 'CSV • live export', mode: 'csv-services' },
+        { name: 'Aggregate Counts (county × category)', scope: 'Aggregate analytics', type: 'CSV • live export', mode: 'csv-aggregate' },
+      ];
     const fmtDate = () => new Date().toISOString().slice(0, 10);
 
     function renderReports() {
