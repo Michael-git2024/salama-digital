@@ -180,7 +180,7 @@
           </div>
           <div>
             <div class="text-[14px] font-bold tracking-wider text-white uppercase leading-tight">SALAMA DIGITAL</div>
-            <div class="text-[10px] font-semibold text-slate-400">Beyond Reporting</div>
+            <div class="text-[10px] font-semibold text-slate-400">Mombasa &amp; Kilifi Study</div>
           </div>
         </div>
 
@@ -222,7 +222,7 @@
             </div>
             <div>
               <div class="text-sm font-extrabold tracking-wider text-white uppercase leading-tight">SALAMA DIGITAL</div>
-              <div class="text-[10px] tracking-wide text-slate-400">Beyond Reporting</div>
+              <div class="text-[10px] tracking-wide text-slate-400">Mombasa &amp; Kilifi Study</div>
             </div>
           </div>
           <button id="close-mobile-menu" class="p-2 rounded-lg text-slate-300 hover:text-white hover:bg-white/10 cursor-pointer" aria-label="Close menu">
@@ -243,7 +243,7 @@
               <i data-lucide="menu" class="w-5 h-5"></i>
             </button>
             <div class="flex items-center gap-2 text-sm truncate">
-              <span class="text-slate-400 hidden sm:inline">Beyond Reporting</span>
+              <span class="text-slate-400 hidden sm:inline">Mombasa &amp; Kilifi SGBV Study</span>
               <span class="text-slate-300 hidden sm:inline">/</span>
               <span class="font-semibold text-[#0D2757] truncate">${breadcrumb || pageTitle}</span>
             </div>
