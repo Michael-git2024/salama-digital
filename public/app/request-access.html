@@ -30,6 +30,60 @@
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    :root {
+      --navy: #0D2757;
+      --leaf: #56B847;
+      --orange: #F27C22;
+      --surface: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #1E293B;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; max-width: 100%; margin: 0; font-family: 'Inter', system-ui, sans-serif; background-color: var(--surface); color: var(--text); }
+    
+    /* App Shell */
+    .app-shell { min-height: 100vh; display: flex; }
+    .sidebar { width: 260px; position: fixed; inset: 0 auto 0 0; background: var(--navy); color: #fff; display: flex; flex-direction: column; padding: 24px 16px; z-index: 10; }
+    .main { margin-left: 260px; width: calc(100% - 260px); min-height: 100vh; }
+    
+    /* Topbar */
+    .topbar { height: 70px; background: white; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; position: sticky; top: 0; z-index: 5; }
+    .page { max-width: 1320px; margin: auto; padding: 32px; }
+
+    /* Sidebar Brand */
+    .brand { display: flex; gap: 12px; align-items: center; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px; }
+    .brand-mark { height: 40px; width: 40px; background: var(--leaf); border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: var(--navy); }
+    .brand strong { display: block; font-size: 16px; font-weight: 700; color: white; }
+    .brand small { font-size: 10px; letter-spacing: 1.5px; color: #94a3b8; display: block; margin-top: 4px; }
+
+    /* Navigation */
+    .nav { display: flex; flex-direction: column; gap: 4px; }
+    .nav-item { border: 0; background: transparent; color: #cbd5e1; padding: 12px; border-radius: 8px; text-align: left; display: flex; align-items: center; gap: 12px; font-weight: 500; cursor: pointer; font-size: 14px; text-decoration: none; }
+    .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
+    .nav-item.active { background: var(--orange); color: white; font-weight: 600; }
+    .nav-label { font-size: 11px; letter-spacing: 1px; color: #64748b; margin: 24px 12px 8px; font-weight: 600; }
+
+    /* Tables, Cards & Forms */
+    .card { background: white; border-radius: 8px; border: 1px solid var(--border); padding: 24px; }
+    .table-container { width: 100%; overflow-x: auto; background: white; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    th { background: #f8fafc; padding: 12px 16px; font-weight: 600; color: #475569; border-bottom: 1px solid var(--border); }
+    td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: #1e293b; }
+    tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: #f8fafc; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; }
+    .btn-orange { background: var(--orange); color: white; }
+    .btn-orange:hover { background: #d96a16; }
+    .btn-navy { background: var(--navy); color: white; }
+    .btn-navy:hover { background: #163a7a; }
+    .btn-outline { background: white; border: 1px solid var(--border); color: #334155; }
+    .btn-outline:hover { background: #f1f5f9; }
+    .badge { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .badge-leaf { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .badge-orange { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+    .badge-slate { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+  </style>
 </head>
 
 <body class="font-sans bg-[#F8FAFC] text-[#0D2757] min-h-screen flex flex-col lg:flex-row">
