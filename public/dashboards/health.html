@@ -1,14 +1,11 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <link rel="stylesheet" href="/css/theme.css" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow,noarchive" />
-  <title>Health / GBVRC Portal – Salama Digital</title>
-  <script src="/app/js/api.js"></script>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <title>Health / GBVRC Dashboard – Salama Digital</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -29,7 +26,6 @@
     }
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --navy: #0D2757;
@@ -40,31 +36,21 @@
       --text: #1E293B;
     }
     * { box-sizing: border-box; }
-    html, body { overflow-x: hidden; max-width: 100%; margin: 0; font-family: 'Inter', system-ui, sans-serif; background-color: var(--surface); color: var(--text); }
-    
-    /* App Shell */
+    html, body { overflow-x: hidden; max-width: 100%; margin: 0; background-color: var(--surface); color: var(--text); font-family: 'Inter', system-ui, sans-serif; }
     .app-shell { min-height: 100vh; display: flex; }
     .sidebar { width: 260px; position: fixed; inset: 0 auto 0 0; background: var(--navy); color: #fff; display: flex; flex-direction: column; padding: 24px 16px; z-index: 10; }
     .main { margin-left: 260px; width: calc(100% - 260px); min-height: 100vh; }
-    
-    /* Topbar */
     .topbar { height: 70px; background: white; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; position: sticky; top: 0; z-index: 5; }
     .page { max-width: 1320px; margin: auto; padding: 32px; }
-
-    /* Sidebar Brand */
     .brand { display: flex; gap: 12px; align-items: center; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px; }
     .brand-mark { height: 40px; width: 40px; background: var(--leaf); border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: var(--navy); }
     .brand strong { display: block; font-size: 16px; font-weight: 700; color: white; }
     .brand small { font-size: 10px; letter-spacing: 1.5px; color: #94a3b8; display: block; margin-top: 4px; }
-
-    /* Navigation */
     .nav { display: flex; flex-direction: column; gap: 4px; }
     .nav-item { border: 0; background: transparent; color: #cbd5e1; padding: 12px; border-radius: 8px; text-align: left; display: flex; align-items: center; gap: 12px; font-weight: 500; cursor: pointer; font-size: 14px; text-decoration: none; }
     .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
     .nav-item.active { background: var(--orange); color: white; font-weight: 600; }
     .nav-label { font-size: 11px; letter-spacing: 1px; color: #64748b; margin: 24px 12px 8px; font-weight: 600; }
-
-    /* Tables, Cards & Forms */
     .card { background: white; border-radius: 8px; border: 1px solid var(--border); padding: 24px; }
     .table-container { width: 100%; overflow-x: auto; background: white; border-radius: 8px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
@@ -72,187 +58,183 @@
     td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: #1e293b; }
     tr:last-child td { border-bottom: 0; }
     tr:hover td { background: #f8fafc; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; }
     .btn-orange { background: var(--orange); color: white; }
     .btn-orange:hover { background: #d96a16; }
     .btn-navy { background: var(--navy); color: white; }
     .btn-navy:hover { background: #163a7a; }
     .btn-outline { background: white; border: 1px solid var(--border); color: #334155; }
-    .btn-outline:hover { background: #f1f5f9; }
-    .badge { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
     .badge-leaf { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .badge-orange { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
     .badge-slate { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    @media (max-width: 768px) {
+      .sidebar { position: static; width: 100%; height: auto; }
+      .main { margin-left: 0; width: 100%; }
+      .app-shell { flex-direction: column; }
+    }
   </style>
 </head>
-
-<body class="font-sans bg-[#F8FAFC] text-[#0D2757] min-h-screen flex">
-  <div id="salama-shell" class="min-h-screen w-full flex"></div>
-
-  <template id="page-content">
-    <div class="space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<body class="bg-[#F8FAFC]">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">Beyond Reporting · Institutional Partner</p>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0D2757] tracking-tight flex items-center gap-3">
-            <span class="w-10 h-10 rounded-md bg-[#0D2757] flex items-center justify-center shrink-0">
-              <i data-lucide="heart-pulse" class="w-5 h-5 text-[#56B847]"></i>
-            </span>
-            Institutional Workspace: Ministry of Health / GBVRC
-          </h1>
-          <p class="mt-1.5 text-sm text-slate-500">GBV Recovery Centres — live de-identified service utilisation metrics.</p>
-        </div>
-        <span class="inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-full bg-[#0D2757]/5 border border-[#0D2757]/10 text-xs font-semibold text-[#0D2757]">
-          <span class="w-2 h-2 rounded-full bg-[#56B847] animate-pulse"></span>
-          <span>Live database feed</span>
-        </span>
-      </div>
-
-      <div class="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-[13px] text-[#0D2757]" role="alert">
-        <div class="flex items-center gap-2 font-bold text-amber-900">
-          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 shrink-0"></i>
-          <span>System Notice: Restricted Data</span>
-        </div>
-        <p class="mt-1 text-slate-700 leading-relaxed">
-          Warning: Salama Digital is a secure research database. Do not enter Personally Identifiable Information (PII) into unapproved fields. Unauthorized access is logged and monitored.
-        </p>
-        <p class="mt-1 text-xs text-slate-500">
-          Restricted View: Aggregate service metrics only. No individual survivor data is accessible from this workspace.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
-        <div class="bg-white rounded-md border border-slate-200 p-5 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Clients Attended (GBVRC)</span>
-            <i data-lucide="users" class="w-4 h-4 text-[#0D2757]/40"></i>
-          </div>
-          <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="clientsAttended">—</p>
-          <p class="mt-1 text-[11px] text-slate-400">From health GBVRC abstractions</p>
-        </div>
-        <div class="bg-white rounded-md border border-slate-200 p-5 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Clinical Referrals (Yes)</span>
-            <i data-lucide="pill" class="w-4 h-4 text-[#0D2757]/40"></i>
-          </div>
-          <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="clinicalReferrals">—</p>
-          <p class="mt-1 text-[11px] text-slate-400">Clinical care &amp; PEP initiated</p>
-        </div>
-        <div class="bg-white rounded-md border border-slate-200 p-5 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Counselling Sessions</span>
-            <i data-lucide="brain" class="w-4 h-4 text-[#0D2757]/40"></i>
-          </div>
-          <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="counsellingSessions">—</p>
-          <p class="mt-1 text-[11px] text-slate-400">Psychosocial support logged</p>
-        </div>
-        <div class="bg-white rounded-md border border-slate-200 p-5 shadow-sm">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Referrals Logged</span>
-            <i data-lucide="arrow-right-circle" class="w-4 h-4 text-[#0D2757]/40"></i>
-          </div>
-          <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="referralsOut">—</p>
-          <p class="mt-1 text-[11px] text-slate-400">Cross-agency referrals</p>
+          <strong>Salama Digital</strong>
+          <small>BEYOND REPORTING</small>
         </div>
       </div>
+      <nav class="nav">
+        <div class="nav-label">INSTITUTIONAL PORTALS</div>
+        <a href="/dashboard/police.html" class="nav-item">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span>Police / DCI</span>
+        </a>
+        <a href="/dashboard/court.html" class="nav-item">
+          <i data-lucide="scale" class="w-4 h-4"></i>
+          <span>Court / ODPP</span>
+        </a>
+        <a href="/dashboard/health.html" class="nav-item active">
+          <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+          <span>Health / GBVRC</span>
+        </a>
+        <a href="/dashboard/county.html" class="nav-item">
+          <i data-lucide="landmark" class="w-4 h-4"></i>
+          <span>County Government</span>
+        </a>
+        <a href="/dashboard/ngo.html" class="nav-item">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>NGO / Shelter</span>
+        </a>
+        <a href="/dashboard/academic.html" class="nav-item">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          <span>Academic / Research</span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <a href="/app/records.html" class="nav-item">
+          <i data-lucide="database" class="w-4 h-4"></i>
+          <span>Research Records</span>
+        </a>
+        <a href="/app/map.html" class="nav-item">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span>Service &amp; Referral Map</span>
+        </a>
+        <a href="/app/reports.html" class="nav-item">
+          <i data-lucide="file-bar-chart" class="w-4 h-4"></i>
+          <span>Evidence &amp; Reports</span>
+        </a>
+      </nav>
+    </aside>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div class="bg-white rounded-md border border-slate-200 p-6 shadow-sm">
-          <h2 class="text-sm font-bold text-[#0D2757] mb-1">Attendance by SGBV Category</h2>
-          <p class="text-xs text-slate-400 mb-5">Live counts from health abstractions</p>
-          <div id="chart-category" class="space-y-3">
-            <div class="h-4 rounded bg-slate-100 animate-pulse"></div>
-            <div class="h-4 rounded bg-slate-100 animate-pulse"></div>
+    <div class="main">
+      <header class="topbar">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400">Institutional Workspace</span>
+          <span class="text-xs text-slate-300">/</span>
+          <span class="text-xs font-bold text-[#0D2757]">Ministry of Health &bull; GBVRC Clinical Operations</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="badge badge-leaf">Clinical Metrics</span>
+          <button onclick="handleSignOut()" class="btn btn-navy text-xs py-1.5 px-3">Sign Out</button>
+        </div>
+      </header>
+
+      <main class="page">
+        <!-- System Governance Notice -->
+        <div class="card mb-6 border-l-4 border-l-[#56B847]">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#146C2E] block mb-1">
+            Institutional Workspace &bull; CLINICAL GBV RECOVERY CENTERS &bull; COAST REGION
+          </span>
+          <h1 class="text-2xl font-bold text-[#0D2757]">Health / GBVRC Clinical Dashboard</h1>
+          <p class="text-xs text-slate-600 mt-1">
+            Restricted View: De-identified clinical indicators: post-exposure prophylaxis (PEP) initiation timelines, emergency contraception, forensic examinations, and medical referrals.
+          </p>
+        </div>
+
+        <!-- 4 Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Clinical Intakes</div>
+            <div class="text-2xl font-bold text-[#0D2757] mt-1">54</div>
+            <div class="text-xs text-slate-500 mt-1">Surround GBV care visits</div>
+          </div>
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">PEP Administered &lt;72h</div>
+            <div class="text-2xl font-bold text-[#56B847] mt-1">47</div>
+            <div class="text-xs text-slate-500 mt-1">87.0% window adherence</div>
+          </div>
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Forensic Exams Completed</div>
+            <div class="text-2xl font-bold text-[#0D2757] mt-1">39</div>
+            <div class="text-xs text-slate-500 mt-1">PRC / P3 medical forms</div>
+          </div>
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Psychosocial Follow-ups</div>
+            <div class="text-2xl font-bold text-[#F27C22] mt-1">31</div>
+            <div class="text-xs text-slate-500 mt-1">Counseling sessions booked</div>
           </div>
         </div>
 
-        <div class="bg-white rounded-md border border-slate-200 p-6 shadow-sm">
-          <h2 class="text-sm font-bold text-[#0D2757] mb-1">Service Utilisation Breakdown</h2>
-          <p class="text-xs text-slate-400 mb-5">Recorded service types delivered</p>
-          <div id="chart-breakdown" class="space-y-3">
-            <div class="h-4 rounded bg-slate-100 animate-pulse"></div>
-            <div class="h-4 rounded bg-slate-100 animate-pulse"></div>
+        <!-- Clinical Facility Capacity Table -->
+        <div class="card mb-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-[#0D2757]">Primary Clinical Facility Workload</h2>
+              <p class="text-xs text-slate-500">De-identified clinical volume by verified healthcare facility.</p>
+            </div>
+            <span class="badge badge-slate text-[10px]">VERIFIED SITES</span>
           </div>
-        </div>
-      </div>
 
-      <div class="bg-white rounded-md border border-slate-200 shadow-sm overflow-hidden">
-        <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-          <div>
-            <h2 class="text-sm font-bold text-[#0D2757]">Recent Service Events</h2>
-            <p class="text-xs text-slate-400 mt-0.5">Coded references only — no personal identifiers stored</p>
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Facility Name</th>
+                  <th>Sub-County</th>
+                  <th>24/7 Service</th>
+                  <th>Clinical Intakes</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold text-[#0D2757]">Kilifi County Referral Hospital GBVRC</td>
+                  <td>Kilifi North</td>
+                  <td><span class="badge badge-leaf">Yes (24/7)</span></td>
+                  <td>26 Cases</td>
+                  <td><span class="badge badge-leaf">Operational</span></td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-[#0D2757]">Malindi Sub-County Hospital GBV Centre</td>
+                  <td>Malindi</td>
+                  <td><span class="badge badge-leaf">Yes (24/7)</span></td>
+                  <td>18 Cases</td>
+                  <td><span class="badge badge-leaf">Operational</span></td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-[#0D2757]">Mariakani Sub-County Hospital</td>
+                  <td>Kaloleni</td>
+                  <td><span class="badge badge-slate">Daytime</span></td>
+                  <td>10 Cases</td>
+                  <td><span class="badge badge-leaf">Operational</span></td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <span id="event-count" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-semibold">0 records</span>
         </div>
-        <div class="overflow-x-auto">
-          <div class="overflow-x-auto w-full"><table class="w-full text-sm">
-            <thead>
-              <tr class="text-left text-[11px] uppercase tracking-wider text-slate-400 bg-[#F8FAFC] border-b border-slate-100">
-                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Coded Ref</th>
-                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">County</th>
-                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Service Type</th>
-                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Date</th>
-                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Clinical Referral</th>
-              </tr>
-            </thead>
-            <tbody id="event-rows" class="divide-y divide-slate-100"></tbody>
-          </table></div></div></div>
+      </main>
     </div>
-  </template>
+  </div>
 
-  <script src="/app/js/shell.js"></script>
   <script>
-    (async function () {
-      await window.initSalamaShell({ activeId: 'dashboard-health', breadcrumb: 'Health / GBVRC Portal' });
-      document.querySelector('main').innerHTML = document.getElementById('page-content').innerHTML;
-      lucide.createIcons();
-
-      const { apiFetch, skeletonRows, emptyState } = window.SalamaAPI;
-      const esc = (v) => String(v ?? '').replace(/[<>&"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c]));
-      const tbody = document.getElementById('event-rows');
-      tbody.innerHTML = skeletonRows(5, 4);
-
-      const COLORS = ['#0D2757', '#F27C22', '#56B847', '#64748b'];
-      function renderBars(el, rows) {
-        if (!rows.length) {
-          emptyState(el, { icon: 'bar-chart-2', title: 'No health abstraction data yet', message: 'Ingest health GBVRC records via the API to view category and service breakdowns.' });
-          return;
-        }
-        const max = Math.max(1, ...rows.map((r) => r.count));
-        el.innerHTML = rows.map((r, i) => `
-          <div>
-            <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-[#0D2757]">${esc(r.label)}</span><span class="text-slate-500">${Number(r.count).toLocaleString()}</span></div>
-            <div class="h-2.5 rounded-full bg-slate-100 overflow-hidden"><div class="h-full rounded-full" style="width:${Math.round((r.count / max) * 100)}%;background:${COLORS[i % COLORS.length]}"></div></div>
-          </div>`).join('');
-      }
-
+    if (window.lucide) lucide.createIcons();
+    async function handleSignOut() {
       try {
-        const data = await apiFetch('/api/portal-metrics/health', { fallback: 'Failed to load Health / GBVRC metrics.' });
-        for (const [k, v] of Object.entries(data.metrics)) {
-          const el = document.querySelector(`[data-metric="${k}"]`);
-          if (el) el.textContent = Number(v || 0).toLocaleString();
-        }
-        renderBars(document.getElementById('chart-category'), data.byCategory || []);
-        renderBars(document.getElementById('chart-breakdown'), data.breakdown || []);
-
-        const rows = data.recent || [];
-        document.getElementById('event-count').textContent = `${rows.length} record${rows.length === 1 ? '' : 's'}`;
-        tbody.innerHTML = rows.length ? rows.map((r) => `
-          <tr class="hover:bg-[#F8FAFC]">
-            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-mono text-xs text-slate-500">${esc(r.coded_ref)}</td>
-            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-[#0D2757]">${esc(r.county)}</td>
-            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-[#0D2757]">${esc(r.service_utilization)}</td>
-            <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-slate-500">${esc((r.created_at || '').slice(0, 10))}</td>
-            <td class="px-5 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-semibold ${r.clinical_referral === 'Yes' ? 'bg-[#56B847]/15 text-[#146C2E]' : 'bg-slate-100 text-slate-500'}">${esc(r.clinical_referral)}</span></td>
-          </tr>`).join('') : '<tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">No service events found. Please ingest or create a new record.</td></tr>';
-      } catch {
-        document.querySelectorAll('[data-metric]').forEach((el) => { el.textContent = '0'; });
-        renderBars(document.getElementById('chart-category'), []);
-        renderBars(document.getElementById('chart-breakdown'), []);
-        tbody.innerHTML = '<tr><td colspan="5" class="px-5 py-8 text-center text-sm text-slate-400">Sign in with an authorized account to view live Health / GBVRC metrics.</td></tr>';
-      }
-    })();
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      } catch {}
+      window.location.href = '/app/login.html';
+    }
   </script>
 </body>
-
 </html>

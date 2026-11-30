@@ -18,7 +18,8 @@ import { beyondReportingRoutes } from './routes/beyondReporting.js';
 import { institutionalMetricsRoutes } from './routes/institutionalMetrics.js';
 import { HttpError } from './lib/errors.js';
 
-const pub = join(dirname(fileURLToPath(import.meta.url)), '..', 'public');
+const rootDir = join(dirname(fileURLToPath(import.meta.url)), '..');
+const pub = join(rootDir, 'public');
 
 export function createApp({ config, db }) {
   const users = createUserRepository(db);
@@ -44,10 +45,19 @@ export function createApp({ config, db }) {
   app.use(express.json({ limit: '100kb' }));
   app.use(cookieParser());
 
-  // Internal surface is never indexed or cached. CDN origins are explicitly allowlisted above.
+  // Disable caching across all routes
+  app.use((req, res, next) => {
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
+    next();
+  });
+
+  // Force root route to serve exact index.html with inline CSS
+  app.get('/', (_req, res) => res.sendFile(join(rootDir, 'index.html')));
+
+  // Internal surface is never indexed. CDN origins are explicitly allowlisted above.
   app.use(['/api', '/app'], (_req, res, next) => {
     res.set('X-Robots-Tag', 'noindex, nofollow, noarchive, nosnippet');
-    res.set('Cache-Control', 'no-store');
+    res.set('Cache-Control', 'no-store, no-cache, must-revalidate, private');
     next();
   });
   app.get('/robots.txt', (_req, res) => res.type('text/plain').send('User-agent: *\nDisallow: /app\nDisallow: /api\n'));
@@ -211,6 +221,7 @@ export function createApp({ config, db }) {
   });
 
   app.use(express.static(pub)); // public site at /, secure workspace shell at /app/ (data only via the API)
+  app.use('/dashboard', express.static(join(rootDir, 'dashboard'), { index: false, extensions: ['html'] }));
   app.use('/dashboard', express.static(join(pub, 'dashboards'), { index: false, extensions: ['html'] })); // /dashboard/* static pages
 
   app.use((err, _req, res, _next) => {

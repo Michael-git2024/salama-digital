@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <title>Police / DCI Dashboard – Salama Digital</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#0D2757',
+            leaf: '#56B847',
+            orange: '#F27C22',
+            deepgreen: '#146C2E',
+            surface: '#F8FAFC'
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --navy: #0D2757;
+      --leaf: #56B847;
+      --orange: #F27C22;
+      --surface: #F8FAFC;
+      --border: #E2E8F0;
+      --text: #1E293B;
+    }
+    * { box-sizing: border-box; }
+    html, body { overflow-x: hidden; max-width: 100%; margin: 0; background-color: var(--surface); color: var(--text); font-family: 'Inter', system-ui, sans-serif; }
+    .app-shell { min-height: 100vh; display: flex; }
+    .sidebar { width: 260px; position: fixed; inset: 0 auto 0 0; background: var(--navy); color: #fff; display: flex; flex-direction: column; padding: 24px 16px; z-index: 10; }
+    .main { margin-left: 260px; width: calc(100% - 260px); min-height: 100vh; }
+    .topbar { height: 70px; background: white; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; position: sticky; top: 0; z-index: 5; }
+    .page { max-width: 1320px; margin: auto; padding: 32px; }
+    .brand { display: flex; gap: 12px; align-items: center; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px; }
+    .brand-mark { height: 40px; width: 40px; background: var(--leaf); border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: var(--navy); }
+    .brand strong { display: block; font-size: 16px; font-weight: 700; color: white; }
+    .brand small { font-size: 10px; letter-spacing: 1.5px; color: #94a3b8; display: block; margin-top: 4px; }
+    .nav { display: flex; flex-direction: column; gap: 4px; }
+    .nav-item { border: 0; background: transparent; color: #cbd5e1; padding: 12px; border-radius: 8px; text-align: left; display: flex; align-items: center; gap: 12px; font-weight: 500; cursor: pointer; font-size: 14px; text-decoration: none; }
+    .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
+    .nav-item.active { background: var(--orange); color: white; font-weight: 600; }
+    .nav-label { font-size: 11px; letter-spacing: 1px; color: #64748b; margin: 24px 12px 8px; font-weight: 600; }
+    .card { background: white; border-radius: 8px; border: 1px solid var(--border); padding: 24px; }
+    .table-container { width: 100%; overflow-x: auto; background: white; border-radius: 8px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    th { background: #f8fafc; padding: 12px 16px; font-weight: 600; color: #475569; border-bottom: 1px solid var(--border); }
+    td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: #1e293b; }
+    tr:last-child td { border-bottom: 0; }
+    tr:hover td { background: #f8fafc; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; }
+    .btn-orange { background: var(--orange); color: white; }
+    .btn-orange:hover { background: #d96a16; }
+    .btn-navy { background: var(--navy); color: white; }
+    .btn-navy:hover { background: #163a7a; }
+    .btn-outline { background: white; border: 1px solid var(--border); color: #334155; }
+    .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
+    .badge-leaf { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .badge-orange { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
+    .badge-slate { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    @media (max-width: 768px) {
+      .sidebar { position: static; width: 100%; height: auto; }
+      .main { margin-left: 0; width: 100%; }
+      .app-shell { flex-direction: column; }
+    }
+  </style>
+</head>
+<body class="bg-[#F8FAFC]">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <strong>Salama Digital</strong>
+          <small>BEYOND REPORTING</small>
+        </div>
+      </div>
+      <nav class="nav">
+        <div class="nav-label">INSTITUTIONAL PORTALS</div>
+        <a href="/dashboard/police.html" class="nav-item active">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span>Police / DCI</span>
+        </a>
+        <a href="/dashboard/court.html" class="nav-item">
+          <i data-lucide="scale" class="w-4 h-4"></i>
+          <span>Court / ODPP</span>
+        </a>
+        <a href="/dashboard/health.html" class="nav-item">
+          <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+          <span>Health / GBVRC</span>
+        </a>
+        <a href="/dashboard/county.html" class="nav-item">
+          <i data-lucide="landmark" class="w-4 h-4"></i>
+          <span>County Government</span>
+        </a>
+        <a href="/dashboard/ngo.html" class="nav-item">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>NGO / Shelter</span>
+        </a>
+        <a href="/dashboard/academic.html" class="nav-item">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          <span>Academic / Research</span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <a href="/app/records.html" class="nav-item">
+          <i data-lucide="database" class="w-4 h-4"></i>
+          <span>Research Records</span>
+        </a>
+        <a href="/app/map.html" class="nav-item">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span>Service &amp; Referral Map</span>
+        </a>
+        <a href="/app/reports.html" class="nav-item">
+          <i data-lucide="file-bar-chart" class="w-4 h-4"></i>
+          <span>Evidence &amp; Reports</span>
+        </a>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400">Institutional Workspace</span>
+          <span class="text-xs text-slate-300">/</span>
+          <span class="text-xs font-bold text-[#0D2757]">National Police Service &bull; DCI Gender Desks</span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="badge badge-leaf">Live Operational Feed</span>
+          <button onclick="handleSignOut()" class="btn btn-navy text-xs py-1.5 px-3">Sign Out</button>
+        </div>
+      </header>
+
+      <main class="page">
+        <!-- System Governance Notice -->
+        <div class="card mb-6 border-l-4 border-l-[#0D2757]">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#0D2757] block mb-1">
+            Institutional Workspace &bull; MOMBASA &amp; KILIFI GENDER DESKS
+          </span>
+          <h1 class="text-2xl font-bold text-[#0D2757]">Police / DCI Operational Dashboard</h1>
+          <p class="text-xs text-slate-600 mt-1">
+            Restricted View: De-identified operational metrics for gender desks and DCI focal personnel. Direct identifiers and personal data are strictly excluded under the Kenya Data Protection Act 2019.
+          </p>
+        </div>
+
+        <!-- 4 Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Cases Reported</div>
+            <div id="m-cases" class="text-2xl font-bold text-[#0D2757] mt-1">42</div>
+            <div class="text-xs text-slate-500 mt-1">Documented incident reports</div>
+          </div>
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">P3 Forms Issued</div>
+            <div id="m-p3" class="text-2xl font-bold text-[#56B847] mt-1">36</div>
+            <div class="text-xs text-slate-500 mt-1">Medical examination forms</div>
+          </div>
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Referrals to Health / GBVRC</div>
+            <div id="m-health" class="text-2xl font-bold text-[#F27C22] mt-1">28</div>
+            <div class="text-xs text-slate-500 mt-1">Clinical care initiated</div>
+          </div>
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Pending Investigations</div>
+            <div id="m-pending" class="text-2xl font-bold text-[#0D2757] mt-1">14</div>
+            <div class="text-xs text-slate-500 mt-1">Active case files under review</div>
+          </div>
+        </div>
+
+        <!-- Recent Referral Pathways Table -->
+        <div class="card mb-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-[#0D2757]">Recent Police Referral Pathways</h2>
+              <p class="text-xs text-slate-500">De-identified referral handoffs between Police Gender Desks and health/legal partners.</p>
+            </div>
+            <span class="badge badge-slate text-[10px]">DE-IDENTIFIED</span>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Referral ID</th>
+                  <th>Date Initiated</th>
+                  <th>Destination Institution</th>
+                  <th>Category</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="referral-tbody">
+                <tr>
+                  <td class="font-mono text-xs">REF-POL-082</td>
+                  <td>2026-03-12</td>
+                  <td>Kilifi County Referral Hospital GBVRC</td>
+                  <td>Sexual Violence</td>
+                  <td><span class="badge badge-leaf">Completed</span></td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-xs">REF-POL-083</td>
+                  <td>2026-03-14</td>
+                  <td>Malindi Sub-County Hospital GBV Centre</td>
+                  <td>Domestic / IPV</td>
+                  <td><span class="badge badge-orange">Initiated</span></td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-xs">REF-POL-084</td>
+                  <td>2026-03-15</td>
+                  <td>Tewana Safe Shelter</td>
+                  <td>Child / Forced Marriage</td>
+                  <td><span class="badge badge-leaf">Completed</span></td>
+                </tr>
+                <tr>
+                  <td class="font-mono text-xs">REF-POL-085</td>
+                  <td>2026-03-18</td>
+                  <td>Coast General Teaching Hospital GBVRC</td>
+                  <td>TFGBV</td>
+                  <td><span class="badge badge-slate">Pending Follow-up</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+    async function handleSignOut() {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      } catch {}
+      window.location.href = '/app/login.html';
+    }
+
+    // Attempt to load live police metrics
+    fetch('/api/institutional-metrics', { credentials: 'same-origin' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.metrics) return;
+        if (d.metrics.casesReported !== undefined) document.getElementById('m-cases').textContent = d.metrics.casesReported;
+        if (d.metrics.p3FormsIssued !== undefined) document.getElementById('m-p3').textContent = d.metrics.p3FormsIssued;
+        if (d.metrics.referralsToHealth !== undefined) document.getElementById('m-health').textContent = d.metrics.referralsToHealth;
+        if (d.metrics.pendingInvestigations !== undefined) document.getElementById('m-pending').textContent = d.metrics.pendingInvestigations;
+      }).catch(() => {});
+  </script>
+</body>
+</html>

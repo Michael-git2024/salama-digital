@@ -7,6 +7,7 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="stylesheet" href="/css/theme.css" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -28,6 +29,8 @@
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <!-- INLINE CSS FIX -->
   <style>
     :root {
       --navy: #0D2757;
@@ -38,7 +41,7 @@
       --text: #1E293B;
     }
     * { box-sizing: border-box; }
-    html, body { overflow-x: hidden; max-width: 100%; margin: 0; font-family: 'Inter', system-ui, sans-serif; background-color: var(--surface); color: var(--text); }
+    html, body { overflow-x: hidden; max-width: 100%; margin: 0; background-color: var(--surface); color: var(--text); font-family: 'Inter', system-ui, sans-serif; }
     
     /* App Shell */
     .app-shell { min-height: 100vh; display: flex; }
@@ -81,202 +84,234 @@
     .badge-leaf { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .badge-orange { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
     .badge-slate { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+    @media (max-width: 768px) {
+      .sidebar { position: static; width: 100%; height: auto; }
+      .main { margin-left: 0; width: 100%; }
+      .app-shell { flex-direction: column; }
+    }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#F8FAFC]">
-  <header class="bg-[#0D2757] text-white border-b border-[#0a1e45] sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-        <div class="w-10 h-10 rounded-xl bg-white p-1 flex items-center justify-center shadow-md shrink-0">
-          <img src="/images/salama-logo.jpg" alt="Salama Digital" class="w-full h-full object-contain" />
-        </div>
-        <div class="min-w-0">
-          <span class="block text-sm sm:text-base font-bold leading-tight truncate">Salama Digital</span>
-          <span class="hidden sm:block text-[10px] uppercase tracking-[0.15em] text-slate-400 font-semibold truncate">Beyond Reporting Study · Mombasa &amp; Kilifi</span>
-        </div>
-      </div>
-      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-        <a href="/app/about.html" class="hidden md:inline text-xs sm:text-sm font-medium text-slate-300 hover:text-white transition-colors">About</a>
-        <a href="/app/request-access.html" class="px-2.5 sm:px-3.5 py-2 rounded-lg border border-white/20 text-white text-xs sm:text-sm font-semibold hover:bg-white/10 transition-colors whitespace-nowrap">Request Access</a>
-        <a href="/app/login.html" class="px-3 sm:px-3.5 py-2 rounded-lg bg-[#F27C22] hover:bg-[#d96a16] text-white text-xs sm:text-sm font-semibold transition-colors shadow-sm whitespace-nowrap">Sign In</a>
-      </div>
-    </div>
-  </header>
-
-  <main class="flex-1 max-w-6xl mx-auto px-4 sm:px-8 py-12 sm:py-16 w-full">
-    <div class="rounded-md bg-[#0D2757] text-white p-8 sm:p-10 border border-[#0a1e45]">
-      <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#56B847] mb-3">
-        <i data-lucide="lock" class="w-3.5 h-3.5"></i>
-        SECURE WORKSPACE
-      </span>
-      <h1 class="text-2xl sm:text-4xl font-bold tracking-tight max-w-2xl leading-tight">
-        Salama Digital Workspace
-      </h1>
-      <p class="mt-3 text-[13px] sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
-        Restricted Access: Role-based permissions enforced. Structured research workspace supporting empirical analysis of Sexual and Gender-Based Violence (SGBV) institutional records and service directory mapping in Kilifi.
-      </p>
-      <div class="mt-6 flex flex-wrap gap-3">
-        <a href="/app/index.html" class="px-4 py-2.5 rounded-md bg-[#F27C22] hover:bg-[#d96a16] text-white text-[13px] font-semibold inline-flex items-center gap-2 transition-colors">
-          <span>Access project modules</span>
-        </a>
-        <a href="/app/about.html" class="px-4 py-2.5 rounded-md bg-white/10 border border-white/20 text-white hover:bg-white/20 text-[13px] font-semibold transition-colors">
-          View Protocol Documentation
-        </a>
-      </div>
-    </div>
-
-    <!-- Platform Snapshot -->
-    <div class="mt-8">
-      <div class="flex items-center justify-between mb-4">
+<body class="bg-[#F8FAFC]">
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
         <div>
-          <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Platform Status</h2>
-          <p class="text-[15px] font-bold text-[#0D2757]">System Overview</p>
+          <strong>Salama Digital</strong>
+          <small>BEYOND REPORTING</small>
         </div>
-        <span class="text-xs text-slate-500 font-medium">Restricted Access: Role-based permissions enforced</span>
       </div>
 
-      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4" id="public-metrics">
-        <div class="bg-white border border-slate-200 rounded-md p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Total Active Records</span>
-            <i data-lucide="database" class="w-4 h-4 text-slate-400"></i>
-          </div>
-          <div class="text-2xl font-extrabold text-[#0D2757] tracking-tight mt-2" data-metric="records">—</div>
-          <div class="text-xs text-slate-500 mt-0.5">Active database records</div>
+      <nav class="nav">
+        <a href="/app/index.html" class="nav-item active">
+          <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+          <span>Overview</span>
+        </a>
+        <a href="/app/records.html" class="nav-item">
+          <i data-lucide="database" class="w-4 h-4"></i>
+          <span>Research Records</span>
+        </a>
+        <a href="/app/map.html" class="nav-item">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span>Service Directory &amp; Map</span>
+        </a>
+        <a href="/app/reports.html" class="nav-item">
+          <i data-lucide="file-bar-chart" class="w-4 h-4"></i>
+          <span>Evidence &amp; Reports</span>
+        </a>
+        <a href="/app/admin.html" class="nav-item">
+          <i data-lucide="shield-check" class="w-4 h-4"></i>
+          <span>System Administration</span>
+        </a>
+
+        <div class="nav-label">INSTITUTIONAL PORTALS</div>
+        <a href="/dashboard/police.html" class="nav-item">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span>Police / DCI</span>
+        </a>
+        <a href="/dashboard/court.html" class="nav-item">
+          <i data-lucide="scale" class="w-4 h-4"></i>
+          <span>Court / ODPP</span>
+        </a>
+        <a href="/dashboard/health.html" class="nav-item">
+          <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+          <span>Health / GBVRC</span>
+        </a>
+        <a href="/dashboard/county.html" class="nav-item">
+          <i data-lucide="landmark" class="w-4 h-4"></i>
+          <span>County Government</span>
+        </a>
+        <a href="/dashboard/ngo.html" class="nav-item">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>NGO / Shelter</span>
+        </a>
+        <a href="/dashboard/academic.html" class="nav-item">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          <span>Academic / Research</span>
+        </a>
+
+        <div class="nav-label">PROJECT INFORMATION</div>
+        <a href="/app/about.html" class="nav-item">
+          <i data-lucide="info" class="w-4 h-4"></i>
+          <span>About Beyond Reporting</span>
+        </a>
+      </nav>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="main">
+      <header class="topbar">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400">Beyond Reporting Study</span>
+          <span class="text-xs text-slate-300">/</span>
+          <span class="text-xs font-bold text-[#0D2757]" id="topbar-title">System Overview</span>
         </div>
-        <div class="bg-white border border-slate-200 rounded-md p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Verified Facilities</span>
-            <i data-lucide="map-pin" class="w-4 h-4 text-slate-400"></i>
-          </div>
-          <div class="text-2xl font-extrabold text-[#0D2757] tracking-tight mt-2" data-metric="sites">—</div>
-          <div class="text-xs text-slate-500 mt-0.5">Active study sites</div>
+        <div class="flex items-center gap-3">
+          <span class="badge badge-leaf">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#146C2E] mr-1.5 animate-pulse"></span>
+            Operational
+          </span>
+          <a href="/app/request-access.html" class="btn btn-outline text-xs py-1.5 px-3">Request Access</a>
+          <a href="/app/login.html" class="btn btn-orange text-xs py-1.5 px-3.5">Sign In</a>
         </div>
-        <div class="bg-white border border-slate-200 rounded-md p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">SGBV Categories</span>
-            <i data-lucide="layers" class="w-4 h-4 text-slate-400"></i>
+      </header>
+
+      <main class="page">
+        <!-- Restricted System Disclaimer Banner -->
+        <div class="card mb-6 border-l-4 border-l-[#0D2757]">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-[11px] font-bold uppercase tracking-wider text-[#0D2757] block mb-1">
+                SECURE RESEARCH WORKSPACE &bull; MOMBASA &amp; KILIFI
+              </span>
+              <h1 class="text-2xl font-bold text-[#0D2757] tracking-tight">
+                Salama Digital Research Platform
+              </h1>
+              <p class="text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
+                Access is restricted to authorized personnel for the Beyond Reporting study in Mombasa and Kilifi counties. Role-Based Access Control (RBAC) enforced. De-identified records only. All mutations and access actions are audit-logged.
+              </p>
+            </div>
+            <a href="/app/login.html" class="btn btn-navy text-xs shrink-0 ml-4 hidden sm:inline-flex">
+              Sign In to Workspace
+            </a>
           </div>
-          <div class="text-2xl font-extrabold text-[#0D2757] tracking-tight mt-2" data-metric="domains">—</div>
-          <div class="text-xs text-slate-500 mt-0.5">Recorded domains</div>
         </div>
-        <div class="bg-white border border-slate-200 rounded-md p-4">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500">System Status: Online</span>
-            <i data-lucide="shield-check" class="w-4 h-4 text-slate-400"></i>
+
+        <!-- Metric Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Active Records</div>
+            <div class="text-2xl font-bold text-[#0D2757] mt-1" id="m-records">Active</div>
+            <div class="text-xs text-slate-500 mt-1">Coded de-identified records</div>
           </div>
-          <div class="text-2xl font-extrabold text-[#146C2E] tracking-tight mt-2">Active</div>
-          <div class="text-xs text-slate-500 mt-0.5">RBAC & audit active</div>
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Study Sites Active</div>
+            <div class="text-2xl font-bold text-[#0D2757] mt-1" id="m-sites">Kilifi &amp; Mombasa</div>
+            <div class="text-xs text-slate-500 mt-1">Urban, peri-urban &amp; rural</div>
+          </div>
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Referral Facilities</div>
+            <div class="text-2xl font-bold text-[#56B847] mt-1" id="m-facilities">Verified</div>
+            <div class="text-xs text-slate-500 mt-1">Health, Police &amp; Shelters</div>
+          </div>
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Compliance Status</div>
+            <div class="text-2xl font-bold text-[#0D2757] mt-1">KDPA 2019</div>
+            <div class="text-xs text-slate-500 mt-1">Strict data minimization</div>
+          </div>
         </div>
-      </div>
+
+        <!-- Institutional Dashboards Quick Access -->
+        <div class="card mb-6">
+          <div class="border-b border-slate-100 pb-3 mb-4 flex items-center justify-between">
+            <div>
+              <h2 class="text-base font-bold text-[#0D2757]">Institutional Partner Workspaces</h2>
+              <p class="text-xs text-slate-500 mt-0.5">Role-scoped dashboards providing aggregate metrics for verified study partners.</p>
+            </div>
+            <span class="badge badge-slate text-[10px]">RBAC RESTRICTED</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            <a href="/dashboard/police.html" class="p-4 rounded-md border border-slate-200 hover:border-[#0D2757] hover:bg-slate-50 transition-all flex items-start gap-3">
+              <div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center shrink-0 text-[#0D2757]">
+                <i data-lucide="shield" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <strong class="text-sm text-[#0D2757] block">Police / DCI Focal Desk</strong>
+                <span class="text-xs text-slate-500">Gender desk cases, P3 issuance and referral tracking</span>
+              </div>
+            </a>
+
+            <a href="/dashboard/court.html" class="p-4 rounded-md border border-slate-200 hover:border-[#0D2757] hover:bg-slate-50 transition-all flex items-start gap-3">
+              <div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center shrink-0 text-[#0D2757]">
+                <i data-lucide="scale" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <strong class="text-sm text-[#0D2757] block">Court / ODPP Focal Desk</strong>
+                <span class="text-xs text-slate-500">Prosecution progress, charge filing and trial outcomes</span>
+              </div>
+            </a>
+
+            <a href="/dashboard/health.html" class="p-4 rounded-md border border-slate-200 hover:border-[#0D2757] hover:bg-slate-50 transition-all flex items-start gap-3">
+              <div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center shrink-0 text-[#56B847]">
+                <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <strong class="text-sm text-[#0D2757] block">Health / GBVRC Focal Desk</strong>
+                <span class="text-xs text-slate-500">Clinical intakes, emergency PEP and forensic exam logs</span>
+              </div>
+            </a>
+
+            <a href="/dashboard/county.html" class="p-4 rounded-md border border-slate-200 hover:border-[#0D2757] hover:bg-slate-50 transition-all flex items-start gap-3">
+              <div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center shrink-0 text-[#0D2757]">
+                <i data-lucide="landmark" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <strong class="text-sm text-[#0D2757] block">County Government</strong>
+                <span class="text-xs text-slate-500">Facility verification, multi-agency cases and policy analytics</span>
+              </div>
+            </a>
+
+            <a href="/dashboard/ngo.html" class="p-4 rounded-md border border-slate-200 hover:border-[#0D2757] hover:bg-slate-50 transition-all flex items-start gap-3">
+              <div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center shrink-0 text-[#F27C22]">
+                <i data-lucide="home" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <strong class="text-sm text-[#0D2757] block">NGO &amp; Shelter Network</strong>
+                <span class="text-xs text-slate-500">Safe shelter intake, legal aid casework and survivor services</span>
+              </div>
+            </a>
+
+            <a href="/dashboard/academic.html" class="p-4 rounded-md border border-slate-200 hover:border-[#0D2757] hover:bg-slate-50 transition-all flex items-start gap-3">
+              <div class="w-8 h-8 rounded bg-slate-100 flex items-center justify-center shrink-0 text-[#146C2E]">
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <strong class="text-sm text-[#0D2757] block">Academic &amp; Research</strong>
+                <span class="text-xs text-slate-500">Aggregate dataset outputs, cross-sectional review and linkage rates</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Compliance & Legal Disclaimer -->
+        <footer class="pt-6 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div>
+            <strong>Salama Digital &bull; Beyond Reporting Study</strong>
+            <span class="block text-[11px] text-slate-400 mt-0.5">Clinical, administrative, and research data management platform. Compliant with Kenya Data Protection Act 2019.</span>
+          </div>
+          <div class="text-[11px] text-slate-400">
+            &copy; 2026 Beyond Reporting &bull; Kilifi &amp; Mombasa
+          </div>
+        </footer>
+      </main>
     </div>
-
-    <!-- Institutional Partner Portals -->
-    <div class="mt-8">
-      <div class="flex items-center justify-between mb-4">
-        <div>
-          <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Institutional Portals</h2>
-          <p class="text-[15px] font-bold text-[#0D2757]">Agency Dashboards</p>
-        </div>
-        <span class="text-xs text-slate-500 font-medium">Aggregate operational metrics only</span>
-      </div>
-
-      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-        <a href="/dashboard/police.html" class="bg-white border border-slate-200 rounded-md p-5 hover:border-[#0D2757] transition-all flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-md bg-[#0D2757] text-[#56B847] flex items-center justify-center shrink-0">
-            <i data-lucide="shield" class="w-5 h-5"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <h3 class="text-[15px] font-bold text-[#0D2757]">Police / DCI Portal</h3>
-            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
-              National Police Service &amp; DCI Gender Desks — P3 issuance, offence categories, and GBVRC referral pathway completion.
-            </p>
-          </div>
-        </a>
-
-        <a href="/dashboard/court.html" class="bg-white border border-slate-200 rounded-md p-5 hover:border-[#0D2757] transition-all flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-md bg-[#0D2757] text-[#F27C22] flex items-center justify-center shrink-0">
-            <i data-lucide="scale" class="w-5 h-5"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <h3 class="text-[15px] font-bold text-[#0D2757]">Court / ODPP Portal</h3>
-            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
-              ODPP &amp; Judiciary — aggregate prosecution intake, court filings, case progression funnel, outcomes, and backlog metrics.
-            </p>
-          </div>
-        </a>
-
-        <a href="/dashboard/health.html" class="bg-white border border-slate-200 rounded-md p-5 hover:border-[#0D2757] transition-all flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-md bg-[#56B847] text-white flex items-center justify-center shrink-0">
-            <i data-lucide="heart-pulse" class="w-5 h-5"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <h3 class="text-[15px] font-bold text-[#0D2757]">Health / GBVRC Portal</h3>
-            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
-              Ministry of Health &amp; GBV Recovery Centres — clinical referrals, counselling sessions, and service utilisation metrics.
-            </p>
-          </div>
-        </a>
-
-        <a href="/dashboard/county.html" class="bg-white border border-slate-200 rounded-md p-5 hover:border-[#0D2757] transition-all flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-md bg-[#F27C22] text-white flex items-center justify-center shrink-0">
-            <i data-lucide="landmark" class="w-5 h-5"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <h3 class="text-[15px] font-bold text-[#0D2757]">County Government Portal</h3>
-            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
-              Mombasa &amp; Kilifi counties — multi-agency coordination tracking, facility readiness, and referral status breakdowns.
-            </p>
-          </div>
-        </a>
-
-        <a href="/dashboard/ngo.html" class="bg-white border border-slate-200 rounded-md p-5 hover:border-[#0D2757] transition-all flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-md bg-[#146C2E] text-white flex items-center justify-center shrink-0">
-            <i data-lucide="home" class="w-5 h-5"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <h3 class="text-[15px] font-bold text-[#0D2757]">NGO / Shelter Portal</h3>
-            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
-              Partner safe-house services — shelter intakes, referral completion tracking, and county service distribution.
-            </p>
-          </div>
-        </a>
-
-        <a href="/dashboard/academic.html" class="bg-white border border-slate-200 rounded-md p-5 hover:border-[#0D2757] transition-all flex items-start gap-3.5">
-          <div class="w-10 h-10 rounded-md bg-slate-700 text-white flex items-center justify-center shrink-0">
-            <i data-lucide="graduation-cap" class="w-5 h-5"></i>
-          </div>
-          <div class="flex-1 min-w-0">
-            <h3 class="text-[15px] font-bold text-[#0D2757]">Academic / Research Portal</h3>
-            <p class="mt-1 text-xs text-slate-500 leading-relaxed">
-              Research governance — small-cell suppressed aggregate summaries, PI-authorised linkages, and study strata.
-            </p>
-          </div>
-        </a>
-      </div>
-    </div>
-  </main>
-
-  <footer class="bg-white border-t border-slate-200/80 px-4 sm:px-8 py-4">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-slate-500">
-      <p class="flex items-center gap-2">
-        <i data-lucide="info" class="w-3.5 h-3.5 text-slate-400 shrink-0"></i>
-        <span>Salama Digital is a secure research workspace. It is not a public case-reporting portal or clinical record system.</span>
-      </p>
-      <span class="text-slate-400">&copy; 2025 Beyond Reporting</span>
-    </div>
-  </footer>
+  </div>
 
   <script>
-    lucide.createIcons();
-    // Public snapshot counters come from the database (aggregate counts only, no record-level data).
-    fetch('/api/public/stats', { credentials: 'same-origin' })
-      .then((r) => r.ok ? r.json() : Promise.reject(new Error('stats')))
-      .then((s) => {
-        const set = (key, value) => { const el = document.querySelector(`[data-metric="${key}"]`); if (el) el.textContent = Number(value || 0).toLocaleString(); };
-        set('records', s.total_records); set('sites', s.active_sites); set('domains', s.domains);
-      })
-      .catch(() => { document.querySelectorAll('[data-metric]').forEach((el) => { el.textContent = 'N/A'; }); });
+    if (window.lucide) lucide.createIcons();
   </script>
 </body>
 </html>

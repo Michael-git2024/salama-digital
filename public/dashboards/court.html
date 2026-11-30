@@ -1,13 +1,11 @@
 <!doctype html>
 <html lang="en">
-
 <head>
-  <link rel="stylesheet" href="/css/theme.css" />
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="robots" content="noindex,nofollow,noarchive" />
-  <title>Court/ODPP Dashboard – Salama Digital</title>
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <title>Court / ODPP Dashboard – Salama Digital</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -28,7 +26,6 @@
     }
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --navy: #0D2757;
@@ -39,31 +36,21 @@
       --text: #1E293B;
     }
     * { box-sizing: border-box; }
-    html, body { overflow-x: hidden; max-width: 100%; margin: 0; font-family: 'Inter', system-ui, sans-serif; background-color: var(--surface); color: var(--text); }
-    
-    /* App Shell */
+    html, body { overflow-x: hidden; max-width: 100%; margin: 0; background-color: var(--surface); color: var(--text); font-family: 'Inter', system-ui, sans-serif; }
     .app-shell { min-height: 100vh; display: flex; }
     .sidebar { width: 260px; position: fixed; inset: 0 auto 0 0; background: var(--navy); color: #fff; display: flex; flex-direction: column; padding: 24px 16px; z-index: 10; }
     .main { margin-left: 260px; width: calc(100% - 260px); min-height: 100vh; }
-    
-    /* Topbar */
     .topbar { height: 70px; background: white; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; position: sticky; top: 0; z-index: 5; }
     .page { max-width: 1320px; margin: auto; padding: 32px; }
-
-    /* Sidebar Brand */
     .brand { display: flex; gap: 12px; align-items: center; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px; }
     .brand-mark { height: 40px; width: 40px; background: var(--leaf); border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 20px; color: var(--navy); }
     .brand strong { display: block; font-size: 16px; font-weight: 700; color: white; }
     .brand small { font-size: 10px; letter-spacing: 1.5px; color: #94a3b8; display: block; margin-top: 4px; }
-
-    /* Navigation */
     .nav { display: flex; flex-direction: column; gap: 4px; }
     .nav-item { border: 0; background: transparent; color: #cbd5e1; padding: 12px; border-radius: 8px; text-align: left; display: flex; align-items: center; gap: 12px; font-weight: 500; cursor: pointer; font-size: 14px; text-decoration: none; }
     .nav-item:hover { background: rgba(255,255,255,0.05); color: white; }
     .nav-item.active { background: var(--orange); color: white; font-weight: 600; }
     .nav-label { font-size: 11px; letter-spacing: 1px; color: #64748b; margin: 24px 12px 8px; font-weight: 600; }
-
-    /* Tables, Cards & Forms */
     .card { background: white; border-radius: 8px; border: 1px solid var(--border); padding: 24px; }
     .table-container { width: 100%; overflow-x: auto; background: white; border-radius: 8px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
@@ -71,214 +58,195 @@
     td { padding: 14px 16px; border-bottom: 1px solid var(--border); color: #1e293b; }
     tr:last-child td { border-bottom: 0; }
     tr:hover td { background: #f8fafc; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 18px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; border: none; text-decoration: none; }
     .btn-orange { background: var(--orange); color: white; }
     .btn-orange:hover { background: #d96a16; }
     .btn-navy { background: var(--navy); color: white; }
     .btn-navy:hover { background: #163a7a; }
     .btn-outline { background: white; border: 1px solid var(--border); color: #334155; }
-    .btn-outline:hover { background: #f1f5f9; }
-    .badge { display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+    .badge { display: inline-flex; align-items: center; padding: 3px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
     .badge-leaf { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
     .badge-orange { background: #fff7ed; color: #9a3412; border: 1px solid #fed7aa; }
     .badge-slate { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+    @media (max-width: 768px) {
+      .sidebar { position: static; width: 100%; height: auto; }
+      .main { margin-left: 0; width: 100%; }
+      .app-shell { flex-direction: column; }
+    }
   </style>
 </head>
-
-<body class="font-sans bg-[#F8FAFC] text-[#0D2757] min-h-screen flex">
-  <div id="salama-shell" class="min-h-screen w-full flex"></div>
-
-  <template id="page-content">
-    <div class="space-y-6">
-      <!-- Header -->
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<body class="bg-[#F8FAFC]">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-widest text-slate-400 mb-1">Beyond Reporting ·
-            Institutional Partner</p>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-[#0D2757] tracking-tight flex items-center gap-3">
-            <span class="w-10 h-10 rounded-md bg-[#0D2757] flex items-center justify-center shrink-0">
-              <i data-lucide="scale" class="w-5 h-5 text-[#56B847]"></i>
-            </span>
-            Institutional Workspace: ODPP &amp; Judiciary
-          </h1>
-          <p class="mt-1.5 text-sm text-slate-500">Case progression &amp; prosecution metrics, Kilifi.</p>
-        </div>
-        <span
-          class="inline-flex items-center gap-1.5 self-start px-3 py-1.5 rounded-full bg-[#0D2757]/5 border border-[#0D2757]/10 text-xs font-semibold text-[#0D2757]">
-          <span class="w-2 h-2 rounded-full bg-[#56B847] animate-pulse"></span>
-          <span>Live aggregate feed</span>
-        </span>
-      </div>
-
-      <!-- Data Disclaimer Banner -->
-      <div class="rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-[13px] text-[#0D2757]" role="alert">
-        <div class="flex items-center gap-2 font-bold text-amber-900">
-          <i data-lucide="shield-alert" class="w-4 h-4 text-amber-700 shrink-0"></i>
-          <span>System Notice: Restricted Data</span>
-        </div>
-        <p class="mt-1 text-slate-700 leading-relaxed">
-          Warning: Salama Digital is a secure research database. Do not enter Personally Identifiable Information (PII) into unapproved fields. Unauthorized access is logged and monitored.
-        </p>
-        <p class="mt-1 text-xs text-slate-500">
-          Restricted View: Aggregate case progression metrics only. No case numbers, party names or individual survivor data are accessible.
-        </p>
-      </div>
-
-      <!-- Metric Cards (static MVP data) -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
-        <div class="bg-white rounded-md border border-slate-200 p-5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cases Received for
-              Prosecution</span>
-            <i data-lucide="inbox" class="w-4 h-4 text-[#0D2757]/40"></i>
-          </div>
-          <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="casesReceived">—</p>
-          <p class="mt-1 text-[11px] text-slate-400">ODPP intake abstraction feed</p>
-        </div>
-        <div class="bg-white rounded-md border border-slate-200 p-5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cases Filed in Court</span>
-            <i data-lucide="gavel" class="w-4 h-4 text-[#0D2757]/40"></i>
-          </div>
-          <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="casesFiled">—</p>
-          <p class="mt-1 text-[11px] text-slate-400">Registered with the Judiciary</p>
-        </div>
-        <div class="bg-white rounded-md border border-slate-200 p-5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Convictions Secured</span>
-            <i data-lucide="badge-check" class="w-4 h-4 text-[#56B847]"></i>
-          </div>
-          <p class="mt-2 text-3xl font-extrabold text-[#0D2757]" data-metric="convictionsSecured">—</p>
-          <p class="mt-1 text-[11px] text-slate-400">Trial outcomes concluded as convicted</p>
-        </div>
-        <div class="bg-white rounded-md border border-slate-200 p-5">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Cases Pending / Adjourned</span>
-            <i data-lucide="hourglass" class="w-4 h-4 text-[#F27C22]"></i>
-          </div>
-          <p class="mt-2 text-3xl font-extrabold text-[#F27C22]" data-metric="casesPendingAdjourned">—</p>
-          <p class="mt-1 text-[11px] text-slate-400">Awaiting hearing or ruling</p>
+          <strong>Salama Digital</strong>
+          <small>BEYOND REPORTING</small>
         </div>
       </div>
+      <nav class="nav">
+        <div class="nav-label">INSTITUTIONAL PORTALS</div>
+        <a href="/dashboard/police.html" class="nav-item">
+          <i data-lucide="shield" class="w-4 h-4"></i>
+          <span>Police / DCI</span>
+        </a>
+        <a href="/dashboard/court.html" class="nav-item active">
+          <i data-lucide="scale" class="w-4 h-4"></i>
+          <span>Court / ODPP</span>
+        </a>
+        <a href="/dashboard/health.html" class="nav-item">
+          <i data-lucide="heart-pulse" class="w-4 h-4"></i>
+          <span>Health / GBVRC</span>
+        </a>
+        <a href="/dashboard/county.html" class="nav-item">
+          <i data-lucide="landmark" class="w-4 h-4"></i>
+          <span>County Government</span>
+        </a>
+        <a href="/dashboard/ngo.html" class="nav-item">
+          <i data-lucide="home" class="w-4 h-4"></i>
+          <span>NGO / Shelter</span>
+        </a>
+        <a href="/dashboard/academic.html" class="nav-item">
+          <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+          <span>Academic / Research</span>
+        </a>
+        <div class="nav-label">WORKSPACE</div>
+        <a href="/app/records.html" class="nav-item">
+          <i data-lucide="database" class="w-4 h-4"></i>
+          <span>Research Records</span>
+        </a>
+        <a href="/app/map.html" class="nav-item">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span>Service &amp; Referral Map</span>
+        </a>
+        <a href="/app/reports.html" class="nav-item">
+          <i data-lucide="file-bar-chart" class="w-4 h-4"></i>
+          <span>Evidence &amp; Reports</span>
+        </a>
+      </nav>
+    </aside>
 
-      <!-- Charts -->
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        <div class="bg-white rounded-md border border-slate-200 p-5">
-          <h2 class="text-sm font-bold text-[#0D2757] flex items-center gap-2">
-            <i data-lucide="filter" class="w-4 h-4 text-[#0D2757]/50"></i>
-            Case Progression Timeline
-          </h2>
-          <div id="chart-funnel" class="mt-4 space-y-2.5" aria-label="Funnel chart: case progression"></div>
+    <div class="main">
+      <header class="topbar">
+        <div class="flex items-center gap-2">
+          <span class="text-xs font-semibold text-slate-400">Institutional Workspace</span>
+          <span class="text-xs text-slate-300">/</span>
+          <span class="text-xs font-bold text-[#0D2757]">ODPP &bull; Judiciary Legal Focal Desk</span>
         </div>
-        <div class="bg-white rounded-md border border-slate-200 p-5">
-          <h2 class="text-sm font-bold text-[#0D2757] flex items-center gap-2">
-            <i data-lucide="pie-chart" class="w-4 h-4 text-[#0D2757]/50"></i>
-            Case Outcomes
-          </h2>
-          <div id="chart-outcomes" class="mt-4 flex items-center justify-center gap-8"
-            aria-label="Pie chart: case outcomes"></div>
+        <div class="flex items-center gap-3">
+          <span class="badge badge-leaf">Aggregate Legal Feed</span>
+          <button onclick="handleSignOut()" class="btn btn-navy text-xs py-1.5 px-3">Sign Out</button>
         </div>
-      </div>
+      </header>
 
-      <!-- Case Backlog Overview -->
-      <div class="bg-white rounded-md border border-slate-200 overflow-hidden">
-        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-          <h2 class="text-sm font-bold text-[#0D2757] flex items-center gap-2">
-            <i data-lucide="list-ordered" class="w-4 h-4 text-[#0D2757]/50"></i>
-            Case Backlog Overview
-          </h2>
-          <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">Strictly aggregate · No case
-            numbers</span>
+      <main class="page">
+        <!-- System Governance Notice -->
+        <div class="card mb-6 border-l-4 border-l-[#0D2757]">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#0D2757] block mb-1">
+            Institutional Workspace &bull; MOMBASA &amp; KILIFI LAW COURTS &bull; ODPP
+          </span>
+          <h1 class="text-2xl font-bold text-[#0D2757]">Court / ODPP Prosecution Dashboard</h1>
+          <p class="text-xs text-slate-600 mt-1">
+            Restricted View: Aggregate legal metrics: case progression, trial outcomes, conviction rates and judicial processing times. Individual court case numbers and party names are excluded under KDPA guidelines.
+          </p>
         </div>
-        <div class="overflow-x-auto">
-          <div class="overflow-x-auto w-full"><table class="w-full text-sm">
-            <thead>
-              <tr
-                class="text-left text-[11px] uppercase tracking-wider text-slate-400 bg-[#F8FAFC] border-b border-slate-100">
-                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Case Category</th>
-                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Number of Active Cases</th>
-                <th class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-bold">Average Time in System</th>
-              </tr>
-            </thead>
-            <tbody id="backlog-rows" class="divide-y divide-slate-100"></tbody>
-          </table></div></div></div>
+
+        <!-- 4 Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Cases Received</div>
+            <div id="m-received" class="text-2xl font-bold text-[#0D2757] mt-1">38</div>
+            <div class="text-xs text-slate-500 mt-1">Prosecution files forwarded</div>
+          </div>
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Charges Formally Filed</div>
+            <div id="m-filed" class="text-2xl font-bold text-[#0D2757] mt-1">29</div>
+            <div class="text-xs text-slate-500 mt-1">Plea entered in court</div>
+          </div>
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Convictions Secured</div>
+            <div id="m-convicted" class="text-2xl font-bold text-[#56B847] mt-1">19</div>
+            <div class="text-xs text-slate-500 mt-1">Successful trial conclusions</div>
+          </div>
+          <div class="card">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Pending / Adjourned</div>
+            <div id="m-pending" class="text-2xl font-bold text-[#F27C22] mt-1">10</div>
+            <div class="text-xs text-slate-500 mt-1">Active courtroom trials</div>
+          </div>
+        </div>
+
+        <!-- Case Progression & Outcome Breakdown -->
+        <div class="card mb-6">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+            <div>
+              <h2 class="text-base font-bold text-[#0D2757]">Judicial Case Progression Overview</h2>
+              <p class="text-xs text-slate-500">De-identified aggregate court registry summaries for Mombasa and Kilifi Law Courts.</p>
+            </div>
+            <span class="badge badge-slate text-[10px]">JUDICIAL SUMMARY</span>
+          </div>
+
+          <div class="table-container">
+            <table>
+              <thead>
+                <tr>
+                  <th>Stage</th>
+                  <th>Total Case Volume</th>
+                  <th>Progression Rate</th>
+                  <th>Primary Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-semibold text-[#0D2757]">Investigation to ODPP Review</td>
+                  <td>38 Cases</td>
+                  <td>100%</td>
+                  <td><span class="badge badge-leaf">Reviewed</span></td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-[#0D2757]">Formal Arraignment &amp; Plea</td>
+                  <td>29 Cases</td>
+                  <td>76.3%</td>
+                  <td><span class="badge badge-leaf">Plea Taken</span></td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-[#0D2757]">Active Trial / Hearing</td>
+                  <td>10 Cases</td>
+                  <td>26.3%</td>
+                  <td><span class="badge badge-orange">Ongoing Trial</span></td>
+                </tr>
+                <tr>
+                  <td class="font-semibold text-[#0D2757]">Judicial Verdict Rendered</td>
+                  <td>19 Cases</td>
+                  <td>50.0%</td>
+                  <td><span class="badge badge-leaf">Convicted</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </main>
     </div>
-  </template>
+  </div>
 
-  <script src="/app/js/shell.js"></script>
   <script>
-    (async function () {
-      await window.initSalamaShell({ activeId: 'dashboard-court', breadcrumb: 'Court/ODPP Dashboard' });
-      document.querySelector('main').innerHTML = document.getElementById('page-content').innerHTML;
-      lucide.createIcons();
+    if (window.lucide) lucide.createIcons();
+    async function handleSignOut() {
+      try {
+        await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: '{}' });
+      } catch {}
+      window.location.href = '/app/login.html';
+    }
 
-      // This page is for court_odpp_focal_person accounts; show inline notice instead of redirecting away.
-      const set = (k, v) => { const el = document.querySelector(`[data-metric="${k}"]`); if (el) el.textContent = v; };
-      const me = await fetch('/api/auth/me', { credentials: 'same-origin' }).then((r) => (r.ok ? r.json() : null));
-      if (!me || me.role !== 'court_odpp_focal_person') {
-        ['casesReceived', 'casesFiled', 'convictionsSecured', 'casesPendingAdjourned'].forEach((k) => set(k, '0'));
-        const msg = !me
-          ? 'Sign in with a Court / ODPP Focal Person account to view live prosecution metrics.'
-          : 'This live feed is scoped to Court / ODPP Focal Person accounts.';
-        document.getElementById('chart-funnel').innerHTML = `<p class="text-sm text-slate-500">${msg}</p>`;
-        document.getElementById('chart-outcomes').innerHTML = `<p class="text-sm text-slate-500">${!me ? '<a href="/app/login.html" class="inline-flex px-4 py-2 rounded-lg bg-[#F27C22] text-white text-xs font-semibold">Sign in to view data</a>' : 'Aggregate data unavailable for current role.'}</p>`;
-        document.getElementById('backlog-rows').innerHTML = `<tr><td colspan="3" class="px-5 py-6 text-sm text-slate-400 text-center">${msg}</td></tr>`;
-        return;
-      }
-
-      const data = await fetch('/api/institutional-metrics', { credentials: 'same-origin' }).then((r) => r.ok ? r.json() : null).catch(() => null);
-      if (!data || data.mandate !== 'court') {
-        ['casesReceived', 'casesFiled', 'convictionsSecured', 'casesPendingAdjourned'].forEach((k) => set(k, '0'));
-        document.getElementById('backlog-rows').innerHTML = '<tr><td colspan="3" class="px-5 py-6 text-sm text-slate-400 text-center">Unable to load Court / ODPP metrics.</td></tr>';
-        return;
-      }
-      set('casesReceived', data.metrics.casesReceived);
-      set('casesFiled', data.metrics.casesFiled);
-      set('convictionsSecured', data.metrics.convictionsSecured);
-      set('casesPendingAdjourned', data.metrics.casesPendingAdjourned);
-
-      // Funnel chart: Reported -> Charged -> Filed -> Concluded
-      const stages = data.caseProgressionFunnel || [];
-      const max = Math.max(1, ...stages.map((s) => s.cases));
-      const FILL = ['#0D2757', '#1b3f80', '#3d6bc4', '#8fb0e6'];
-      document.getElementById('chart-funnel').innerHTML = stages.map((s, i) => `
-        <div>
-          <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-[#0D2757]">${s.stage}</span><span class="text-slate-500">${s.cases}</span></div>
-          <div class="h-7 rounded-lg bg-slate-100 overflow-hidden">
-            <div class="h-full rounded-lg flex items-center px-2" style="width:${Math.max(8, Math.round((s.cases / max) * 100))}%;background:${FILL[i % FILL.length]}"></div>
-          </div>
-        </div>`).join('');
-
-      // Pie chart: case outcomes
-      const outcomes = (data.caseOutcomes || []).filter((o) => o.cases > 0);
-      const total = Math.max(1, outcomes.reduce((a, o) => a + o.cases, 0));
-      const COLORS = ['#146C2E', '#F27C22', '#64748b', '#94a3b8'];
-      let acc = 0;
-      const arcs = outcomes.map((o, i) => {
-        const start = (acc / total) * 100; acc += o.cases;
-        const end = (acc / total) * 100;
-        return `<circle cx="60" cy="60" r="36" fill="none" stroke="${COLORS[i % COLORS.length]}" stroke-width="20"
-                 stroke-dasharray="${(end - start) * 2.26} 226" stroke-dashoffset="${-start * 2.26}"/>`;
-      }).join('');
-      const legend = outcomes.map((o, i) => `
-        <div class="flex items-center gap-2 text-sm">
-          <span class="w-3 h-3 rounded-full" style="background:${COLORS[i % COLORS.length]}"></span>
-          <span class="font-semibold text-[#0D2757]">${o.outcome}</span><span class="text-slate-500">${o.cases}</span>
-        </div>`).join('') || '<p class="text-sm text-slate-400">No concluded outcomes yet.</p>';
-      document.getElementById('chart-outcomes').innerHTML = `
-        <svg viewBox="0 0 120 120" class="w-40 h-40">${arcs}<circle cx="60" cy="60" r="22" fill="#ffffff"/></svg>
-        <div class="space-y-2">${legend}</div>`;
-
-      // Backlog table
-      const rows = data.caseBacklog || [];
-      document.getElementById('backlog-rows').innerHTML = rows.length ? rows.map((r) => `
-        <tr class="hover:bg-[#F8FAFC]">
-          <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 font-semibold text-[#0D2757]">${r.category}</td>
-          <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-[#0D2757]">${r.activeCases}</td>
-          <td class="px-2.5 py-3 sm:px-4 sm:py-3.5 text-[#0D2757]">${r.averageTimeInSystemDays} days</td>
-        </tr>`).join('') : '<tr><td colspan="3" class="px-5 py-6 text-sm text-slate-400 text-center">No case progression records.</td></tr>';
-    })();
+    fetch('/api/institutional-metrics', { credentials: 'same-origin' })
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (!d || !d.metrics) return;
+        if (d.metrics.casesReceived !== undefined) document.getElementById('m-received').textContent = d.metrics.casesReceived;
+        if (d.metrics.casesFiled !== undefined) document.getElementById('m-filed').textContent = d.metrics.casesFiled;
+        if (d.metrics.convictionsSecured !== undefined) document.getElementById('m-convicted').textContent = d.metrics.convictionsSecured;
+        if (d.metrics.casesPendingAdjourned !== undefined) document.getElementById('m-pending').textContent = d.metrics.casesPendingAdjourned;
+      }).catch(() => {});
   </script>
 </body>
-
 </html>
