@@ -1,958 +1,567 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#172F50">
-
-  <meta name="description" content="Salama Digital — SGBV research and support services in Kilifi and Mombasa.">
-
-  <title>Salama Digital | SGBV Research</title>
-
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Beyond Reporting — Mombasa & Kilifi SGBV Research Study on the Salama Digital Research Workspace." />
+  <title>Beyond Reporting — Salama Digital</title>
+  <link rel="icon" type="image/jpeg" href="/images/salama-logo.jpg" />
+  <script src="https://unpkg.com/lucide@latest"></script>
   <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --navy: #172F50;
-      --navy-dark: #10243D;
-      --green: #6F9468;
-      --green-light: #B8CBAF;
-      --orange: #D77A38;
-      --page: #F5F6F4;
-      --white: #FFFFFF;
-      --text: #263442;
-      --muted: #667482;
-      --border: #DDE2E5;
+      --navy:   #0D2757;
+      --orange: #F27C22;
+      --leaf:   #56B847;
+      --surface:#F8FAFC;
+      --border: #E2E8F0;
+      --text:   #1E293B;
+      --muted:  #64748B;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
+    html, body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--surface);
+      color: var(--text);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      background: var(--page);
-      color: var(--text);
-      font-family: Arial, Helvetica, sans-serif;
-      line-height: 1.55;
+      line-height: 1.5;
     }
+    a { color: inherit; text-decoration: none; }
 
-    a {
-      color: inherit;
+    /* ── NAVBAR ── */
+    .navbar {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
-
-    button {
-      font: inherit;
-    }
-
-    .container {
-      width: min(1120px, calc(100% - 40px));
+    .navbar-inner {
+      max-width: 1200px;
       margin: 0 auto;
-    }
-
-    /* HEADER */
-
-    .site-header {
-      position: relative;
-      z-index: 10;
-      color: var(--white);
-      background: var(--navy);
-    }
-
-    .header-inner {
-      min-height: 72px;
+      padding: 0 24px;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
+      gap: 16px;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      color: var(--white);
-      text-decoration: none;
-    }
-
-    .brand-logo {
-      width: 42px;
-      height: 42px;
-      padding: 3px;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      border-radius: 5px;
-      background: #fff;
-    }
-
-    .brand-logo img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .brand-name {
-      display: block;
-      font-size: 16px;
-      font-weight: 700;
-    }
-
-    .brand-tagline {
-      display: block;
-      margin-top: 2px;
-      color: #D2DAE3;
-      font-size: 10px;
-      letter-spacing: .08em;
-      text-transform: uppercase;
-    }
-
-    .header-actions {
+    .nav-brand {
       display: flex;
       align-items: center;
       gap: 10px;
     }
-
-    .header-link,
-    .button {
-      min-height: 39px;
-      display: inline-flex;
+    .nav-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      padding: 2px;
+      background: #FFFFFF;
+      flex-shrink: 0;
+    }
+    .nav-brand-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .nav-links {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 8px 13px;
-      border: 1px solid transparent;
-      border-radius: 5px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
       font-size: 13px;
       font-weight: 600;
-      text-decoration: none;
-      cursor: pointer;
+      color: #475569;
+      padding: 7px 12px;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
     }
-
-    .header-link {
-      color: #E8EDF2;
-    }
-
-    .header-link:hover {
-      background: #ffffff12;
-    }
-
-    .button-orange {
-      color: #fff;
-      background: var(--orange);
-    }
-
-    .button-orange:hover {
-      background: #BE682D;
-    }
-
-    .button-outline {
-      color: #fff;
-      border-color: #8291A3;
-      background: transparent;
-    }
-
-    .button-outline:hover {
-      background: #ffffff12;
-    }
-
-    /* HAMBURGER MENU */
-
-    .menu-wrap {
-      position: relative;
-    }
-
-    .menu-toggle {
-      width: 42px;
-      height: 39px;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      border: 1px solid #8291A3;
-      border-radius: 5px;
-      background: transparent;
-      cursor: pointer;
-    }
-
-    .menu-toggle span {
-      width: 18px;
-      height: 2px;
-      display: block;
-      border-radius: 2px;
-      background: #fff;
-    }
-
-    .partner-menu {
-      position: absolute;
-      top: calc(100% + 12px);
-      right: 0;
-      width: min(390px, calc(100vw - 28px));
-      max-height: min(75vh, 620px);
-      overflow-y: auto;
-      padding: 19px;
-      border: 1px solid var(--border);
-      border-radius: 7px;
-      background: #fff;
-      color: var(--text);
-      box-shadow: 0 12px 32px #10243d30;
-    }
-
-    .partner-menu[hidden] {
-      display: none;
-    }
-
-    .menu-heading {
-      margin: 0;
+    .nav-link:hover {
+      background: #F1F5F9;
       color: var(--navy);
-      font-size: 17px;
-      font-weight: 700;
     }
-
-    .menu-subheading {
-      margin: 3px 0 13px;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .menu-group-label {
-      margin: 0 0 8px;
-      color: var(--green);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .partner-link {
-      display: block;
-      padding: 11px 9px;
-      border-top: 1px solid #E9ECEE;
-      border-radius: 3px;
-      text-decoration: none;
-    }
-
-    .partner-link:hover {
-      background: #F3F5F3;
-    }
-
-    .partner-link strong {
-      display: block;
-      margin-bottom: 3px;
-      color: var(--navy);
+    .btn-outline {
       font-size: 13px;
+      font-weight: 600;
+      color: var(--navy);
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      padding: 7px 14px;
+      border-radius: 6px;
+      transition: background 0.15s;
     }
-
-    .partner-link span {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      line-height: 1.5;
+    .btn-outline:hover { background: #F8FAFC; }
+    .btn-signin {
+      font-size: 13px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: var(--orange);
+      border: 1px solid var(--orange);
+      padding: 7px 16px;
+      border-radius: 6px;
+      transition: background 0.15s;
     }
+    .btn-signin:hover { background: #D96A16; border-color: #D96A16; }
 
-    /* MAIN */
-
-    main {
-      flex: 1;
-      padding: 38px 0 48px;
-    }
-
-    /* HERO */
-
+    /* ── HERO (Solid Deep Navy, No Gradients) ── */
     .hero {
-      padding: 43px 46px;
-      border-radius: 7px;
-      color: #fff;
       background: var(--navy);
+      color: #FFFFFF;
+      border-bottom: 4px solid var(--orange);
     }
-
-    .eyebrow {
-      margin: 0 0 17px;
-      color: var(--green-light);
-      font-size: 11px;
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 56px 24px 52px;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
       font-weight: 700;
-      letter-spacing: .1em;
       text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #CBD5E1;
+      margin-bottom: 12px;
     }
-
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--leaf);
+      display: inline-block;
+    }
     .hero h1 {
-      max-width: 690px;
-      margin: 0;
       font-size: clamp(30px, 4vw, 44px);
-      line-height: 1.18;
-      font-weight: 700;
-      letter-spacing: -.7px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #FFFFFF;
+      line-height: 1.15;
+      margin-bottom: 8px;
     }
-
-    .hero h1 span {
-      display: block;
-      color: var(--green-light);
+    .hero-subheadline {
+      font-size: clamp(16px, 2vw, 20px);
+      font-weight: 600;
+      color: var(--orange);
+      margin-bottom: 16px;
     }
-
-    .hero-copy {
+    .hero-desc {
+      font-size: 15px;
+      color: #CBD5E1;
       max-width: 720px;
-      margin: 17px 0 0;
-      color: #E0E6ED;
-      font-size: 14px;
-      line-height: 1.8;
+      line-height: 1.65;
+      margin-bottom: 28px;
     }
-
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 24px;
-    }
-
-    .hero-actions .button {
-      min-height: 42px;
-      padding: 9px 16px;
-    }
-
-    .button-light {
-      color: #fff;
-      border-color: #8090A2;
-      background: transparent;
-    }
-
-    .button-light:hover {
-      background: #ffffff12;
-    }
-
-    /* PUBLIC REPORTING */
-
-    .public-report {
-      margin-top: 24px;
-      padding: 25px 28px;
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--green);
-      border-radius: 6px;
-      background: #fff;
-    }
-
-    .public-report-content {
-      display: flex;
+      gap: 12px;
       align-items: center;
-      justify-content: space-between;
-      gap: 20px;
     }
-
-    .public-label {
-      margin: 0 0 7px;
-      color: var(--green);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .public-report h2 {
-      margin: 0;
-      color: var(--navy);
-      font-size: 20px;
-      line-height: 1.4;
-    }
-
-    .public-description {
-      margin: 7px 0 0;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .public-report-button {
+    .btn-hero-primary {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 12px;
-      flex-shrink: 0;
-      padding: 12px 17px;
-      border-radius: 5px;
+      gap: 8px;
       background: var(--orange);
-      color: white;
-      font-size: 13px;
+      color: #FFFFFF;
+      font-size: 14px;
       font-weight: 600;
-      text-decoration: none;
-    }
-
-    .public-report-button:hover {
-      background: #BE682D;
-    }
-
-    .public-note {
-      margin: 16px 0 0;
-      color: #77838E;
-      font-size: 11px;
-    }
-
-    /* STUDY OVERVIEW */
-
-    .section {
-      margin-top: 35px;
-    }
-
-    .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 15px;
-      margin-bottom: 14px;
-    }
-
-    .section-kicker {
-      margin: 0 0 3px;
-      color: var(--green);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .1em;
-      text-transform: uppercase;
-    }
-
-    .section-title {
-      margin: 0;
-      color: var(--navy);
-      font-size: 20px;
-      font-weight: 700;
-    }
-
-    .section-note {
-      margin: 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 13px;
-    }
-
-    .metric-card {
-      min-width: 0;
-      padding: 18px;
-      border: 1px solid var(--border);
+      padding: 10px 20px;
       border-radius: 6px;
-      background: #fff;
+      transition: background 0.15s;
     }
+    .btn-hero-primary:hover { background: #D96A16; }
+    .btn-hero-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 10px 20px;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+    .btn-hero-secondary:hover { background: rgba(255, 255, 255, 0.14); }
 
-    .metric-value {
-      color: var(--navy);
-      font-size: 27px;
+    /* ── MAIN CONTAINER ── */
+    .main {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+      flex: 1;
+    }
+    .section { margin-bottom: 44px; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .section-title {
+      font-size: 18px;
       font-weight: 700;
-      line-height: 1.2;
+      color: var(--navy);
     }
-
-    .metric-label {
-      margin-top: 5px;
+    .section-sub {
+      font-size: 13px;
       color: var(--muted);
+    }
+    .tag-restricted {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--navy);
+      background: #E2E8F0;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    /* ── STUDY STATUS SNAPSHOT ── */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 900px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .stats-grid { grid-template-columns: 1fr; } }
+
+    .stat-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+    }
+    .stat-label {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .stat-label svg { color: #94A3B8; width: 14px; height: 14px; flex-shrink: 0; }
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.15;
+    }
+    .stat-value-sm {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      line-height: 1.3;
+    }
+    .stat-note {
       font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
     }
 
-    /* FOOTER */
+    /* ── INSTITUTIONAL PORTALS DIRECTORY ── */
+    .portals-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 960px) { .portals-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .portals-grid { grid-template-columns: 1fr; } }
 
-    .site-footer {
-      padding: 16px 0;
-      border-top: 1px solid var(--border);
-      background: #fff;
+    .portal-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .portal-card:hover {
+      border-color: #94A3B8;
+      box-shadow: 0 2px 8px rgba(13, 39, 87, 0.06);
+    }
+    .portal-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .portal-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: #F1F5F9;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      color: var(--navy);
+      flex-shrink: 0;
+    }
+    .portal-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .portal-desc {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.5;
+    }
+    .portal-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #F8FAFC;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--navy);
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .portal-card:hover .portal-action {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
     }
 
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy);
+      color: #CBD5E1;
+      border-top: 1px solid #1E3A6E;
+      padding: 24px;
+    }
     .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
-      color: var(--muted);
-      font-size: 11px;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
     }
-
-    .footer-note {
+    .footer-disclaimer {
+      color: #94A3B8;
       max-width: 780px;
-      margin: 0;
     }
-
-    .copyright {
+    .footer-copy {
+      color: #E2E8F0;
+      font-weight: 600;
       white-space: nowrap;
-      color: #84909A;
-    }
-
-    /* RESPONSIVE */
-
-    @media (max-width: 760px) {
-      .container {
-        width: calc(100% - 28px);
-      }
-
-      main {
-        padding-top: 25px;
-      }
-
-      .hero {
-        padding: 30px 24px;
-      }
-
-      .metrics-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-
-      .header-actions {
-        gap: 6px;
-      }
-
-      .header-link {
-        display: none;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .public-report {
-        padding: 20px;
-      }
-
-      .public-report-content {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-
-      .public-report-button {
-        width: 100%;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .header-inner {
-        min-height: 65px;
-      }
-
-      .brand-logo {
-        width: 37px;
-        height: 37px;
-      }
-
-      .brand-name {
-        font-size: 14px;
-      }
-
-      .brand-tagline {
-        font-size: 8px;
-      }
-
-      .hero {
-        padding: 27px 20px;
-      }
-
-      .hero h1 {
-        font-size: 31px;
-      }
-
-      .hero-copy {
-        font-size: 13px;
-      }
-
-      .hero-actions .button {
-        width: 100%;
-      }
-
-      .section-heading {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 4px;
-      }
-
-      .metrics-grid {
-        gap: 9px;
-      }
-
-      .metric-card {
-        padding: 14px;
-      }
-
-      .metric-value {
-        font-size: 24px;
-      }
-
-      .footer-inner {
-        align-items: flex-start;
-        flex-direction: column;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
     }
   </style>
 </head>
-
 <body>
 
-  <!-- HEADER -->
-  <header class="site-header">
-    <div class="container header-inner">
-
-      <a class="brand" href="/" aria-label="Salama Digital home">
-        <span class="brand-logo">
-          <img src="/images/salama-logo.jpg" alt="Salama Digital logo">
-        </span>
-
-        <span>
-          <span class="brand-name">Salama Digital</span>
-          <span class="brand-tagline">SGBV Research Platform</span>
-        </span>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="/" class="nav-brand">
+        <img src="/images/salama-logo.jpg" alt="Salama Digital logo" class="nav-logo" />
+        <span class="nav-brand-name">Salama Digital</span>
       </a>
-
-      <div class="header-actions">
-
-        <a class="header-link" href="/app/about.html">
-          About
-        </a>
-
-        <a class="button button-outline" href="/app/request-access.html">
-          Request Access
-        </a>
-
-        <a class="button button-orange" href="/app/login.html">
-          Sign In
-        </a>
-
-        <!-- HAMBURGER -->
-        <div class="menu-wrap">
-
-          <button
-            class="menu-toggle"
-            id="menuToggle"
-            type="button"
-            aria-label="Open partner access menu"
-            aria-expanded="false"
-            aria-controls="partnerMenu">
-
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
-
-          <!-- PARTNER PORTALS -->
-          <nav
-            class="partner-menu"
-            id="partnerMenu"
-            aria-label="Partner organisation portals"
-            hidden>
-
-            <h2 class="menu-heading">Partner access</h2>
-
-            <p class="menu-subheading">
-              Partner organisation portals
-            </p>
-
-            <p class="menu-group-label">
-              Select your organisation
-            </p>
-
-            <a class="partner-link" href="/dashboard/police.html">
-              <strong>Police / DCI Portal</strong>
-              <span>
-                National Police Service and DCI Gender Desks —
-                P3 forms, offence categories and referrals.
-              </span>
-            </a>
-
-            <a class="partner-link" href="/dashboard/court.html">
-              <strong>Court / ODPP Portal</strong>
-              <span>
-                ODPP and Judiciary — case intake, court filings,
-                progress and outcomes.
-              </span>
-            </a>
-
-            <a class="partner-link" href="/dashboard/health.html">
-              <strong>Health / GBVRC Portal</strong>
-              <span>
-                Ministry of Health and GBV Recovery Centres —
-                referrals, counselling and support services.
-              </span>
-            </a>
-
-            <a class="partner-link" href="/dashboard/county.html">
-              <strong>County Government Portal</strong>
-              <span>
-                Mombasa and Kilifi county teams — coordination,
-                facility readiness and referrals.
-              </span>
-            </a>
-
-            <a class="partner-link" href="/dashboard/ngo.html">
-              <strong>NGO / Shelter Portal</strong>
-              <span>
-                Partner safe houses — admissions, referrals
-                and available services.
-              </span>
-            </a>
-
-            <a class="partner-link" href="/dashboard/academic.html">
-              <strong>Academic / Research Portal</strong>
-              <span>
-                Research teams — study summaries and authorised
-                data access.
-              </span>
-            </a>
-
-          </nav>
-        </div>
-
-      </div>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/app/about.html" class="nav-link">About the Study</a>
+        <a href="/app/request-access.html" class="btn-outline">Request Access</a>
+        <a href="/app/login.html" class="btn-signin">Sign In</a>
+      </nav>
     </div>
   </header>
 
-  <main class="container">
-
-    <!-- MAIN INTRODUCTION -->
-    <section class="hero" aria-labelledby="hero-title">
-
-      <p class="eyebrow">
-        SGBV Research | Kilifi &amp; Mombasa
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div class="hero-eyebrow">
+        <span class="hero-dot" aria-hidden="true"></span>
+        <span>Salama Digital Research Workspace · Restricted Access</span>
+      </div>
+      <h1 id="hero-title">Beyond Reporting</h1>
+      <p class="hero-subheadline">Mombasa &amp; Kilifi SGBV Research Study</p>
+      <p class="hero-desc">
+        A secure, evidence-first digital research workspace examining Sexual and Gender-Based Violence (SGBV) service pathways, institutional readiness, and referral coordination across Mombasa and Kilifi counties.
       </p>
-
-      <h1 id="hero-title">
-        Research on SGBV Services
-        <span>in Coastal Kenya</span>
-      </h1>
-
-      <p class="hero-copy">
-        Salama Digital is a research platform covering SGBV
-        services in Kilifi and Mombasa. It examines available
-        services, referral pathways and gaps in support.
-      </p>
-
       <div class="hero-actions">
-
-        <a class="button button-orange" href="/app/index.html">
-          Open workspace
+        <a href="/app/login.html" class="btn-hero-primary">
+          <span>Sign In to Workspace</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
-
-        <a class="button button-light" href="/app/about.html">
-          About the study
+        <a href="/app/about.html" class="btn-hero-secondary">
+          <span>Study Protocol &amp; Scope</span>
         </a>
+      </div>
+    </div>
+  </section>
 
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- STUDY STATUS (LIVE DB SNAPSHOT) -->
+    <section class="section" aria-labelledby="status-title">
+      <div class="section-head">
+        <div>
+          <h2 id="status-title" class="section-title">Study Status</h2>
+          <p class="section-sub">Aggregate database indicators (de-identified, non-record-level).</p>
+        </div>
+        <span class="tag-restricted" id="stats-source">Live Database</span>
+      </div>
+
+      <div class="stats-grid" aria-live="polite">
+        <div class="stat-card">
+          <div class="stat-label"><i data-lucide="map-pin"></i> Total Study Sites</div>
+          <div class="stat-value" id="stat-sites">0</div>
+          <div class="stat-note">Verified sites in Mombasa &amp; Kilifi</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i data-lucide="layers"></i> Active Research Domains</div>
+          <div class="stat-value" id="stat-domains">0</div>
+          <div class="stat-note">Distinct study categories</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i data-lucide="database"></i> Total De-identified Records</div>
+          <div class="stat-value" id="stat-records">0</div>
+          <div class="stat-note">Coded research entries</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label"><i data-lucide="shield-check"></i> Data Protection Status</div>
+          <div class="stat-value-sm">
+            <span style="width:9px;height:9px;border-radius:50%;background:#56B847;display:inline-block;flex-shrink:0;"></span>
+            <span>KDPA 2019 Compliant</span>
+          </div>
+          <div class="stat-note">Role-based access &amp; audit logging</div>
+        </div>
       </div>
     </section>
 
-    <!-- PUBLIC REPORTING -->
-    <section class="public-report" aria-labelledby="public-title">
-
-      <div class="public-report-content">
-
+    <!-- INSTITUTIONAL PORTALS -->
+    <section class="section" aria-labelledby="portals-title">
+      <div class="section-head">
         <div>
-          <p class="public-label">PUBLIC ACCESS</p>
-
-          <h2 id="public-title">
-            Need help or want to report an incident?
-          </h2>
-
-          <p class="public-description">
-            Use our public reporting service to submit a report
-            or request assistance.
-          </p>
+          <h2 id="portals-title" class="section-title">Institutional Portals</h2>
+          <p class="section-sub">Role-scoped workspaces for authorised partner institutions.</p>
         </div>
-               <a href="/report.html" class="public-report-button">
-          Report an incident →
+        <span class="tag-restricted">RBAC Enforced</span>
+      </div>
+
+      <div class="portals-grid">
+        <a href="/portals/police/login" class="portal-card">
+          <div>
+            <div class="portal-top">
+              <div class="portal-icon"><i data-lucide="shield" class="w-4 h-4"></i></div>
+              <div class="portal-title">Police / DCI Workspace</div>
+            </div>
+            <p class="portal-desc">Aggregate case metrics, P3 form issuance, and health referral handoffs.</p>
+          </div>
+          <span class="portal-action"><span>Access Portal</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
         </a>
-      </div>
 
-      <p class="public-note">
-        Your information should only be shared with authorised
-        personnel involved in handling your report.
-      </p>
+        <a href="/portals/court/login" class="portal-card">
+          <div>
+            <div class="portal-top">
+              <div class="portal-icon"><i data-lucide="scale" class="w-4 h-4"></i></div>
+              <div class="portal-title">Court / ODPP Workspace</div>
+            </div>
+            <p class="portal-desc">Aggregate prosecution progression, charge filing, and trial outcome indicators.</p>
+          </div>
+          <span class="portal-action"><span>Access Portal</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </a>
 
-    </section>
+        <a href="/portals/health/login" class="portal-card">
+          <div>
+            <div class="portal-top">
+              <div class="portal-icon"><i data-lucide="activity" class="w-4 h-4"></i></div>
+              <div class="portal-title">Health / GBVRC Workspace</div>
+            </div>
+            <p class="portal-desc">Clinical intake volumes, PEP administration, and inter-agency referrals.</p>
+          </div>
+          <span class="portal-action"><span>Access Portal</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </a>
 
-    <!-- STUDY OVERVIEW -->
-    <section class="section" aria-labelledby="overview-title">
+        <a href="/portals/county/login" class="portal-card">
+          <div>
+            <div class="portal-top">
+              <div class="portal-icon"><i data-lucide="landmark" class="w-4 h-4"></i></div>
+              <div class="portal-title">County Government</div>
+            </div>
+            <p class="portal-desc">County-level SGBV response coordination and facility readiness summaries.</p>
+          </div>
+          <span class="portal-action"><span>Access Portal</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </a>
 
-      <div class="section-heading">
+        <a href="/portals/ngo/login" class="portal-card">
+          <div>
+            <div class="portal-top">
+              <div class="portal-icon"><i data-lucide="building-2" class="w-4 h-4"></i></div>
+              <div class="portal-title">NGO / Shelter Workspace</div>
+            </div>
+            <p class="portal-desc">Partner shelter coordination, service directory status, and referral pathways.</p>
+          </div>
+          <span class="portal-action"><span>Access Portal</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </a>
 
-        <div>
-          <p class="section-kicker">At a glance</p>
-          <h2 class="section-title" id="overview-title">
-            Study Overview
-          </h2>
-        </div>
-
-        <p class="section-note">
-          Current study figures
-        </p>
-
-      </div>
-
-      <div class="metrics-grid" aria-live="polite">
-
-        <article class="metric-card">
-          <div class="metric-value" data-metric="records">0</div>
-          <div class="metric-label">Study records</div>
-        </article>
-
-        <article class="metric-card">
-          <div class="metric-value" data-metric="sites">0</div>
-          <div class="metric-label">Locations covered</div>
-        </article>
-
-        <article class="metric-card">
-          <div class="metric-value" data-metric="domains">0</div>
-          <div class="metric-label">Areas covered</div>
-        </article>
-
-        <article class="metric-card">
-          <div class="metric-value">✓</div>
-          <div class="metric-label">Data protection</div>
-        </article>
-
+        <a href="/portals/academic/login" class="portal-card">
+          <div>
+            <div class="portal-top">
+              <div class="portal-icon"><i data-lucide="book-open" class="w-4 h-4"></i></div>
+              <div class="portal-title">Academic / Research Portal</div>
+            </div>
+            <p class="portal-desc">De-identified aggregate datasets and approved study documentation.</p>
+          </div>
+          <span class="portal-action"><span>Access Portal</span><i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></span>
+        </a>
       </div>
     </section>
 
   </main>
 
   <!-- FOOTER -->
-  <footer class="site-footer">
-
-    <div class="container footer-inner">
-
-      <p class="footer-note">
-Salama Digital provides a research workspace and a separate reporting feature.
- The reporting feature is not an emergency dispatch service or clinical record system.
+  <footer class="footer">
+    <div class="footer-inner">
+      <p class="footer-disclaimer">
+        Salama Digital is a secure research workspace. It is not a public case-reporting portal or emergency service.
       </p>
-
-      <span class="copyright">
-        &copy; 2026 Beyond Reporting
-      </span>
-
+      <span class="footer-copy">&copy; 2026 Beyond Reporting.</span>
     </div>
-
   </footer>
 
-  <!-- JAVASCRIPT -->
   <script>
+    if (window.lucide) lucide.createIcons();
 
-    /* HAMBURGER MENU */
-
-    const menuToggle = document.getElementById('menuToggle');
-    const partnerMenu = document.getElementById('partnerMenu');
-
-    function closePartnerMenu() {
-      partnerMenu.hidden = true;
-
-      menuToggle.setAttribute('aria-expanded', 'false');
-
-      menuToggle.setAttribute(
-        'aria-label',
-        'Open partner access menu'
-      );
-    }
-
-    menuToggle.addEventListener('click', function () {
-
-      const isOpen = !partnerMenu.hidden;
-
-      partnerMenu.hidden = isOpen;
-
-      menuToggle.setAttribute(
-        'aria-expanded',
-        String(!isOpen)
-      );
-
-      menuToggle.setAttribute(
-        'aria-label',
-        isOpen
-          ? 'Open partner access menu'
-          : 'Close partner access menu'
-      );
-
-    });
-
-    document.addEventListener('click', function (event) {
-
-      if (!event.target.closest('.menu-wrap')) {
-        closePartnerMenu();
-      }
-
-    });
-
-    document.addEventListener('keydown', function (event) {
-
-      if (event.key === 'Escape') {
-        closePartnerMenu();
-      }
-
-    });
-
-    partnerMenu.querySelectorAll('a').forEach(function (link) {
-
-      link.addEventListener('click', closePartnerMenu);
-
-    });
-
-
-    /* PUBLIC STUDY STATISTICS */
-
-    async function loadPublicStats() {
-
-      const fields = {
-        records: 'total_records',
-        sites: 'active_sites',
-        domains: 'domains'
-      };
-
-      try {
-
-        const response = await fetch('/api/public/stats', {
-          credentials: 'same-origin',
-          headers: {
-            'Accept': 'application/json'
-          }
-        });
-
-        if (!response.ok) {
-          throw new Error(
-            'Statistics request failed: ' + response.status
-          );
-        }
-
-        const stats = await response.json();
-
-        Object.entries(fields).forEach(function ([metric, property]) {
-
-          const element = document.querySelector(
-            '[data-metric="' + metric + '"]'
-          );
-
-          const value = Number(stats[property]);
-
-          element.textContent = Number.isFinite(value)
-            ? value.toLocaleString()
-            : '0';
-
-        });
-
-      } catch (error) {
-
-        console.error(
-          'Could not load public statistics:',
-          error
-        );
-
-        document.querySelectorAll('[data-metric]').forEach(function (element) {
-          element.textContent = '0';
-        });
-
-      }
-
-    }
-
-    loadPublicStats();
-
+    fetch('/api/public/stats', { credentials: 'same-origin' })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!data) return;
+        document.getElementById('stat-sites').textContent = String(data.active_sites ?? 0);
+        document.getElementById('stat-domains').textContent = String(data.domains ?? 0);
+        document.getElementById('stat-records').textContent = String(data.total_records ?? 0);
+      })
+      .catch(() => {});
   </script>
-
 </body>
 </html>
